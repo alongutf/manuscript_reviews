@@ -1,0 +1,109 @@
+PSEUDOBULK GMP-COR, FULL GENE PANEL
+timestamp 20261214_165326
+alpha=2.0, m=[1, 2, 5, 10, 20], draws=4, norm_sum=50, seed=0
+
+Per dataset (mean +/- sd over draws):
+  condition    dataset                  arm  m    N    p  gmp_cor_mean  gmp_cor_sd  gmp_cor_per_gene_mean  gmp_cor_per_gene_sd  lam_ratio_mean  lam_ratio_sd  n_modes_above_threshold_mean  n_modes_above_threshold_sd  mean_detected_frac_mean  mean_detected_frac_sd
+ Dis-Arrest   VapC tON           pseudobulk  1  898 1797         4.839       0.032                  0.003                0.000           1.768         0.002                         5.000                       0.000                    0.101                  0.000
+ Dis-Arrest   VapC tON           pseudobulk  2  449 1797         5.945       0.307                  0.003                0.000           1.574         0.026                         4.750                       0.500                    0.181                  0.000
+ Dis-Arrest   VapC tON           pseudobulk  5  179 1797         6.254       0.717                  0.003                0.000           1.298         0.027                         3.500                       0.577                    0.361                  0.000
+ Dis-Arrest   VapC tON           pseudobulk 10   89 1797         4.448       0.513                  0.002                0.000           1.114         0.015                         2.750                       0.500                    0.549                  0.001
+ Dis-Arrest   VapC tON           pseudobulk 20   44 1797         6.218       2.133                  0.003                0.001           1.095         0.022                         1.500                       0.577                    0.734                  0.001
+ Dis-Arrest   VapC tON single-cell, matched  1  898 1797         4.879       0.118                  0.003                0.000           1.770         0.007                         5.000                       0.816                    0.101                  0.000
+ Dis-Arrest   VapC tON single-cell, matched  2  449 1797         3.343       0.276                  0.002                0.000           1.299         0.019                         4.500                       0.577                    0.101                  0.001
+ Dis-Arrest   VapC tON single-cell, matched  5  179 1797         1.775       0.948                  0.001                0.001           1.051         0.026                         3.500                       1.291                    0.102                  0.000
+ Dis-Arrest   VapC tON single-cell, matched 10   89 1797         1.725       1.980                  0.001                0.001           1.043         0.036                         2.000                       1.414                    0.101                  0.002
+ Dis-Arrest   VapC tON single-cell, matched 20   44 1797         1.148       0.581                  0.001                0.000           1.023         0.012                         1.000                       0.000                    0.099                  0.002
+ Dis-Arrest dis1 (13a)           pseudobulk  1 1000 2042         2.153       0.310                  0.001                0.000           1.229         0.017                         3.250                       0.500                    0.031                  0.000
+ Dis-Arrest dis1 (13a)           pseudobulk  2  500 2042        11.415       1.926                  0.006                0.001           1.413         0.066                         9.250                       1.500                    0.058                  0.000
+ Dis-Arrest dis1 (13a)           pseudobulk  5  200 2042        22.411       3.932                  0.011                0.002           1.459         0.033                        11.000                       2.160                    0.126                  0.000
+ Dis-Arrest dis1 (13a)           pseudobulk 10  100 2042        42.816      17.817                  0.021                0.009           1.473         0.168                         9.250                       0.957                    0.214                  0.001
+ Dis-Arrest dis1 (13a)           pseudobulk 20   50 2042        47.854      13.907                  0.023                0.007           1.460         0.200                         5.750                       0.500                    0.340                  0.002
+ Dis-Arrest dis1 (13a) single-cell, matched  1 1000 2042         2.457       0.437                  0.001                0.000           1.244         0.019                         4.000                       0.816                    0.031                  0.000
+ Dis-Arrest dis1 (13a) single-cell, matched  2  500 2042        24.792      12.651                  0.012                0.006           2.107         0.956                         8.750                       1.708                    0.031                  0.002
+ Dis-Arrest dis1 (13a) single-cell, matched  5  200 2042       134.968      85.049                  0.072                0.044           5.147         3.626                         9.750                       1.708                    0.032                  0.002
+ Dis-Arrest dis1 (13a) single-cell, matched 10  100 2042       212.117     150.316                  0.137                0.088           6.012         5.994                        10.000                       2.160                    0.031                  0.003
+ Dis-Arrest dis1 (13a) single-cell, matched 20   50 2042       294.961     174.609                  0.214                0.087           5.407         3.697                         6.500                       1.000                    0.036                  0.006
+ Dis-Arrest dis2 (15a)           pseudobulk  1 1000 2042         0.000       0.000                  0.000                0.000           0.944         0.012                         0.000                       0.000                    0.019                  0.000
+ Dis-Arrest dis2 (15a)           pseudobulk  2  500 2042         0.044       0.089                  0.000                0.000           0.983         0.030                         0.250                       0.500                    0.036                  0.000
+ Dis-Arrest dis2 (15a)           pseudobulk  5  200 2042         2.935       2.631                  0.001                0.001           1.109         0.087                         2.500                       1.291                    0.081                  0.000
+ Dis-Arrest dis2 (15a)           pseudobulk 10  100 2042         4.903       1.929                  0.002                0.001           1.084         0.035                         4.250                       0.500                    0.142                  0.001
+ Dis-Arrest dis2 (15a)           pseudobulk 20   50 2042         8.967       2.774                  0.004                0.001           1.086         0.015                         3.500                       1.291                    0.234                  0.002
+ Dis-Arrest dis2 (15a) single-cell, matched  1 1000 2042         0.000       0.000                  0.000                0.000           0.954         0.018                         0.000                       0.000                    0.019                  0.000
+ Dis-Arrest dis2 (15a) single-cell, matched  2  500 2042        16.463      10.435                  0.009                0.005           2.096         0.594                         2.750                       0.500                    0.019                  0.001
+ Dis-Arrest dis2 (15a) single-cell, matched  5  200 2042       108.093      74.550                  0.066                0.044           4.062         2.571                         8.500                       1.291                    0.020                  0.001
+ Dis-Arrest dis2 (15a) single-cell, matched 10  100 2042       119.023      24.957                  0.092                0.016           3.005         0.445                         9.000                       1.633                    0.022                  0.002
+ Dis-Arrest dis2 (15a) single-cell, matched 20   50 2042        66.982      40.933                  0.079                0.039           2.063         0.670                         5.500                       0.577                    0.019                  0.003
+Exponential     Exp t0           pseudobulk  1  994 1997        32.577       1.734                  0.016                0.001           2.508         0.069                         9.250                       0.500                    0.024                  0.000
+Exponential     Exp t0           pseudobulk  2  497 1997        22.672       5.513                  0.011                0.003           1.789         0.098                         7.500                       1.915                    0.042                  0.000
+Exponential     Exp t0           pseudobulk  5  198 1997        12.830       1.384                  0.006                0.001           1.273         0.024                         5.500                       0.577                    0.084                  0.000
+Exponential     Exp t0           pseudobulk 10   99 1997        10.430       7.215                  0.005                0.004           1.153         0.097                         2.750                       1.258                    0.136                  0.000
+Exponential     Exp t0           pseudobulk 20   49 1997         7.370       7.450                  0.004                0.004           1.079         0.073                         1.500                       1.291                    0.209                  0.000
+Exponential     Exp t0 single-cell, matched  1  994 1997        33.009       1.190                  0.017                0.001           2.526         0.048                         9.250                       0.500                    0.024                  0.000
+Exponential     Exp t0 single-cell, matched  2  497 1997        32.318       2.783                  0.019                0.002           2.794         0.313                         5.750                       0.500                    0.024                  0.001
+Exponential     Exp t0 single-cell, matched  5  198 1997        64.489      25.044                  0.049                0.019           3.290         1.205                         5.000                       1.414                    0.025                  0.001
+Exponential     Exp t0 single-cell, matched 10   99 1997        60.323      39.078                  0.061                0.038           3.633         1.981                         3.250                       1.708                    0.024                  0.001
+Exponential     Exp t0 single-cell, matched 20   49 1997        34.148      22.860                  0.048                0.028           2.238         0.787                         2.750                       0.957                    0.024                  0.002
+ Reg-Arrest reg1 (13b)           pseudobulk  1 1000 2023        23.059       1.252                  0.011                0.001           2.199         0.030                        14.000                       1.826                    0.029                  0.000
+ Reg-Arrest reg1 (13b)           pseudobulk  2  500 2023        41.814       6.527                  0.021                0.003           2.067         0.102                        20.750                       3.096                    0.056                  0.000
+ Reg-Arrest reg1 (13b)           pseudobulk  5  200 2023        55.765       2.377                  0.028                0.001           1.701         0.016                        17.250                       0.500                    0.130                  0.000
+ Reg-Arrest reg1 (13b)           pseudobulk 10  100 2023        60.583       5.797                  0.030                0.003           1.544         0.051                        12.250                       1.500                    0.233                  0.001
+ Reg-Arrest reg1 (13b)           pseudobulk 20   50 2023        55.927      13.782                  0.028                0.007           1.296         0.047                         7.750                       0.957                    0.385                  0.002
+ Reg-Arrest reg1 (13b) single-cell, matched  1 1000 2023        23.870       1.665                  0.012                0.001           2.217         0.041                        15.500                       2.380                    0.029                  0.000
+ Reg-Arrest reg1 (13b) single-cell, matched  2  500 2023        40.272       3.902                  0.020                0.002           2.073         0.120                        12.250                       0.957                    0.030                  0.002
+ Reg-Arrest reg1 (13b) single-cell, matched  5  200 2023        60.606      12.414                  0.033                0.006           2.048         0.191                        11.750                       4.031                    0.030                  0.002
+ Reg-Arrest reg1 (13b) single-cell, matched 10  100 2023       111.498      19.818                  0.068                0.011           2.271         0.132                        13.500                       1.291                    0.029                  0.003
+ Reg-Arrest reg1 (13b) single-cell, matched 20   50 2023       182.642      39.039                  0.158                0.033           2.307         0.404                        10.750                       2.062                    0.023                  0.001
+ Reg-Arrest reg2 (15b)           pseudobulk  1 1000 2023        29.488       1.382                  0.015                0.001           2.732         0.031                        19.500                       1.291                    0.043                  0.000
+ Reg-Arrest reg2 (15b)           pseudobulk  2  500 2023        57.962       2.376                  0.029                0.001           2.517         0.052                        27.250                       2.217                    0.082                  0.000
+ Reg-Arrest reg2 (15b)           pseudobulk  5  200 2023        83.741      11.447                  0.041                0.006           1.985         0.044                        22.000                       0.816                    0.186                  0.001
+ Reg-Arrest reg2 (15b)           pseudobulk 10  100 2023        99.176       5.863                  0.049                0.003           1.662         0.073                        16.250                       1.708                    0.323                  0.001
+ Reg-Arrest reg2 (15b)           pseudobulk 20   50 2023        95.588       9.017                  0.047                0.004           1.496         0.062                         9.000                       0.816                    0.506                  0.003
+ Reg-Arrest reg2 (15b) single-cell, matched  1 1000 2023        30.185       1.514                  0.015                0.001           2.747         0.032                        20.500                       1.915                    0.043                  0.000
+ Reg-Arrest reg2 (15b) single-cell, matched  2  500 2023        31.603       3.089                  0.016                0.002           2.299         0.052                        13.250                       2.217                    0.042                  0.002
+ Reg-Arrest reg2 (15b) single-cell, matched  5  200 2023        88.417      17.518                  0.045                0.009           2.531         0.817                        14.500                       1.732                    0.041                  0.004
+ Reg-Arrest reg2 (15b) single-cell, matched 10  100 2023       172.786      19.627                  0.095                0.007           2.396         0.230                        14.500                       1.291                    0.042                  0.005
+ Reg-Arrest reg2 (15b) single-cell, matched 20   50 2023       247.411      72.627                  0.158                0.041           2.991         0.993                        10.750                       0.957                    0.043                  0.005
+ Reg-Arrest  reg3 (2b)           pseudobulk  1 1041 2071        33.126       1.969                  0.016                0.001           3.194         0.043                        24.500                       1.915                    0.049                  0.000
+ Reg-Arrest  reg3 (2b)           pseudobulk  2  520 2071        44.733       3.135                  0.022                0.002           3.016         0.068                        23.750                       1.258                    0.092                  0.000
+ Reg-Arrest  reg3 (2b)           pseudobulk  5  208 2071        52.337       3.839                  0.025                0.002           2.243         0.053                        17.750                       0.957                    0.202                  0.000
+ Reg-Arrest  reg3 (2b)           pseudobulk 10  104 2071        50.459       5.076                  0.024                0.002           1.681         0.034                        10.500                       1.291                    0.339                  0.001
+ Reg-Arrest  reg3 (2b)           pseudobulk 20   52 2071        37.636      14.604                  0.018                0.007           1.378         0.107                         5.750                       0.957                    0.514                  0.002
+ Reg-Arrest  reg3 (2b) single-cell, matched  1 1041 2071        34.126       2.381                  0.016                0.001           3.215         0.050                        25.750                       2.630                    0.049                  0.000
+ Reg-Arrest  reg3 (2b) single-cell, matched  2  520 2071        28.890       3.302                  0.014                0.002           2.422         0.096                        16.000                       0.816                    0.049                  0.001
+ Reg-Arrest  reg3 (2b) single-cell, matched  5  208 2071        20.974       3.137                  0.011                0.002           1.865         0.106                         6.750                       0.500                    0.048                  0.003
+ Reg-Arrest  reg3 (2b) single-cell, matched 10  104 2071        45.110       8.617                  0.025                0.005           1.801         0.137                         7.250                       1.500                    0.046                  0.003
+ Reg-Arrest  reg3 (2b) single-cell, matched 20   52 2071       111.186      18.652                  0.074                0.014           1.888         0.072                         9.250                       1.708                    0.046                  0.007
+
+Condition means:
+                 arm   condition  m  gmp_cor_mean  gmp_cor_per_gene_mean  lam_ratio_mean
+          pseudobulk  Dis-Arrest  1         2.331                  0.001           1.314
+          pseudobulk  Dis-Arrest  2         5.801                  0.003           1.324
+          pseudobulk  Dis-Arrest  5        10.533                  0.005           1.289
+          pseudobulk  Dis-Arrest 10        17.389                  0.009           1.223
+          pseudobulk  Dis-Arrest 20        21.013                  0.010           1.214
+          pseudobulk Exponential  1        32.577                  0.016           2.508
+          pseudobulk Exponential  2        22.672                  0.011           1.789
+          pseudobulk Exponential  5        12.830                  0.006           1.273
+          pseudobulk Exponential 10        10.430                  0.005           1.153
+          pseudobulk Exponential 20         7.370                  0.004           1.079
+          pseudobulk  Reg-Arrest  1        28.558                  0.014           2.708
+          pseudobulk  Reg-Arrest  2        48.169                  0.024           2.533
+          pseudobulk  Reg-Arrest  5        63.948                  0.031           1.977
+          pseudobulk  Reg-Arrest 10        70.073                  0.034           1.629
+          pseudobulk  Reg-Arrest 20        63.050                  0.031           1.390
+single-cell, matched  Dis-Arrest  1         2.445                  0.001           1.323
+single-cell, matched  Dis-Arrest  2        14.866                  0.008           1.834
+single-cell, matched  Dis-Arrest  5        81.612                  0.047           3.420
+single-cell, matched  Dis-Arrest 10       110.955                  0.077           3.353
+single-cell, matched  Dis-Arrest 20       121.030                  0.098           2.831
+single-cell, matched Exponential  1        33.009                  0.017           2.526
+single-cell, matched Exponential  2        32.318                  0.019           2.794
+single-cell, matched Exponential  5        64.489                  0.049           3.290
+single-cell, matched Exponential 10        60.323                  0.061           3.633
+single-cell, matched Exponential 20        34.148                  0.048           2.238
+single-cell, matched  Reg-Arrest  1        29.394                  0.014           2.726
+single-cell, matched  Reg-Arrest  2        33.588                  0.017           2.265
+single-cell, matched  Reg-Arrest  5        56.665                  0.029           2.148
+single-cell, matched  Reg-Arrest 10       109.798                  0.063           2.156
+single-cell, matched  Reg-Arrest 20       180.413                  0.130           2.396

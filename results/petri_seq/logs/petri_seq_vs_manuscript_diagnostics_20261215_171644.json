@@ -1,0 +1,56 @@
+{
+ "tag": "petri_seq_vs_manuscript_diagnostics_20261215_171644",
+ "manuscript": [
+  "adam_matrix_filtered2.csv",
+  "adam_matrix_filtered.csv",
+  "sample_15b_filtered.csv",
+  "VapC_biorep_t5B_filtered.csv",
+  "sample_15a_filtered.csv"
+ ],
+ "petri": [
+  "WT_1hr_20220331",
+  "WT_1hr_20220527"
+ ],
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "detect_min_frac": 0.05,
+ "params_2020": {
+  "dataset": "GSE141018 / GSM4489500 (PETRI-seq Experiment 2.01, E. coli MG1655 wild type)",
+  "species_purity_min": 0.9,
+  "ecoli_total_umi_min": 128,
+  "mrna_umi_min": 15,
+  "mrna_threshold_target_cells": 1000,
+  "n_cells": 1000,
+  "n_genes": 2000,
+  "gene_ranking": "Fano factor (var/mean) over the phase's called-cell pool",
+  "draw_seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "norm_method": "sum",
+  "norm_sum": 1,
+  "log": false,
+  "scramble_reps_in_get_eig_dist": 10,
+  "permutation_test": false,
+  "depth_matched": false
+ },
+ "script": "scripts\\petri_seq_vs_manuscript_diagnostics.py"
+}

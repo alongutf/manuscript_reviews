@@ -1,0 +1,31 @@
+{
+ "tag": "petri_seq_overdispersion_20261215_172640",
+ "seed": 0,
+ "bins": [
+  0,
+  0.01,
+  0.03,
+  0.1,
+  0.3,
+  1,
+  3,
+  1000000000.0
+ ],
+ "manuscript": [
+  "adam_matrix_filtered2.csv",
+  "adam_matrix_filtered.csv",
+  "sample_15b_filtered.csv",
+  "VapC_biorep_t5B_filtered.csv",
+  "sample_13b_filtered.csv",
+  "sample_2b_filtered.csv",
+  "sample_15a_filtered.csv",
+  "sample_13a_filtered.csv",
+  "SHX_biorep4A.csv"
+ ],
+ "petri2024": [
+  "WT_1hr_20220331",
+  "WT_1hr_20220527"
+ ],
+ "detect_min_frac": 0.05,
+ "script": "scripts\\petri_seq_overdispersion.py"
+}

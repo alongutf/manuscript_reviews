@@ -1,0 +1,138 @@
+MATQ-seq Salmonella (GSE119888) - data inspection
+run 20261216_085924; table 5219 genes x 131 libraries; reads, no UMIs
+annotation: 0 table genes unmatched; biotypes {'protein_coding': 4672, 'tRNA': 174, 'ncRNA': 131, 'sRNA': 106, 'pseudogene': 72, 'rRNA': 51, 'antitoxin': 7, 'antisense': 5, 'ribozyme': 1}
+
+Libraries per condition (all / after removing 5 PCA outliers):
+  Late Stationary Phase  single  19 /  19   10-pooled  20 /  20
+  NaCl Shock             single  24 /  23   10-pooled  20 /  19
+  Anaerobic Shock        single  28 /  27   10-pooled  20 /  18
+  outliers: {'M2B7': {'condition': 'Anaerobic Shock', 'n_cells': 10}, 'M2C10': {'condition': 'Anaerobic Shock', 'n_cells': 1}, 'M2G3': {'condition': 'NaCl Shock', 'n_cells': 10}, 'M2H7': {'condition': 'NaCl Shock', 'n_cells': 1}, 'M3C4': {'condition': 'Anaerobic Shock', 'n_cells': 10}}
+
+Single cells (outliers removed): mean +/- sd (median, range)
+  [Late Stationary Phase] n = 19
+    total reads             79392 +/- 122030 (median 22795, 2835-521508)
+    rRNA+tRNA fraction      0.000 +/- 0.000 (median 0.000, 0.000-0.000)
+    non-rRNA/tRNA reads     79389 +/- 122028 (median 22795, 2835-521506)
+    mRNA reads (chrom.)     28035 +/- 36566 (median 10818, 2333-143153)
+    genes >5 reads (paper)  114 +/- 44 (median 120, 52-184)
+    CDS genes >0 reads      370 +/- 128 (median 347, 203-556)
+    top-1 gene mRNA share   0.290 +/- 0.186 (median 0.223, 0.076-0.720)
+    top-10 gene mRNA share  0.691 +/- 0.258 (median 0.823, 0.275-0.990)
+  [NaCl Shock] n = 23
+    total reads             920967 +/- 1104446 (median 675417, 4728-4094422)
+    rRNA+tRNA fraction      0.000 +/- 0.000 (median 0.000, 0.000-0.001)
+    non-rRNA/tRNA reads     920928 +/- 1104427 (median 675416, 4728-4094278)
+    mRNA reads (chrom.)     741839 +/- 888992 (median 507585, 2988-3332079)
+    genes >5 reads (paper)  206 +/- 80 (median 203, 96-436)
+    CDS genes >0 reads      536 +/- 158 (median 544, 324-949)
+    top-1 gene mRNA share   0.171 +/- 0.105 (median 0.152, 0.046-0.535)
+    top-10 gene mRNA share  0.664 +/- 0.188 (median 0.713, 0.266-0.892)
+  [Anaerobic Shock] n = 27
+    total reads             1208824 +/- 797003 (median 1164087, 18938-3401291)
+    rRNA+tRNA fraction      0.000 +/- 0.000 (median 0.000, 0.000-0.002)
+    non-rRNA/tRNA reads     1208739 +/- 796990 (median 1164078, 18937-3401269)
+    mRNA reads (chrom.)     837344 +/- 561904 (median 766084, 13821-2440714)
+    genes >5 reads (paper)  178 +/- 84 (median 174, 65-347)
+    CDS genes >0 reads      523 +/- 166 (median 510, 255-828)
+    top-1 gene mRNA share   0.316 +/- 0.196 (median 0.246, 0.032-0.868)
+    top-10 gene mRNA share  0.855 +/- 0.154 (median 0.894, 0.237-0.998)
+  [all] n = 69
+    total reads             801868 +/- 926208 (median 569413, 2835-4094422)
+    rRNA+tRNA fraction      0.000 +/- 0.000 (median 0.000, 0.000-0.002)
+    non-rRNA/tRNA reads     801822 +/- 926180 (median 567992, 2835-4094278)
+    mRNA reads (chrom.)     582656 +/- 705010 (median 454621, 2333-3332079)
+    genes >5 reads (paper)  170 +/- 81 (median 150, 52-436)
+    CDS genes >0 reads      485 +/- 168 (median 486, 203-949)
+    top-1 gene mRNA share   0.260 +/- 0.178 (median 0.207, 0.032-0.868)
+    top-10 gene mRNA share  0.746 +/- 0.215 (median 0.823, 0.237-0.998)
+
+10-cell pools (outliers removed): mean +/- sd (median, range)
+  [Late Stationary Phase] n = 20
+    total reads             868700 +/- 568512 (median 782573, 25943-2104912)
+    rRNA+tRNA fraction      0.000 +/- 0.000 (median 0.000, 0.000-0.000)
+    non-rRNA/tRNA reads     868690 +/- 568509 (median 782570, 25943-2104910)
+    mRNA reads (chrom.)     415847 +/- 357404 (median 371200, 16181-1214219)
+    genes >5 reads (paper)  192 +/- 69 (median 186, 66-302)
+    CDS genes >0 reads      599 +/- 246 (median 580, 218-966)
+    top-1 gene mRNA share   0.191 +/- 0.090 (median 0.166, 0.080-0.395)
+    top-10 gene mRNA share  0.746 +/- 0.135 (median 0.751, 0.466-0.952)
+  [NaCl Shock] n = 19
+    total reads             1977742 +/- 765948 (median 2216094, 668592-3012641)
+    rRNA+tRNA fraction      0.000 +/- 0.000 (median 0.000, 0.000-0.001)
+    non-rRNA/tRNA reads     1977567 +/- 765944 (median 2215452, 668227-3012216)
+    mRNA reads (chrom.)     1636979 +/- 610897 (median 1802296, 530032-2416665)
+    genes >5 reads (paper)  633 +/- 197 (median 720, 133-853)
+    CDS genes >0 reads      1201 +/- 281 (median 1272, 480-1528)
+    top-1 gene mRNA share   0.054 +/- 0.024 (median 0.045, 0.026-0.124)
+    top-10 gene mRNA share  0.278 +/- 0.092 (median 0.258, 0.168-0.557)
+  [Anaerobic Shock] n = 18
+    total reads             1658352 +/- 2056483 (median 1142896, 31675-7354220)
+    rRNA+tRNA fraction      0.000 +/- 0.000 (median 0.000, 0.000-0.000)
+    non-rRNA/tRNA reads     1658175 +/- 2056287 (median 1142672, 31675-7353261)
+    mRNA reads (chrom.)     1195091 +/- 1495951 (median 841716, 25285-5331586)
+    genes >5 reads (paper)  422 +/- 159 (median 360, 244-657)
+    CDS genes >0 reads      850 +/- 292 (median 820, 421-1452)
+    top-1 gene mRNA share   0.063 +/- 0.027 (median 0.056, 0.031-0.129)
+    top-10 gene mRNA share  0.326 +/- 0.100 (median 0.317, 0.191-0.604)
+  [all] n = 57
+    total reads             1487744 +/- 1345271 (median 1168298, 25943-7354220)
+    rRNA+tRNA fraction      0.000 +/- 0.000 (median 0.000, 0.000-0.001)
+    non-rRNA/tRNA reads     1487627 +/- 1345152 (median 1168128, 25943-7353261)
+    mRNA reads (chrom.)     1068968 +/- 1053363 (median 817996, 16181-5331586)
+    genes >5 reads (paper)  412 +/- 236 (median 309, 66-853)
+    CDS genes >0 reads      879 +/- 368 (median 871, 218-1528)
+    top-1 gene mRNA share   0.105 +/- 0.085 (median 0.071, 0.026-0.395)
+    top-10 gene mRNA share  0.457 +/- 0.241 (median 0.353, 0.168-0.952)
+
+Paper: genes >5 reads 170 +/- 81 (single), 413 +/- 237 (10-pooled); rRNA+tRNA ~93%.
+Here:  170 +/- 81 (single), 412 +/- 236 (10-pooled); rRNA+tRNA 0.000 (all libraries).
+
+Gene detection across single cells (protein-coding genes, outliers removed):
+  [Late Stationary Phase] n_cells = 19
+    pc_genes_in_annotation                     4672
+    pc_genes_detected_in_>=1_cell              2240
+    pc_genes_detected_in_>=2_cells             1311
+    pc_genes_detected_in_>=10pct_cells         1311
+    pc_genes_detected_in_>=50pct_cells         112
+    pc_genes_detected_in_all_cells             15
+    pc_genes_gt5_reads_in_>=50pct_cells        44
+    pc_genes_seen_in_exactly_1_cell            929
+    nonzero_fraction_over_detected_genes       0.165
+    nonzero_fraction_over_all_pc_genes         0.079
+    max_rank_of_gene_gene_correlation_matrix   18
+  [NaCl Shock] n_cells = 23
+    pc_genes_in_annotation                     4672
+    pc_genes_detected_in_>=1_cell              3008
+    pc_genes_detected_in_>=2_cells             2055
+    pc_genes_detected_in_>=10pct_cells         1473
+    pc_genes_detected_in_>=50pct_cells         196
+    pc_genes_detected_in_all_cells             19
+    pc_genes_gt5_reads_in_>=50pct_cells        65
+    pc_genes_seen_in_exactly_1_cell            953
+    nonzero_fraction_over_detected_genes       0.178
+    nonzero_fraction_over_all_pc_genes         0.115
+    max_rank_of_gene_gene_correlation_matrix   22
+  [Anaerobic Shock] n_cells = 27
+    pc_genes_in_annotation                     4672
+    pc_genes_detected_in_>=1_cell              3185
+    pc_genes_detected_in_>=2_cells             2184
+    pc_genes_detected_in_>=10pct_cells         1625
+    pc_genes_detected_in_>=50pct_cells         203
+    pc_genes_detected_in_all_cells             12
+    pc_genes_gt5_reads_in_>=50pct_cells        53
+    pc_genes_seen_in_exactly_1_cell            1001
+    nonzero_fraction_over_detected_genes       0.164
+    nonzero_fraction_over_all_pc_genes         0.112
+    max_rank_of_gene_gene_correlation_matrix   26
+  [all] n_cells = 69
+    pc_genes_in_annotation                     4672
+    pc_genes_detected_in_>=1_cell              3853
+    pc_genes_detected_in_>=2_cells             3154
+    pc_genes_detected_in_>=10pct_cells         1563
+    pc_genes_detected_in_>=50pct_cells         156
+    pc_genes_detected_in_all_cells             5
+    pc_genes_gt5_reads_in_>=50pct_cells        46
+    pc_genes_seen_in_exactly_1_cell            699
+    nonzero_fraction_over_detected_genes       0.126
+    nonzero_fraction_over_all_pc_genes         0.104
+    max_rank_of_gene_gene_correlation_matrix   68

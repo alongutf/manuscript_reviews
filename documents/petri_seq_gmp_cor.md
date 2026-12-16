@@ -55,6 +55,51 @@ The sections below are a chronological log. Several of their conclusions were la
    - `sample_15a` (Dis-Arrest) shows the same low-detection-gene signature with its published panel. The Reg/Dis gap survives the ≥5% rule.
    - The adam matrices' overdispersion at very low means (implied CV² of about 15) may be technical.
 
+### Summary figure of the current variant (2026-12-16)
+
+- Figure: `results/petri_seq/figures/petri_seq_summary_figure_20261216_085926.{svg,png}`. Table, eigenvalues and log: same tag in `raw/` and `logs/`. Script: `scripts/petri_seq_summary_figure.py`.
+- Variant: A2 of the notebook reproduction. Cells are the top 800 by total UMIs with rRNA included; then rRNA and non-coding features are removed; genes are the top 1600 by mean; old `get_eig_dist`, one scramble per call.
+- Panels:
+  - A: CCDF of the correlation spectrum in the manuscript format (figure 2 E–G).
+  - B: GMP-Cor (scramble seed 0), with 10 scramble seeds as dots. Bars are hatched when the top mode is carried by fewer than 20 cells.
+  - C: table of cell and gene statistics.
+- Results (seed 0; range over 10 seeds in brackets):
+
+| Population | Median UMI/cell (rRNA %) | Median mRNA/cell | Genes | Non-zero | GMP-Cor | Per gene (×10⁻³) | Top-mode cells |
+|---|---|---|---|---|---|---|---|
+| `WT_1hr_20220331` | 1107 (68%) | 360 | 1548 | 13.2% | 7.7 (6.9–8.0) | 5.0 | 93 |
+| `WT_1hr_20220527` | 1264 (75%) | 322 | 1579 | 12.3% | 5.7 (5.7–7.1) | 3.6 | 150 |
+| `d1_1hr_1_20220807` | 876 (76%) | 224 | 1533 | 9.5% | 7.7 (6.7–9.3) | 5.0 | 13 |
+| `t1_20min_WT_20210722` | 845 (75%) | 216 | 1561 | 8.8% | 4.4 (3.2–5.7) | 2.8 | 35 |
+| `tet1hr_20230919` | 233 (66%) | 81 | 1455 | 4.9% | 8.0 (5.6–11.0) | 5.5 | 1 |
+| `metG_pre_20231016` | 1441 (77%) | 362 | 1555 | 13.2% | 32.2 (30.4–33.3) | 20.7 | 7 |
+
+- **New:** the technical replicate `WT_1hr_20220527` gives 5.7 (seed median 6.1) under total-count ranking, with a population-wide top mode (about 150 cells). The two `WT_1hr` replicates agree within the scramble spread.
+- `WT_1hr_20220527` has no CSV in `rnaseq_correlations/data/tavazoee_2024`; it is read from the mtx export. Running `WT_1hr_20220331` from its mtx reproduces the CSV result exactly (7.733, 800 cells, 1548 genes).
+- No gene in these panels is detected in ≤3 cells: the mean-based gene selection avoids the low-detection modes of the Fano panels.
+- Still to do: next step 1 below (the main pipeline with total-count selection and 10 cell draws). This figure uses the notebook-style pipeline, one cell set per population.
+
+### Priority-1 populations (2026-12-16)
+
+- Figure: `results/petri_seq/figures/petri_seq_summary_figure_priority1_20261216_092127.{svg,png}` (same tag in `raw/` and `logs/`). Same pipeline as the summary figure above, 9 populations.
+- Exported from the RDS with `Rscript petri_seq_2024_export.R t1_undil_WT_20210722 wt_1hr_20231016 CFT073_1hr_20231016`.
+- Conditions (GEO GSE229435 and the paper's Methods; all SM9 medium at 37 °C):
+  - `t1_undil_WT_20210722`: wild-type MG1655 taken straight from the bioreactor after more than 12 h of steady exponential growth (sample t1, 2 h after OD600 = 0.1, flow stopped). **The only steady-exponential sample in the paper.**
+  - `wt_1hr_20231016`: wild type, overnight culture diluted, 1 h. A third `WT_1hr` day.
+  - `CFT073_1hr_20231016`: uropathogenic strain CFT073, overnight diluted, 1 h. Its counts use MG1655 gene names; the paper dropped CFT073-only accessory genes, so only shared genes are present (2,821 coding genes detected vs about 3,500 in MG1655 samples).
+- Results (seed 0; range over 10 scramble seeds; cell participation ratio of each mode above threshold):
+
+| Population | Median mRNA/cell (rRNA %) | Non-zero | GMP-Cor | Per gene (×10⁻³) | Cells per mode above threshold |
+|---|---|---|---|---|---|
+| `t1_undil_WT_20210722` | 124 (85%) | 6.4% | 3.2 (2.3–5.3) | 2.1 | 14, 20, 26, 49–104 |
+| `wt_1hr_20231016` | 246 (75%) | 9.3% | 5.2 (2.5–5.6) | 3.3 | 87, 15, 43–132 |
+| `CFT073_1hr_20231016` | 166 (78%) | 7.7% | 2.4 (1.6–2.4) | 1.6 | 9, 20, 55–128 |
+
+- **Three `WT_1hr` days:** 7.7, 5.7 and 5.2 (3.3–5.0×10⁻³ per gene). Each has a population-wide top mode (87–150 cells). This is the reproducibility result.
+- **Steady exponential growth (`t1_undil_WT`):** 3.2, lower than 1 h after dilution. It is also the shallowest wild-type sample (124 mRNA/cell, 85% rRNA), so the difference is not interpretable without matching depth. Its first two modes span 14 and 20 cells; the rest are population-wide.
+- **CFT073:** 2.4, with the top mode on about 9 cells. Lower depth and a smaller gene set; weak evidence either way.
+- Across wild-type samples GMP-Cor rises with median mRNA/cell (124 → 3.2; 216–246 → 4.4–5.2; 322–360 → 5.7–7.7, except `d1_1hr` 7.7 at 224). Depth is a likely confound for comparisons between PETRI-seq samples.
+
 ### Next steps
 
 1. **Rerun the main pipeline with total-count cell selection** (rRNA included in the ranking, then dropped): 1000 cells, manuscript gene selection, 10 draws.
@@ -75,6 +120,7 @@ The sections below are a chronological log. Several of their conclusions were la
 | `petri_seq_overdispersion.py` | Depth-corrected Fano factors, PETRI-seq vs manuscript |
 | `petri_seq_top2000_fullpanel.py` | Top 2000 cells (by mRNA) × all detected features |
 | `petri_seq_notebook_reproduction.py` | Reproduces `rnaseq_correlations/scripts/tavazoee_2024_data.ipynb`. Variants: A notebook, A2 total-ranked then biotype filter, B mRNA-ranked, C current `get_eig_dist` |
+| `petri_seq_summary_figure.py` | Summary figure of variant A2 (total-count ranking): CCDF spectra, GMP-Cor, cell and gene table |
 | `petri_seq_rrna_ranking_check.py` | Total vs mRNA cell ranking metrics for PETRI-seq (manuscript side: provenance doc §9) |
 
 ## Data

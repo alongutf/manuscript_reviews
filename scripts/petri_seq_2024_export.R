@@ -9,12 +9,13 @@
 #        <pop>_genes.csv    feature names (row order of the .mtx)
 #        <pop>_barcodes.csv barcode names (column order of the .mtx)
 #
-# Run from scripts/:  Rscript petri_seq_2024_export.R
+# Run from scripts/:  Rscript petri_seq_2024_export.R [POP1 POP2 ...]
 suppressMessages({library(Seurat); library(Matrix)})
 
 RDS  <- "C:/Users/owner/Documents/Projects/rnaseq_correlations/data/tavazoee_2024/GSE229435_seurat_full_with_CFT.rds"
 OUT  <- file.path("..", "data", "external", "PETRI_seq_GSE229435", "processed")
-POPS <- c("WT_1hr_20220331", "WT_1hr_20220527")
+POPS <- commandArgs(trailingOnly = TRUE)  # optional: population names; default below
+if (length(POPS) == 0) POPS <- c("WT_1hr_20220331", "WT_1hr_20220527")
 
 dir.create(OUT, recursive = TRUE, showWarnings = FALSE)
 so  <- readRDS(RDS)

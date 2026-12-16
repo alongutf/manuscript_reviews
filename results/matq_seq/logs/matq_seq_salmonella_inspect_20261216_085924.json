@@ -1,0 +1,748 @@
+{
+  "timestamp": "20261216_085924",
+  "script": "scripts/matq_seq_inspect.py",
+  "source": {
+    "paper": "Imdahl et al. 2020, Nat Microbiol 5:1202 (doi:10.1038/s41564-020-0774-1)",
+    "geo": "GSE119888",
+    "table": "GSE119888_salmonella_table.csv.gz",
+    "series_matrix": "GSE119888-GPL28338_series_matrix.txt.gz",
+    "annotation": "Salmonella_SL1344.ASM21085v2.40.gtf.gz"
+  },
+  "parameters": {
+    "outliers_removed": [
+      "M2G3",
+      "M3C4",
+      "M2H7",
+      "M2B7",
+      "M2C10"
+    ],
+    "detection_threshold_reads": 5,
+    "chromosome_seqname": "Chromosome",
+    "mRNA_definition": "Ensembl biotype protein_coding (chromosome; plasmid reported separately)"
+  },
+  "table_shape": {
+    "genes": 5219,
+    "libraries": 131
+  },
+  "libraries_without_metadata": [],
+  "genes_without_annotation": 0,
+  "biotype_counts": {
+    "protein_coding": 4672,
+    "tRNA": 174,
+    "ncRNA": 131,
+    "sRNA": 106,
+    "pseudogene": 72,
+    "rRNA": 51,
+    "antitoxin": 7,
+    "antisense": 5,
+    "ribozyme": 1
+  },
+  "rna_class_counts": {
+    "mRNA": 4463,
+    "other_ncRNA": 322,
+    "mRNA_plasmid": 209,
+    "tRNA": 174,
+    "rRNA": 51
+  },
+  "libraries_all": {
+    "1": {
+      "Late Stationary Phase": 19,
+      "NaCl Shock": 24,
+      "Anaerobic Shock": 28
+    },
+    "10": {
+      "Late Stationary Phase": 20,
+      "NaCl Shock": 20,
+      "Anaerobic Shock": 20
+    }
+  },
+  "libraries_after_outlier_removal": {
+    "1": {
+      "Late Stationary Phase": 19,
+      "NaCl Shock": 23,
+      "Anaerobic Shock": 27
+    },
+    "10": {
+      "Late Stationary Phase": 20,
+      "NaCl Shock": 19,
+      "Anaerobic Shock": 18
+    }
+  },
+  "outlier_identity": {
+    "M2B7": {
+      "condition": "Anaerobic Shock",
+      "n_cells": 10
+    },
+    "M2C10": {
+      "condition": "Anaerobic Shock",
+      "n_cells": 1
+    },
+    "M2G3": {
+      "condition": "NaCl Shock",
+      "n_cells": 10
+    },
+    "M2H7": {
+      "condition": "NaCl Shock",
+      "n_cells": 1
+    },
+    "M3C4": {
+      "condition": "Anaerobic Shock",
+      "n_cells": 10
+    }
+  },
+  "group_stats": {
+    "1cell|Late Stationary Phase": {
+      "total_reads": {
+        "n": 19,
+        "mean": 79391.57894736843,
+        "sd": 122030.47081151303,
+        "median": 22795.0,
+        "min": 2835.0,
+        "max": 521508.0
+      },
+      "non_rRNA_tRNA_reads": {
+        "n": 19,
+        "mean": 79389.21052631579,
+        "sd": 122028.04292164384,
+        "median": 22795.0,
+        "min": 2835.0,
+        "max": 521506.0
+      },
+      "mRNA_reads": {
+        "n": 19,
+        "mean": 28034.736842105263,
+        "sd": 36566.419921443565,
+        "median": 10818.0,
+        "min": 2333.0,
+        "max": 143153.0
+      },
+      "rRNA_tRNA_frac": {
+        "n": 19,
+        "mean": 1.984915145179271e-05,
+        "sd": 5.86460099988184e-05,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.00021765905036948951
+      },
+      "genes_detected_gt5_non_rRNA_tRNA": {
+        "n": 19,
+        "mean": 114.47368421052632,
+        "sd": 43.501428355926976,
+        "median": 120.0,
+        "min": 52.0,
+        "max": 184.0
+      },
+      "pc_genes_detected_gt0": {
+        "n": 19,
+        "mean": 369.7368421052632,
+        "sd": 128.40770230673823,
+        "median": 347.0,
+        "min": 203.0,
+        "max": 556.0
+      },
+      "pc_genes_detected_gt5": {
+        "n": 19,
+        "mean": 111.47368421052632,
+        "sd": 42.78157498146529,
+        "median": 117.0,
+        "min": 50.0,
+        "max": 180.0
+      },
+      "top1_gene_share_of_mRNA": {
+        "n": 19,
+        "mean": 0.2895375027835079,
+        "sd": 0.18570892418558102,
+        "median": 0.2227554820024824,
+        "min": 0.07597122302158274,
+        "max": 0.7195776468268746
+      },
+      "top10_gene_share_of_mRNA": {
+        "n": 19,
+        "mean": 0.6907213273592275,
+        "sd": 0.257731071061533,
+        "median": 0.8229730970526122,
+        "min": 0.2745323741007194,
+        "max": 0.9903589714334612
+      }
+    },
+    "1cell|NaCl Shock": {
+      "total_reads": {
+        "n": 23,
+        "mean": 920967.0,
+        "sd": 1104446.3985350719,
+        "median": 675417.0,
+        "min": 4728.0,
+        "max": 4094422.0
+      },
+      "non_rRNA_tRNA_reads": {
+        "n": 23,
+        "mean": 920928.0869565217,
+        "sd": 1104426.8237365114,
+        "median": 675416.0,
+        "min": 4728.0,
+        "max": 4094278.0
+      },
+      "mRNA_reads": {
+        "n": 23,
+        "mean": 741839.0434782609,
+        "sd": 888991.7485167973,
+        "median": 507585.0,
+        "min": 2988.0,
+        "max": 3332079.0
+      },
+      "rRNA_tRNA_frac": {
+        "n": 23,
+        "mean": 8.688237331097446e-05,
+        "sd": 0.00020339460874744899,
+        "median": 1.3791272537956167e-05,
+        "min": 0.0,
+        "max": 0.0009604545768248637
+      },
+      "genes_detected_gt5_non_rRNA_tRNA": {
+        "n": 23,
+        "mean": 206.04347826086956,
+        "sd": 80.10247882946261,
+        "median": 203.0,
+        "min": 96.0,
+        "max": 436.0
+      },
+      "pc_genes_detected_gt0": {
+        "n": 23,
+        "mean": 536.3478260869565,
+        "sd": 158.35621774848232,
+        "median": 544.0,
+        "min": 324.0,
+        "max": 949.0
+      },
+      "pc_genes_detected_gt5": {
+        "n": 23,
+        "mean": 201.04347826086956,
+        "sd": 79.2627840339104,
+        "median": 198.0,
+        "min": 94.0,
+        "max": 430.0
+      },
+      "top1_gene_share_of_mRNA": {
+        "n": 23,
+        "mean": 0.1711621172053248,
+        "sd": 0.10462649908207072,
+        "median": 0.1521477157088533,
+        "min": 0.04590059690197946,
+        "max": 0.5346416367261962
+      },
+      "top10_gene_share_of_mRNA": {
+        "n": 23,
+        "mean": 0.6635370523997582,
+        "sd": 0.18828557120753134,
+        "median": 0.7125287286455193,
+        "min": 0.2660997368682284,
+        "max": 0.8920693132489306
+      }
+    },
+    "1cell|Anaerobic Shock": {
+      "total_reads": {
+        "n": 27,
+        "mean": 1208823.8148148148,
+        "sd": 797003.38517793,
+        "median": 1164087.0,
+        "min": 18938.0,
+        "max": 3401291.0
+      },
+      "non_rRNA_tRNA_reads": {
+        "n": 27,
+        "mean": 1208739.111111111,
+        "sd": 796990.2158238029,
+        "median": 1164078.0,
+        "min": 18937.0,
+        "max": 3401269.0
+      },
+      "mRNA_reads": {
+        "n": 27,
+        "mean": 837344.4444444445,
+        "sd": 561903.7858374752,
+        "median": 766084.0,
+        "min": 13821.0,
+        "max": 2440714.0
+      },
+      "rRNA_tRNA_frac": {
+        "n": 27,
+        "mean": 0.00011017293099627605,
+        "sd": 0.0004785674147077204,
+        "median": 6.468132247431931e-06,
+        "min": 0.0,
+        "max": 0.0024955524373345885
+      },
+      "genes_detected_gt5_non_rRNA_tRNA": {
+        "n": 27,
+        "mean": 178.4814814814815,
+        "sd": 84.05235107239845,
+        "median": 174.0,
+        "min": 65.0,
+        "max": 347.0
+      },
+      "pc_genes_detected_gt0": {
+        "n": 27,
+        "mean": 523.1111111111111,
+        "sd": 166.17422121036643,
+        "median": 510.0,
+        "min": 255.0,
+        "max": 828.0
+      },
+      "pc_genes_detected_gt5": {
+        "n": 27,
+        "mean": 174.92592592592592,
+        "sd": 83.04166050192747,
+        "median": 171.0,
+        "min": 63.0,
+        "max": 342.0
+      },
+      "top1_gene_share_of_mRNA": {
+        "n": 27,
+        "mean": 0.31595747484941583,
+        "sd": 0.19595427790297576,
+        "median": 0.24588913786850422,
+        "min": 0.03168612930788949,
+        "max": 0.8676657685975153
+      },
+      "top10_gene_share_of_mRNA": {
+        "n": 27,
+        "mean": 0.8554970075342121,
+        "sd": 0.15392839451772208,
+        "median": 0.8939436461607544,
+        "min": 0.23696952435203647,
+        "max": 0.9975355216059378
+      }
+    },
+    "1cell|all": {
+      "total_reads": {
+        "n": 69,
+        "mean": 801868.463768116,
+        "sd": 926207.7114425916,
+        "median": 569413.0,
+        "min": 2835.0,
+        "max": 4094422.0
+      },
+      "non_rRNA_tRNA_reads": {
+        "n": 69,
+        "mean": 801821.695652174,
+        "sd": 926179.7888503249,
+        "median": 567992.0,
+        "min": 2835.0,
+        "max": 4094278.0
+      },
+      "mRNA_reads": {
+        "n": 69,
+        "mean": 582655.9130434783,
+        "sd": 705009.5930352282,
+        "median": 454621.0,
+        "min": 2333.0,
+        "max": 3332079.0
+      },
+      "rRNA_tRNA_frac": {
+        "n": 69,
+        "mean": 7.753764638602794e-05,
+        "sd": 0.0003213191305372182,
+        "median": 4.964827741755194e-06,
+        "min": 0.0,
+        "max": 0.0024955524373345885
+      },
+      "genes_detected_gt5_non_rRNA_tRNA": {
+        "n": 69,
+        "mean": 170.04347826086956,
+        "sd": 81.28660890776405,
+        "median": 150.0,
+        "min": 52.0,
+        "max": 436.0
+      },
+      "pc_genes_detected_gt0": {
+        "n": 69,
+        "mean": 485.28985507246375,
+        "sd": 167.97759842323472,
+        "median": 486.0,
+        "min": 203.0,
+        "max": 949.0
+      },
+      "pc_genes_detected_gt5": {
+        "n": 69,
+        "mean": 166.15942028985506,
+        "sd": 80.19638087558158,
+        "median": 145.0,
+        "min": 50.0,
+        "max": 430.0
+      },
+      "top1_gene_share_of_mRNA": {
+        "n": 69,
+        "mean": 0.2604172908629471,
+        "sd": 0.17750667686860377,
+        "median": 0.20696012906199585,
+        "min": 0.03168612930788949,
+        "max": 0.8676657685975153
+      },
+      "top10_gene_share_of_mRNA": {
+        "n": 69,
+        "mean": 0.74613734244121,
+        "sd": 0.21453815199181203,
+        "median": 0.8229730970526122,
+        "min": 0.23696952435203647,
+        "max": 0.9975355216059378
+      }
+    },
+    "10cell|Late Stationary Phase": {
+      "total_reads": {
+        "n": 20,
+        "mean": 868699.9,
+        "sd": 568512.1099197078,
+        "median": 782573.0,
+        "min": 25943.0,
+        "max": 2104912.0
+      },
+      "non_rRNA_tRNA_reads": {
+        "n": 20,
+        "mean": 868690.3,
+        "sd": 568508.5749239987,
+        "median": 782570.5,
+        "min": 25943.0,
+        "max": 2104910.0
+      },
+      "mRNA_reads": {
+        "n": 20,
+        "mean": 415847.4,
+        "sd": 357403.65190405917,
+        "median": 371200.0,
+        "min": 16181.0,
+        "max": 1214219.0
+      },
+      "rRNA_tRNA_frac": {
+        "n": 20,
+        "mean": 1.098872309385274e-05,
+        "sd": 2.9569353210359257e-05,
+        "median": 3.1027792000114e-06,
+        "min": 0.0,
+        "max": 0.00013379224702194477
+      },
+      "genes_detected_gt5_non_rRNA_tRNA": {
+        "n": 20,
+        "mean": 192.3,
+        "sd": 69.26995247428334,
+        "median": 186.0,
+        "min": 66.0,
+        "max": 302.0
+      },
+      "pc_genes_detected_gt0": {
+        "n": 20,
+        "mean": 599.15,
+        "sd": 246.2690601760603,
+        "median": 580.5,
+        "min": 218.0,
+        "max": 966.0
+      },
+      "pc_genes_detected_gt5": {
+        "n": 20,
+        "mean": 187.75,
+        "sd": 68.43427503817075,
+        "median": 181.0,
+        "min": 64.0,
+        "max": 296.0
+      },
+      "top1_gene_share_of_mRNA": {
+        "n": 20,
+        "mean": 0.19133220780738602,
+        "sd": 0.09015737754089163,
+        "median": 0.16640572272191873,
+        "min": 0.0801883980206284,
+        "max": 0.39532631325931505
+      },
+      "top10_gene_share_of_mRNA": {
+        "n": 20,
+        "mean": 0.7462439018415501,
+        "sd": 0.13541965482874407,
+        "median": 0.7509707389951277,
+        "min": 0.465688904787456,
+        "max": 0.9523688331336182
+      }
+    },
+    "10cell|NaCl Shock": {
+      "total_reads": {
+        "n": 19,
+        "mean": 1977741.6315789474,
+        "sd": 765947.8607298868,
+        "median": 2216094.0,
+        "min": 668592.0,
+        "max": 3012641.0
+      },
+      "non_rRNA_tRNA_reads": {
+        "n": 19,
+        "mean": 1977567.4210526317,
+        "sd": 765944.3529589481,
+        "median": 2215452.0,
+        "min": 668227.0,
+        "max": 3012216.0
+      },
+      "mRNA_reads": {
+        "n": 19,
+        "mean": 1636978.894736842,
+        "sd": 610897.4029855037,
+        "median": 1802296.0,
+        "min": 530032.0,
+        "max": 2416665.0
+      },
+      "rRNA_tRNA_frac": {
+        "n": 19,
+        "mean": 0.00011457800751360608,
+        "sd": 0.00014199438953639302,
+        "median": 5.704912725891326e-05,
+        "min": 7.4228028503562945e-06,
+        "max": 0.0005459233732979156
+      },
+      "genes_detected_gt5_non_rRNA_tRNA": {
+        "n": 19,
+        "mean": 633.4736842105264,
+        "sd": 196.56222323310038,
+        "median": 720.0,
+        "min": 133.0,
+        "max": 853.0
+      },
+      "pc_genes_detected_gt0": {
+        "n": 19,
+        "mean": 1201.2105263157894,
+        "sd": 281.40966163374475,
+        "median": 1272.0,
+        "min": 480.0,
+        "max": 1528.0
+      },
+      "pc_genes_detected_gt5": {
+        "n": 19,
+        "mean": 618.8421052631579,
+        "sd": 192.46825514813108,
+        "median": 700.0,
+        "min": 131.0,
+        "max": 832.0
+      },
+      "top1_gene_share_of_mRNA": {
+        "n": 19,
+        "mean": 0.05371137166615098,
+        "sd": 0.024440756275172365,
+        "median": 0.04513908120488452,
+        "min": 0.026485154717341065,
+        "max": 0.12381447820993564
+      },
+      "top10_gene_share_of_mRNA": {
+        "n": 19,
+        "mean": 0.27799890320906995,
+        "sd": 0.09211626989221666,
+        "median": 0.25844628966468935,
+        "min": 0.16787605476236472,
+        "max": 0.5570508122796788
+      }
+    },
+    "10cell|Anaerobic Shock": {
+      "total_reads": {
+        "n": 18,
+        "mean": 1658351.888888889,
+        "sd": 2056483.007026313,
+        "median": 1142896.5,
+        "min": 31675.0,
+        "max": 7354220.0
+      },
+      "non_rRNA_tRNA_reads": {
+        "n": 18,
+        "mean": 1658175.3333333333,
+        "sd": 2056286.6855295252,
+        "median": 1142672.5,
+        "min": 31675.0,
+        "max": 7353261.0
+      },
+      "mRNA_reads": {
+        "n": 18,
+        "mean": 1195090.611111111,
+        "sd": 1495951.2079736362,
+        "median": 841716.5,
+        "min": 25285.0,
+        "max": 5331586.0
+      },
+      "rRNA_tRNA_frac": {
+        "n": 18,
+        "mean": 0.00013107534004045538,
+        "sd": 0.0001268416962936898,
+        "median": 0.00011629127461470693,
+        "min": 0.0,
+        "max": 0.0004912865011254327
+      },
+      "genes_detected_gt5_non_rRNA_tRNA": {
+        "n": 18,
+        "mean": 421.77777777777777,
+        "sd": 159.3123294056477,
+        "median": 360.0,
+        "min": 244.0,
+        "max": 657.0
+      },
+      "pc_genes_detected_gt0": {
+        "n": 18,
+        "mean": 849.7777777777778,
+        "sd": 292.0722222439785,
+        "median": 820.0,
+        "min": 421.0,
+        "max": 1452.0
+      },
+      "pc_genes_detected_gt5": {
+        "n": 18,
+        "mean": 414.6111111111111,
+        "sd": 156.30518371927508,
+        "median": 354.5,
+        "min": 241.0,
+        "max": 645.0
+      },
+      "top1_gene_share_of_mRNA": {
+        "n": 18,
+        "mean": 0.06344180076050278,
+        "sd": 0.02733704554373362,
+        "median": 0.05568704251871183,
+        "min": 0.0313447087640636,
+        "max": 0.12889236238239016
+      },
+      "top10_gene_share_of_mRNA": {
+        "n": 18,
+        "mean": 0.3258491812906941,
+        "sd": 0.09990320586518431,
+        "median": 0.31719097555029796,
+        "min": 0.19086289705097567,
+        "max": 0.6038777753335909
+      }
+    },
+    "10cell|all": {
+      "total_reads": {
+        "n": 57,
+        "mean": 1487744.2631578948,
+        "sd": 1345271.212004672,
+        "median": 1168298.0,
+        "min": 25943.0,
+        "max": 7354220.0
+      },
+      "non_rRNA_tRNA_reads": {
+        "n": 57,
+        "mean": 1487627.0701754387,
+        "sd": 1345151.8108862266,
+        "median": 1168128.0,
+        "min": 25943.0,
+        "max": 7353261.0
+      },
+      "mRNA_reads": {
+        "n": 57,
+        "mean": 1068968.0350877193,
+        "sd": 1053362.5388116783,
+        "median": 817996.0,
+        "min": 16181.0,
+        "max": 5331586.0
+      },
+      "rRNA_tRNA_frac": {
+        "n": 57,
+        "mean": 8.34405741291889e-05,
+        "sd": 0.00012080797360290767,
+        "median": 2.4378518846733534e-05,
+        "min": 0.0,
+        "max": 0.0005459233732979156
+      },
+      "genes_detected_gt5_non_rRNA_tRNA": {
+        "n": 57,
+        "mean": 411.82456140350877,
+        "sd": 235.93046212262095,
+        "median": 309.0,
+        "min": 66.0,
+        "max": 853.0
+      },
+      "pc_genes_detected_gt0": {
+        "n": 57,
+        "mean": 878.9824561403509,
+        "sd": 367.9633857575307,
+        "median": 871.0,
+        "min": 218.0,
+        "max": 1528.0
+      },
+      "pc_genes_detected_gt5": {
+        "n": 57,
+        "mean": 403.0877192982456,
+        "sd": 230.88929634766484,
+        "median": 300.0,
+        "min": 64.0,
+        "max": 832.0
+      },
+      "top1_gene_share_of_mRNA": {
+        "n": 57,
+        "mean": 0.10507215142971296,
+        "sd": 0.08535927344389141,
+        "median": 0.0714825801198162,
+        "min": 0.026485154717341065,
+        "max": 0.39532631325931505
+      },
+      "top10_gene_share_of_mRNA": {
+        "n": 57,
+        "mean": 0.45740600808834786,
+        "sd": 0.24136764317728715,
+        "median": 0.3531828318791815,
+        "min": 0.16787605476236472,
+        "max": 0.9523688331336182
+      }
+    }
+  },
+  "single_cell_gene_stats": {
+    "Late Stationary Phase": {
+      "n_cells": 19,
+      "pc_genes_in_annotation": 4672,
+      "pc_genes_detected_in_>=1_cell": 2240,
+      "pc_genes_detected_in_>=2_cells": 1311,
+      "pc_genes_detected_in_>=10pct_cells": 1311,
+      "pc_genes_detected_in_>=50pct_cells": 112,
+      "pc_genes_detected_in_all_cells": 15,
+      "pc_genes_gt5_reads_in_>=50pct_cells": 44,
+      "pc_genes_seen_in_exactly_1_cell": 929,
+      "nonzero_fraction_over_detected_genes": 0.16506109022556392,
+      "nonzero_fraction_over_all_pc_genes": 0.07913887887527037,
+      "max_rank_of_gene_gene_correlation_matrix": 18
+    },
+    "NaCl Shock": {
+      "n_cells": 23,
+      "pc_genes_in_annotation": 4672,
+      "pc_genes_detected_in_>=1_cell": 3008,
+      "pc_genes_detected_in_>=2_cells": 2055,
+      "pc_genes_detected_in_>=10pct_cells": 1473,
+      "pc_genes_detected_in_>=50pct_cells": 196,
+      "pc_genes_detected_in_all_cells": 19,
+      "pc_genes_gt5_reads_in_>=50pct_cells": 65,
+      "pc_genes_seen_in_exactly_1_cell": 953,
+      "nonzero_fraction_over_detected_genes": 0.17830712303422758,
+      "nonzero_fraction_over_all_pc_genes": 0.11480047647409172,
+      "max_rank_of_gene_gene_correlation_matrix": 22
+    },
+    "Anaerobic Shock": {
+      "n_cells": 27,
+      "pc_genes_in_annotation": 4672,
+      "pc_genes_detected_in_>=1_cell": 3185,
+      "pc_genes_detected_in_>=2_cells": 2184,
+      "pc_genes_detected_in_>=10pct_cells": 1625,
+      "pc_genes_detected_in_>=50pct_cells": 203,
+      "pc_genes_detected_in_all_cells": 12,
+      "pc_genes_gt5_reads_in_>=50pct_cells": 53,
+      "pc_genes_seen_in_exactly_1_cell": 1001,
+      "nonzero_fraction_over_detected_genes": 0.16424210709924997,
+      "nonzero_fraction_over_all_pc_genes": 0.11196727549467275,
+      "max_rank_of_gene_gene_correlation_matrix": 26
+    },
+    "all": {
+      "n_cells": 69,
+      "pc_genes_in_annotation": 4672,
+      "pc_genes_detected_in_>=1_cell": 3853,
+      "pc_genes_detected_in_>=2_cells": 3154,
+      "pc_genes_detected_in_>=10pct_cells": 1563,
+      "pc_genes_detected_in_>=50pct_cells": 156,
+      "pc_genes_detected_in_all_cells": 5,
+      "pc_genes_gt5_reads_in_>=50pct_cells": 46,
+      "pc_genes_seen_in_exactly_1_cell": 699,
+      "nonzero_fraction_over_detected_genes": 0.12595116923759767,
+      "nonzero_fraction_over_all_pc_genes": 0.10387197240420885,
+      "max_rank_of_gene_gene_correlation_matrix": 68
+    }
+  },
+  "outputs": {
+    "libraries_csv": "results\\matq_seq\\raw\\matq_seq_salmonella_libraries_20261216_085924.csv"
+  }
+}

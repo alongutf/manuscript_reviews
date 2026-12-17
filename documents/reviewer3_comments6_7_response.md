@@ -261,7 +261,7 @@ made is about *sampling requirements*.
 **(d) Pseudobulk GMP-Cor.** We thank the reviewer for suggesting this test, which we carried out as
 described. For each dataset we pooled the existing cells at random into groups of m = 1, 2, 5, 10
 and 20 cells and summed their counts, giving N = n/m pseudo-samples. We then computed GMP-Cor on the
-pseudo-samples (four draws per m). Because pooling reduces the number of observations from about
+pseudo-samples (20 draws per m). Because pooling reduces the number of observations from about
 1,000 to about 50, we accounted for this in two ways:
 - We kept the ratio p/N fixed (p/N = 2) by using the 2N most variable genes at each m.
 - We added a **single-cell control** for every pooled matrix: N randomly chosen single cells on the
@@ -272,21 +272,23 @@ Mean GMP-Cor per condition (new Supplementary Fig. SZ):
 
 | Cells per pool (m) | Observations (N) | Reg-Arrest, pooled | Dis-Arrest, pooled | Reg-Arrest, single-cell control | Dis-Arrest, single-cell control |
 |---|---|---|---|---|---|
-| 1 | ~1,000 | 29.3 | 2.4 | 30.1 | 2.4 |
-| 2 | ~500 | 21.3 | 3.7 | 17.7 | 9.6 |
-| 5 | ~200 | 11.0 | 4.4 | 12.6 | 13.9 |
-| 10 | ~100 | 4.6 | 4.9 | 9.6 | 7.5 |
-| 20 | ~50 | 3.2 | 5.2 | 3.6 | 4.6 |
+| 1 | ~1,000 | 29.2 | 2.5 | 28.8 | 2.4 |
+| 2 | ~500 | 22.3 | 3.4 | 16.6 | 10.1 |
+| 5 | ~200 | 11.0 | 4.6 | 13.3 | 11.0 |
+| 10 | ~100 | 5.4 | 5.5 | 8.8 | 5.3 |
+| 20 | ~50 | 3.2 | 5.1 | 4.9 | 3.4 |
 
 Three conclusions follow.
 
 1. **Group averages lose the difference seen among individual cells.** At single-cell resolution,
    Reg-Arrest GMP-Cor is about 12 times that of Dis-Arrest. In pools of 10 or more cells the two are
-   indistinguishable (4.6 vs 4.9 at m = 10; 3.2 vs 5.2 at m = 20). The leading eigenvalue relative to
+   indistinguishable (5.4 vs 5.5 at m = 10; 3.2 vs 5.1 at m = 20). The leading eigenvalue relative to
    the null behaves the same way: it falls with pooling in Reg-Arrest (2.7 → 1.4) and rises slightly in
    Dis-Arrest (1.3 → 1.9).
 2. **Most of this loss comes from having fewer observations, not from averaging itself.** The
-   single-cell controls with the same N and p also lose the difference from N ≈ 200 downwards. The
+   single-cell controls with the same N and p lose most of the difference as well: from about
+   12-fold at N ≈ 1,000 to under 2-fold at N ≈ 100–50 (8.8 vs 5.3 and 4.9 vs 3.4), a residual gap
+   that is within the spread between datasets. The
    test therefore shows that GMP-Cor needs many observations of one condition, which is the sampling
    requirement described in (c). It does *not* show that pooled data behave "oppositely" to single
    cells. We have therefore removed the statement that "single-cell GMP-Cor behaves oppositely to
@@ -348,8 +350,8 @@ independently grown cultures, which would add culture-to-culture variation.
 > \cite{Sastry2019}, which is a related but distinct quantity. Within one condition, bulk designs
 > typically provide 3–10 replicate cultures, whereas a single scRNA-seq experiment provides ∼10³
 > cells. Consistent with this, pooling our cells into groups of 10 or more removed the difference in
-> GMP-Cor between Reg-Arrest and Dis-Arrest cells, as did reducing the number of single cells to the
-> same number of observations (Supplementary Fig. SZ). Single cells from one culture are not
+> GMP-Cor between Reg-Arrest and Dis-Arrest cells, and reducing the number of single cells to the
+> same number of observations removed most of it (Supplementary Fig. SZ). Single cells from one culture are not
 > independent cultures, so GMP-Cor measures cell-to-cell coordination within a population rather
 > than culture-to-culture variation.
 
@@ -389,13 +391,18 @@ independently grown cultures, which would add culture-to-culture variation.
    13a vs 13b comparison, but do not describe these samples as depth-matched.
 
 7. **The pseudobulk result does not support the old claim, and the draft says so.** The fixed-p/N
-   run (`pseudobulk_gmp_cor_20261214_164102`) is the main result. Reg = 13b, 15b, 2b; Dis = 13a,
-   15a, VapC overnight; four draws per m, so the m ≥ 5 values are noisy (single-cell control SDs up
-   to 27 in 13a). Consider rerunning with 20 draws before making the figure. The full-panel run
+   run (`pseudobulk_gmp_cor_20261216_150151`, 20 draws per m; same settings as the earlier 4-draw
+   run `_20261214_164102`, which it replaces) is the main result. Reg = 13b, 15b, 2b; Dis = 13a,
+   15a, VapC overnight. The between-draw SDs stay large (single-cell controls up to 16 in 13a), so
+   use SE or a CI of the mean for error bars, not SD. At m = 10 the single-cell control still shows
+   Reg > Dis (8.8 vs 5.3) while the pooled arm does not (5.4 vs 5.5), so averaging contributes a
+   little; hence "most of this loss" in conclusion 2. The condition means also hide dataset spread:
+   at m = 10–20 pooled, Dis 13a (~11) is above Reg 13b and 2b (≤ 3), and 15b stays at 8–11. The
+   full-panel run
    (`_allgenes_20261214_171444`, 20 draws) has N ≪ p at large m, which is why the draft treats it
    as secondary.
-8. **The exponential sample (Expira) collapses on pooling**: 33.3 → 3.2 already at m = 2 (fixed
-   p/N), and its single-cell control also drops, to 7.5. This fits its leading modes being carried
+8. **The exponential sample (Expira) collapses on pooling**: 32.3 → 3.8 already at m = 2 (fixed
+   p/N), and its single-cell control also drops, to 6.5. This fits its leading modes being carried
    by single cells, which pooling dilutes. It is left out of the letter. If the localised-mode caveat
    goes into the Discussion, this is supporting evidence for it.
 9. Add the citation key for PMID 31797920 (Sastry et al. 2019, *Nat. Commun.*) to the bibliography;
@@ -414,6 +421,6 @@ independently grown cultures, which would add culture-to-culture variation.
 | Per-cluster GMP-Cor (Fig. 1H) | `results/cluster_gmp_cor/cluster_gmp_cor_fig1h_20261213_134025.txt` |
 | Different-wiring simulation | `results/simulation_results/raw/subpopulation_mixing_50_50_20260714_164733.txt`; `documents/supplementary_note_simulation.tex` |
 | Noise ladder 45.0 → 32.6; projection 0.90 → 0.87; 91% mass; 96.8% zeros | `documents/eigenvector_block_recovery.md` |
-| Pseudobulk GMP-Cor, fixed p/N (condition means, single-cell controls, λ₁ ratio) | `results/pseudobulk_gmp_cor/raw/pseudobulk_gmp_cor_20261214_164102.txt`; figure `…/figures/pseudobulk_gmp_cor_20261214_164102.svg` |
+| Pseudobulk GMP-Cor, fixed p/N (condition means, single-cell controls, λ₁ ratio) | `results/pseudobulk_gmp_cor/raw/pseudobulk_gmp_cor_20261216_150151.txt`; figure `…/figures/pseudobulk_gmp_cor_20261216_150151.svg` |
 | Pseudobulk GMP-Cor, full panel (12× → 3×) | `results/pseudobulk_gmp_cor/raw/pseudobulk_gmp_cor_allgenes_20261214_171444.txt` |
 | Exp + VapC-2h mixture 41.2 (16.5, 28.5), dGMP 0.55 | `results/simulation_results/raw/inverted_subpopulation_mixing_20260830_105044.txt` (experimental reference block) |

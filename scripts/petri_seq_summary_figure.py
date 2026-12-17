@@ -82,8 +82,9 @@ def read_pop(pop, source):
     return old_df.AnnMat(m, bcs, genes)
 
 
-def a2_matrix(amat):
-    """Variant A2. Returns the cell x gene matrix and selection statistics. Needs cwd = OLD/scripts."""
+def a2_matrix(amat, names_out=None):
+    """Variant A2. Returns the cell x gene matrix and selection statistics. Needs cwd = OLD/scripts.
+    If names_out (a dict) is given, the selected cell barcodes and gene names are stored in it."""
     m0 = amat.m
     ir = np.where(amat.var_names == "rRNA")[0]
     tot0 = m0.sum(1)
@@ -101,7 +102,10 @@ def a2_matrix(amat):
     st["coding_detected"] = int((amat.m.sum(0) > 0).sum())
     amat.reset_filters()
     amat.filter_by_mean_expression(target_number=TARGET_GENES, plot=False)
-    m = amat.get_filtered_matrix().m.astype(float)
+    fm = amat.get_filtered_matrix()
+    m = fm.m.astype(float)
+    if names_out is not None:
+        names_out.update(cells=np.asarray(fm.obj_names), genes=np.asarray(fm.var_names))
     mrna_all = amat.m.sum(1)  # coding-gene UMIs per selected cell, before gene selection
     st.update(genes=int(m.shape[1]), median_mrna_umi=float(np.median(mrna_all)),
               median_panel_umi=float(np.median(m.sum(1))), nonzero=float((m > 0).mean()),

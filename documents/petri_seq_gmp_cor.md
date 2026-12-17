@@ -100,6 +100,23 @@ The sections below are a chronological log. Several of their conclusions were la
 - **CFT073:** 2.4, with the top mode on about 9 cells. Lower depth and a smaller gene set; weak evidence either way.
 - Across wild-type samples GMP-Cor rises with median mRNA/cell (124 → 3.2; 216–246 → 4.4–5.2; 322–360 → 5.7–7.7, except `d1_1hr` 7.7 at 224). Depth is a likely confound for comparisons between PETRI-seq samples.
 
+### Rebuttal figure (2026-12-17)
+
+- Figure: `results/petri_seq/figures/petri_seq_rebuttal_figure_20261217_153814.{svg,png}`. Script: `scripts/petri_seq_rebuttal_figure.py`. Response draft: `documents/reviewer5_comment2_4a_response.md`.
+- **Matrix size: about 1000 × 2000, the manuscript size.** The earlier 800 × 1600 was the old notebook's setting, with no principled basis. PETRI-seq uses the top 1000 cells by total UMIs and the top 2000 coding genes by mean; ties leave 1,952–1,971 genes.
+- **ProBac-seq comparison:** only `adam_matrix_filtered2`, the single McNulty exponential sample, as published (998 × 2,007).
+- **Results:**
+  - PETRI-seq `WT_1hr` cultures: 8.1, 6.2 and 5.4 at 235–340 mRNA per cell.
+  - ProBac-seq: 13.9 at 347 mRNA per cell.
+  - Counting only modes carried by ≥20 cells: PETRI-seq 4.2–6.2, ProBac-seq 10.9.
+  - Cultures 1 and 3 now have top modes carried by 5–6 cells; the ProBac-seq matrix has one 2-cell mode.
+- **Stationary PETRI-seq:**
+  - Both give 0: `WT_stat_20220331` at 11 mRNA per cell and 0.7% non-zero; `t4_undil_WT` at 24 and 1.4%.
+  - 98% of their genes are detected in <5% of cells. A ≥5% filter would leave 27 and 78 genes.
+  - No detection filter is applied to any dataset in this figure.
+  - Our Dis-Arrest matrices are 32–59 mRNA per cell and 1.9–3.6% non-zero; see the response draft's notes.
+- **Matrices for reproducibility:** `petri-seq_data/` holds the exact six matrices used (cells × genes, integer UMIs), with a README and `datasets.csv`. Each file was re-read and reproduces the figure's GMP-Cor exactly. Regenerate with `python petri_seq_rebuttal_figure.py --export <figure csv>`.
+
 ### Next steps
 
 1. **Rerun the main pipeline with total-count cell selection** (rRNA included in the ranking, then dropped): 1000 cells, manuscript gene selection, 10 draws.
@@ -121,6 +138,7 @@ The sections below are a chronological log. Several of their conclusions were la
 | `petri_seq_top2000_fullpanel.py` | Top 2000 cells (by mRNA) × all detected features |
 | `petri_seq_notebook_reproduction.py` | Reproduces `rnaseq_correlations/scripts/tavazoee_2024_data.ipynb`. Variants: A notebook, A2 total-ranked then biotype filter, B mRNA-ranked, C current `get_eig_dist` |
 | `petri_seq_summary_figure.py` | Summary figure of variant A2 (total-count ranking): CCDF spectra, GMP-Cor, cell and gene table |
+| `petri_seq_rebuttal_figure.py` | Rebuttal figure: PETRI-seq exponential ×3, ProBac-seq exponential through the same pipeline, PETRI-seq stationary ×2 |
 | `petri_seq_rrna_ranking_check.py` | Total vs mRNA cell ranking metrics for PETRI-seq (manuscript side: provenance doc §9) |
 
 ## Data

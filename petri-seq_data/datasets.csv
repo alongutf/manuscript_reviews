@@ -1,0 +1,7 @@
+file,platform,condition,cells,genes,median_panel_umi_per_cell,nonzero_pct,gmp_cor_seed0,source,figure_gmp_cor,match
+WT_1hr_20220331.csv,PETRI-seq,"WT, 1 h after dilution (culture 1)",1000,1967,334.0,10.29,8.101,GSE229435 (csv); top 1000 cells by total UMIs incl. rRNA; coding genes; top 2000 by mean,8.101,True
+WT_1hr_20220527.csv,PETRI-seq,"WT, 1 h after dilution (culture 2)",998,1971,297.5,9.7,6.187,GSE229435 (mtx); top 1000 cells by total UMIs incl. rRNA; coding genes; top 2000 by mean,6.187,True
+wt_1hr_20231016.csv,PETRI-seq,"WT, 1 h after dilution (culture 3)",997,1952,232.0,7.5,5.364,GSE229435 (mtx); top 1000 cells by total UMIs incl. rRNA; coding genes; top 2000 by mean,5.364,True
+WT_stat_20220331.csv,PETRI-seq,"WT, overnight stationary phase",995,1463,10.0,0.72,0.0,GSE229435 (csv); top 1000 cells by total UMIs incl. rRNA; coding genes; top 2000 by mean,0.0,True
+t4_undil_WT_20210722.csv,PETRI-seq,"WT, bioreactor, stationary phase",992,1797,23.0,1.35,0.0,GSE229435 (csv); top 1000 cells by total UMIs incl. rRNA; coding genes; top 2000 by mean,0.0,True
+adam_matrix_filtered2.csv,ProBac-seq,WT exponential (McNulty et al.; Fig. 2),998,2007,347.0,10.47,13.939,"data_for_paper/adam_matrix_filtered2.csv, unchanged (Fig. 2 matrix)",13.939,True

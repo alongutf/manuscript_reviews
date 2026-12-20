@@ -1,0 +1,522 @@
+================================================================================
+FIGURE SCRIPT FILE MANIFEST
+Everything needed to cleanly run the main (figure1-5) and supplementary
+(figure_s2-s12) figure scripts in a fresh repo, with no exploratory code.
+
+Generated 2026-09-29 from scripts/figures/ and scripts/supplementary_figures/.
+Every path listed under "REQUIRED" was checked and exists in the current repo.
+Paths are relative to the repo root. Nothing below has been moved or modified.
+================================================================================
+
+
+--------------------------------------------------------------------------------
+0. HOW THE SCRIPTS RESOLVE PATHS  (read this before restructuring anything)
+--------------------------------------------------------------------------------
+Two different conventions are in use. Preserve the directory depth exactly.
+
+(a) cwd-based  -- figure1.py, figure2.py, figure3.py, figure4.py, figure5.py,
+                  figure_s4.py
+    They compute:   root_dir = os.path.dirname(os.path.dirname(os.getcwd()))
+    => the process MUST be launched with cwd = scripts/figures/
+       (figure_s4.py lives in scripts/supplementary_figures/, which is also two
+        levels down, so it works from its own directory -- but it has NO
+        sys.path bootstrap, so figure_functions must be importable, e.g.
+        PYTHONPATH=scripts/figures)
+
+(b) __file__-based  -- all other supplementary scripts (s2, s3, s5-s12)
+    They compute:   _REPO = dirname(dirname(dirname(abspath(__file__))))
+    and insert  _REPO  and  _REPO/scripts/figures  onto sys.path themselves.
+    => run from scripts/supplementary_figures/ ; they find the repo root on
+       their own. These are the robust ones.
+
+Outputs (.pdf/.svg/.png) are written to the CURRENT WORKING DIRECTORY, not
+next to the script, except figure_s3 / figure_s11 / figure_s12 which write to
+their own directory.
+
+
+--------------------------------------------------------------------------------
+1. ALWAYS REQUIRED  (shared infrastructure -- copy these first)
+--------------------------------------------------------------------------------
+setup.py                                   # makes `src` importable (pip install -e .)
+environment.yml                            # conda env: rnaseq_correlations
+src/__init__.py
+src/analysis_functions.py                  # mp_distribution, get_eig_dist, get_eig_vectors
+src/data_functions.py                      # AnnMat, read_from_csv  (imports src.analysis_functions)
+scripts/figures/figure_functions.py        # PanelFigure -- used by EVERY figure script
+scripts/figures/permutation_pvalues.py     # p-value / GMP-Cor legend annotations
+results/data_metrics/data_metrics.csv      # read by permutation_pvalues at import time,
+                                           #   so it is required by anything that imports it
+
+Python packages (beyond numpy/scipy/pandas/matplotlib/seaborn):
+  scikit-learn, numba      (via src/analysis_functions.py)
+  umap-learn               (via src/data_functions.py -- imported at module load)
+  goatools                 (figure4.py only)
+  statsmodels              (src/simulations.py -> figure_s2.py)
+  Pillow (PIL)             (figure5.py panel A)
+  openpyxl                 (all pd.read_excel calls)
+
+
+================================================================================
+2. MAIN FIGURES
+================================================================================
+
+--------------------------------------------------------------------------------
+FIGURE 1  -- scripts/figures/figure1.py
+  run from: scripts/figures/      output: figure1.svg
+  imports:  figure_functions  (no src.* needed)
+--------------------------------------------------------------------------------
+REQUIRED DATA
+  kill curves/Kill_curve.csv                                        (panel C)
+  scanlag_data/kaplan_shx/t0.txt                                    (panel B)
+  scanlag_data/kaplan_shx/t1346.txt                                 (panel B)
+  scanlag_data/exp2/                                                (panel E -- whole dir,
+      os.listdir over all 9 files; the file NAMES carry the condition (EXP/CASP/SHX)):
+        REP1CASP_t31756Min_ax1.csv
+        REP1EXP_t00Min_ax1.csv
+        REP1SHX_t31756Min_ax1.csv
+        REP3CASP_t31756Min_ax1.csv
+        REP3EXP_t00Min_ax1.csv          <- read explicitly by name for t0
+        REP3SHX_t31756Min_ax1.csv
+        REP4CASP_t31673Min_ax1.csv
+        REP4EXP_t00Min_ax1.csv
+        REP4SHX_t31673Min_ax1.csv
+  scanpy/umap_coordinates_shx_paper_barcodes_20260818_142615.csv    (panels G, H)
+
+NOT READ BY THE SCRIPT (panels D and F are empty hide_axis placeholders; the
+artwork is pasted in afterwards). Copy only if you want the source artwork:
+  scripts/figures/figure1/experiment illustration.png
+  scripts/figures/figure1/rnaseq_illustration.svg
+  scripts/figures/figure1/tolerance_illustration.svg
+  scripts/figures/figure1/survival_data.csv        <- referenced by nothing; superseded
+                                                      by kill curves/Kill_curve.csv
+
+
+--------------------------------------------------------------------------------
+FIGURE 2  -- scripts/figures/figure2.py
+  run from: scripts/figures/      output: figure2.svg, figure2_preview.png
+  imports:  src.analysis_functions, src.data_functions, figure_functions,
+            permutation_pvalues
+--------------------------------------------------------------------------------
+REQUIRED DATA
+  ev_data/simulated_pcs.npy                       (panel D)
+  ev_data/Expira_biorep_t0A_filtered.npy          (panel E)
+  ev_data/deb_Ec_CDS_untreated.npy                (panel F)
+  ev_data/deb_KP_CDS_untreated.npy                (panel G)
+  model fit/model_alpha2_sigma0.txt               (panel B)
+  model fit/model_alpha2_sigma07.txt              (panel B)
+  model fit/model_alpha2_sigma08.txt              (panel B)
+  model fit/model_alpha2_sigma09.txt              (panel B)
+  results/data_metrics/data_metrics.csv           (p-values, via permutation_pvalues)
+Panels A and C are generated in-script (no input files).
+
+
+--------------------------------------------------------------------------------
+FIGURE 3  -- scripts/figures/figure3.py
+  run from: scripts/figures/      output: figure3.pdf, figure3_preview.png
+  imports:  src.analysis_functions, src.data_functions, figure_functions,
+            permutation_pvalues
+--------------------------------------------------------------------------------
+REQUIRED DATA
+  ev_data/sample_15b_filtered.npy                 (panel A)
+  ev_data/sample_15a_filtered.npy                 (panel B)
+  ev_data/simulated_pcs_0.9.npy                   (panel C)
+  ev_data/simulated_pcs_0.5.npy                   (panel D)
+  results/data_metrics/test8.csv                  (median reference lines, panel E)
+  results/data_metrics/data_metrics.csv           (box plot + p-values, panel E)
+
+NOT READ BY THE SCRIPT (leftovers in scripts/figures/figure3/):
+  dataset_summary_no_plasmid_genes.csv
+  scrambled_GMPcor.csv
+
+
+--------------------------------------------------------------------------------
+FIGURE 4  -- scripts/figures/figure4.py
+  run from: scripts/figures/      output: figure4.pdf, figure4_preview.png
+  imports:  figure_functions, goatools  (no src.* needed)
+--------------------------------------------------------------------------------
+REQUIRED DATA
+  panel A:
+    results/deseq_results/from counts/deseq2_results_disrupted.csv
+    results/deseq_results/from counts/deseq2_results_regulated.csv
+        !! folder name has a SPACE: "from counts", not "from_counts".
+           (results/GO_results/from_counts uses an UNDERSCORE. Both spellings
+            exist in the repo and both are needed -- do not normalise them.)
+    metadata/genomic.gtf                          (gene name -> NCBI gene ID)
+    metadata/go-basic.obo                         (GO DAG)
+    metadata/ecocyc.gaf                           (gene -> GO associations)
+    scripts/figures/figure4/GO_ID_name.csv        (GO ID -> display name)
+  panel B:
+    results/GO_results/from_counts/GOATOOLS_GO_enrichment_results_disrupted_down.csv
+    results/GO_results/from_counts/GOATOOLS_GO_enrichment_results_regulated_down.csv
+    scripts/figures/figure4/GO_diff_pvals.csv     (precomputed; NOT computed here)
+  panel C:
+    results/GO_results/time_series11/GOATOOLS_GO_enrichment_results_time_series1.csv
+    ... through ...time_series8.csv                (all 8 files required)
+  panel D:
+    scanlag_data/bulk time in shx/                 (whole dir, os.listdir; filenames
+        encode the SHX exposure time as "t<NNN>Min..."):
+          t00MinREP1EXP_ax1.csv        <- the t=0 file, required (sets the time origin)
+          t1201MinREP1EXP_ax1.csv
+          t2339MinREP1EXP_ax1.csv
+          t3439MinREP1EXP_ax1.csv
+          t4517Min_ax1.csv
+          t4547MinREP1EXP_ax1.csv
+          t6707MinREP1EXP_ax1.csv
+          t71730MinREP1EXP_ax1.csv
+          t81915MinREP1EXP_ax1.csv
+
+
+--------------------------------------------------------------------------------
+FIGURE 5  -- scripts/figures/figure5.py
+  run from: scripts/figures/      output: figure5.pdf, figure5_preview.png
+  imports:  src.analysis_functions, src.data_functions, figure_functions,
+            permutation_pvalues, PIL
+--------------------------------------------------------------------------------
+REQUIRED DATA
+  scripts/figures/figure5/biorender2.svg                (panel A -- schematic)
+  kill curves/20260719_VIGA24h_TolwoATC_Prep.xlsx       (panel B, sheet "MPN")
+  scanpy/umap_coordinates_vapc.csv                      (panels C and D)
+  ev_data/VapC_biorep_t2A_filtered.npy                  (panel E)
+  ev_data/VapC_biorep_tONA_filtered.npy                 (panel F)
+  results/data_metrics/data_metrics.csv                 (panel G bars + CIs; also
+                                                         p-values via permutation_pvalues)
+  scripts/figures/figure5/normalizedOD_at_20h.csv       (panel H)
+  scripts/figures/figure5/CTRLt0.csv                    (panel I)
+  scripts/figures/figure5/CTRLt1400.csv                 (panel I)
+  scripts/figures/figure5/VAPCt240.csv                  (panel I)
+  scripts/figures/figure5/VAPCt1400.csv                 (panel I)
+
+NOT READ BY THE SCRIPT (leftovers in scripts/figures/figure5/):
+  VAPCt360.csv
+  barplot_data.csv
+  dataset_summary_no_plasmid_genes.csv
+  scrambled_GMPcor.csv
+NOTE: the docstring of panel_B mentions "kill curves/VapC.xlsx" only to explain
+      why it is NOT used. Do not copy it.
+NOTE: get_data_for_plot()/plot_eigvals() are defined but never called; they are
+      the only reason src.data_functions is imported here. If you keep them, the
+      umap-learn dependency comes along with src/data_functions.py.
+
+
+================================================================================
+3. SUPPLEMENTARY FIGURES  (scripts/supplementary_figures/)
+   There is no figure_s1.py -- the supplement starts at S2.
+   Unless noted, run from scripts/supplementary_figures/ ; the script bootstraps
+   its own sys.path and needs figure_functions.py + permutation_pvalues.py to be
+   present at scripts/figures/.
+================================================================================
+
+--------------------------------------------------------------------------------
+FIGURE S2  -- figure_s2.py          output: figure_s2.pdf, figure_s2_preview.png
+  extra code dependency: src/simulations.py   (generate_gram_hub_matrix,
+                                               simulate_scRNA_data; needs
+                                               scikit-learn + statsmodels)
+--------------------------------------------------------------------------------
+  data_for_paper/sample_2b_filtered.csv         (real-data rank-plot comparison)
+  All other content is simulated in-script.
+
+--------------------------------------------------------------------------------
+FIGURE S3  -- figure_s3.py          output: figure_s3.pdf, figure_s3.png
+  (single-cell vs bulk concordance)
+--------------------------------------------------------------------------------
+  metadata/genomic.gtf                                  (gene synonyms)
+  metadata/gffFile_combined.gff                         (locus tag -> gene name)
+  bulk_data/All bulk data.xlsx                          (panel A: dis/reg)
+  bulk_data/exp0224_molecules_per_cell.csv              (panel A: exponential)
+  data_for_paper/Expira_biorep_t0A_filtered.csv         (panel A)
+  data_for_paper/sample_13a_filtered.csv                (panel A)
+  data_for_paper/sample_15b_filtered.csv                (panel A)
+  results/deseq_results/sc_pseudobulk/deseq2_results_disrupted_vs_control.csv  (panel B)
+  results/deseq_results/sc_pseudobulk/deseq2_results_regulated_vs_control.csv  (panel C)
+  results/deseq_results/from counts/deseq2_results_disrupted.csv               (panel B)
+  results/deseq_results/from counts/deseq2_results_regulated.csv               (panel C)
+  results/GO_results/sc_pseudobulk/sc_GO_FDR_comparison_down_N500_table.csv    (panel D)
+
+--------------------------------------------------------------------------------
+FIGURE S4  -- figure_s4.py          output: figure_s4.pdf
+  !! cwd-based path resolution AND no sys.path bootstrap.
+     Run as:  cd scripts/supplementary_figures && \
+              PYTHONPATH=../figures python figure_s4.py
+--------------------------------------------------------------------------------
+  results/deseq_results/from counts/deseq2_results_regulated.csv       (panel A)
+  results/deseq_results/from counts/deseq2_results_disrupted.csv       (panel B)
+  results/GO_results/from_counts/GOATOOLS_GO_enrichment_results_disrupted_down.csv
+  results/GO_results/from_counts/GOATOOLS_GO_enrichment_results_regulated_down.csv
+  results/GO_results/ercc_norm/GOATOOLS_GO_enrichment_results_disrupted_down.csv
+  results/GO_results/ercc_norm/GOATOOLS_GO_enrichment_results_regulated_down.csv
+  results/deseq_results/ercc_norm/deseq2_results_regulated.csv
+  results/deseq_results/ercc_norm/deseq2_results_disrupted.csv
+     (this is the one figure script that deliberately uses the ercc_norm variants
+      -- it is the from-counts vs ERCC-normalised comparison panel)
+
+--------------------------------------------------------------------------------
+FIGURE S5  -- figure_s5.py          output: figure_s5.pdf, figure_s5_preview.png
+  (CCDF grid over ALL datasets)
+--------------------------------------------------------------------------------
+  ev_data/titles.xlsx                     <- DRIVER: lists which samples to plot,
+                                             their display title and category
+  results/data_metrics/data_metrics.csv   <- GMP-Cor + permutation p per sample
+  ev_data/<stem>.npy for every row of titles.xlsx (17 files):
+      adam_matrix_filtered2.npy
+      deb_Ec_CDS_untreated.npy
+      deb_KP_CDS_untreated.npy
+      Expira_biorep_t0A_filtered.npy
+      sample_2b_filtered.npy
+      sample_13b_filtered.npy
+      sample_15b_filtered.npy
+      VapC_biorep_t2A_filtered.npy
+      VapC_biorep_t5A_filtered.npy
+      VapC_biorep_t5B_filtered.npy
+      VapC_biorep_tONA_filtered.npy
+      SHX_biorep2A.npy
+      SHX_biorep2B.npy
+      SHX_biorep4A.npy
+      SHX_biorep6A.npy
+      sample_15a_filtered.npy
+      sample_13a_filtered.npy
+  (the script skips, with a warning, any stem it cannot find -- so a missing
+   .npy silently drops a panel rather than erroring. Copy all 17.)
+
+--------------------------------------------------------------------------------
+FIGURE S6  -- figure_s6.py          output: figure_s6.pdf, figure_s6_preview.png
+FIGURE S6 panel A (standalone) -- figure_s6_panelA.py
+                                    output: figure_s6_panelA.svg + _preview.png
+--------------------------------------------------------------------------------
+  microscopy/all_positions_vapc.csv        (s6 and s6_panelA)
+  microscopy/all_positions_shx.csv         (s6 and s6_panelA)
+  microscopy/all_positions_exp.csv         (s6 only)
+  microscopy/images/shx2.png               (s6 only)
+  microscopy/images/shx_reg1.png           (s6 only)
+  microscopy/images/vapc.png               (s6 only)
+  microscopy/images/vapc_reg1.png          (s6 only)
+
+--------------------------------------------------------------------------------
+FIGURE S7  -- figure_s7.py          output: figure_s7.pdf, figure_s7_preview.png
+--------------------------------------------------------------------------------
+  microscopy/true_events.csv
+  microscopy/images/lineage_trench24_timeaxis.png
+      (the script hard-codes the pixel geometry of the time axis baked into this
+       image -- it cannot be swapped for a re-exported version)
+
+--------------------------------------------------------------------------------
+FIGURE S8  -- figure_s8.py          output: figure_s8.pdf, figure_s8_preview.png
+  (PC9 mammalian cancer line)
+--------------------------------------------------------------------------------
+  pc9_data/obs_metadata.csv                          (panel C, UMAP coords)
+  results/cancer_pc9/pc9_day14_gmp_cor.csv           (metrics)
+  results/cancer_pc9/ev_data/  (all 6 .npy):
+      14_rep1_high.npy  14_rep1_low.npy  14_rep1_med.npy
+      14_rep2_high.npy  14_rep2_low.npy  14_rep2_med.npy
+
+--------------------------------------------------------------------------------
+FIGURE S9  -- figure_s9.py          output: figure_s9.pdf, figure_s9_preview.png
+--------------------------------------------------------------------------------
+  scanlag_data/CASP+SHX/casp+shx.xlsx
+  scanlag_data/CASP+SHX/scanlag_summary.xlsx
+      (directory name contains a '+' -- safe on POSIX, watch it in shell globs)
+
+--------------------------------------------------------------------------------
+FIGURE S10 -- figure_s10.py         output: figure_s10.pdf, figure_s10_preview.png
+  (GMP-Cor calibration curve; supersedes the old figure3 panels E-F)
+--------------------------------------------------------------------------------
+  results/data_metrics/test8.csv                              (median ref lines)
+  results/data_metrics/data_metrics.csv                       (panel B box plot)
+  results/simulation_results/raw/rho_sweep_summary.txt        (panel A simulated)
+  model fit/gmp_sweep_alpha2/analytical_curve.csv             (panel A analytical)
+
+--------------------------------------------------------------------------------
+FIGURE S11 -- figure_s11.py         output: figure_s11.pdf, figure_s11_preview.png
+  extra code dependency: scripts/rpos_regulon_deseq.py   (DESEQ, REGULON,
+      load_regulon). Keep it at scripts/ -- the script puts _REPO/scripts on
+      sys.path to import it, and rpos_regulon_deseq derives its own ROOT from
+      its __file__.
+--------------------------------------------------------------------------------
+  metadata/regulondb_sigma38_regulon.txt
+  results/deseq_results/from counts/deseq2_results_disrupted.csv          (panel A)
+  results/deseq_results/from counts/deseq2_results_regulated.csv          (panel B)
+  results/deseq_results/aggregated_sc/deseq2_results_vapc-early_vs_exp.csv (panel C)
+
+--------------------------------------------------------------------------------
+FIGURE S12 -- figure_s12.py         output: figure_s12.pdf, figure_s12_preview.png
+  (sub-population mixing / subsampling robustness -- reads simulation JSON logs)
+--------------------------------------------------------------------------------
+  results/simulation_results/logs/inverted_subpopulation_mixing_20260830_105044.json
+  results/simulation_results/logs/subsampling_robustness_rho09_20260615_114715.json
+  results/simulation_results/logs/dataset_mixing_ratio_20260830_131921.json
+  results/simulation_results/logs/dataset_mixing_ratio_20260830_122400.json
+  results/subsampling_experimental/logs/subsampling_experimental_2b_20260830_113604.json
+  results/data_metrics/data_metrics.csv
+  scanpy/umap_coordinates_vapc.csv
+  !! These are exact, timestamped filenames -- they are hard-coded, so the
+     timestamps must be preserved verbatim on copy.
+
+
+================================================================================
+4. SCRIPTS TO LEAVE BEHIND
+================================================================================
+These live alongside the figure scripts but are NOT part of the main or
+supplementary figures:
+
+  scripts/figures/export_figure3_panels.py
+  scripts/figures/export_grc_fig2_split.py
+  scripts/figures/export_grc_panels.py
+  scripts/figures/export_panel_B_histograms.py
+        -- one-off panel exports for a conference presentation.
+
+  scripts/supplementary_figures/scanlag_1cdf.py
+        -- reads a hard-coded Windows path outside the repo:
+           G:\Other computers\...\GRC conference\figures\scanlag_data.xlsx
+           It cannot run in a clean repo as written. Drop it, or fix the path
+           first if the panel is still needed.
+
+
+================================================================================
+5. CONSOLIDATED COPY LIST  (union of everything REQUIRED above)
+   Directories are given whole where the script does an os.listdir over them.
+================================================================================
+setup.py
+environment.yml
+src/__init__.py
+src/analysis_functions.py
+src/data_functions.py
+src/simulations.py
+scripts/figures/figure_functions.py
+scripts/figures/permutation_pvalues.py
+scripts/figures/figure1.py
+scripts/figures/figure2.py
+scripts/figures/figure3.py
+scripts/figures/figure4.py
+scripts/figures/figure5.py
+scripts/figures/figure4/GO_ID_name.csv
+scripts/figures/figure4/GO_diff_pvals.csv
+scripts/figures/figure5/biorender2.svg
+scripts/figures/figure5/normalizedOD_at_20h.csv
+scripts/figures/figure5/CTRLt0.csv
+scripts/figures/figure5/CTRLt1400.csv
+scripts/figures/figure5/VAPCt240.csv
+scripts/figures/figure5/VAPCt1400.csv
+scripts/rpos_regulon_deseq.py
+scripts/supplementary_figures/figure_s2.py
+scripts/supplementary_figures/figure_s3.py
+scripts/supplementary_figures/figure_s4.py
+scripts/supplementary_figures/figure_s5.py
+scripts/supplementary_figures/figure_s6.py
+scripts/supplementary_figures/figure_s6_panelA.py
+scripts/supplementary_figures/figure_s7.py
+scripts/supplementary_figures/figure_s8.py
+scripts/supplementary_figures/figure_s9.py
+scripts/supplementary_figures/figure_s10.py
+scripts/supplementary_figures/figure_s11.py
+scripts/supplementary_figures/figure_s12.py
+
+bulk_data/All bulk data.xlsx
+bulk_data/exp0224_molecules_per_cell.csv
+
+data_for_paper/Expira_biorep_t0A_filtered.csv
+data_for_paper/sample_2b_filtered.csv
+data_for_paper/sample_13a_filtered.csv
+data_for_paper/sample_15b_filtered.csv
+
+ev_data/titles.xlsx
+ev_data/Expira_biorep_t0A_filtered.npy
+ev_data/SHX_biorep2A.npy
+ev_data/SHX_biorep2B.npy
+ev_data/SHX_biorep4A.npy
+ev_data/SHX_biorep6A.npy
+ev_data/VapC_biorep_t2A_filtered.npy
+ev_data/VapC_biorep_t5A_filtered.npy
+ev_data/VapC_biorep_t5B_filtered.npy
+ev_data/VapC_biorep_tONA_filtered.npy
+ev_data/adam_matrix_filtered2.npy
+ev_data/deb_Ec_CDS_untreated.npy
+ev_data/deb_KP_CDS_untreated.npy
+ev_data/sample_2b_filtered.npy
+ev_data/sample_13a_filtered.npy
+ev_data/sample_13b_filtered.npy
+ev_data/sample_15a_filtered.npy
+ev_data/sample_15b_filtered.npy
+ev_data/simulated_pcs.npy
+ev_data/simulated_pcs_0.5.npy
+ev_data/simulated_pcs_0.9.npy
+
+kill curves/Kill_curve.csv
+kill curves/20260719_VIGA24h_TolwoATC_Prep.xlsx
+
+metadata/genomic.gtf
+metadata/gffFile_combined.gff
+metadata/go-basic.obo
+metadata/ecocyc.gaf
+metadata/regulondb_sigma38_regulon.txt
+
+microscopy/all_positions_exp.csv
+microscopy/all_positions_shx.csv
+microscopy/all_positions_vapc.csv
+microscopy/true_events.csv
+microscopy/images/lineage_trench24_timeaxis.png
+microscopy/images/shx2.png
+microscopy/images/shx_reg1.png
+microscopy/images/vapc.png
+microscopy/images/vapc_reg1.png
+
+model fit/model_alpha2_sigma0.txt
+model fit/model_alpha2_sigma07.txt
+model fit/model_alpha2_sigma08.txt
+model fit/model_alpha2_sigma09.txt
+model fit/gmp_sweep_alpha2/analytical_curve.csv
+
+pc9_data/obs_metadata.csv
+
+results/GO_results/from_counts/GOATOOLS_GO_enrichment_results_disrupted_down.csv
+results/GO_results/from_counts/GOATOOLS_GO_enrichment_results_regulated_down.csv
+results/GO_results/ercc_norm/GOATOOLS_GO_enrichment_results_disrupted_down.csv
+results/GO_results/ercc_norm/GOATOOLS_GO_enrichment_results_regulated_down.csv
+results/GO_results/sc_pseudobulk/sc_GO_FDR_comparison_down_N500_table.csv
+results/GO_results/time_series11/          (all 8 GOATOOLS_..._time_series{1..8}.csv)
+results/cancer_pc9/pc9_day14_gmp_cor.csv
+results/cancer_pc9/ev_data/                (all 6 .npy)
+results/data_metrics/data_metrics.csv
+results/data_metrics/test8.csv
+results/deseq_results/from counts/deseq2_results_disrupted.csv
+results/deseq_results/from counts/deseq2_results_regulated.csv
+results/deseq_results/ercc_norm/deseq2_results_disrupted.csv
+results/deseq_results/ercc_norm/deseq2_results_regulated.csv
+results/deseq_results/sc_pseudobulk/deseq2_results_disrupted_vs_control.csv
+results/deseq_results/sc_pseudobulk/deseq2_results_regulated_vs_control.csv
+results/deseq_results/aggregated_sc/deseq2_results_vapc-early_vs_exp.csv
+results/simulation_results/raw/rho_sweep_summary.txt
+results/simulation_results/logs/inverted_subpopulation_mixing_20260830_105044.json
+results/simulation_results/logs/subsampling_robustness_rho09_20260615_114715.json
+results/simulation_results/logs/dataset_mixing_ratio_20260830_131921.json
+results/simulation_results/logs/dataset_mixing_ratio_20260830_122400.json
+results/subsampling_experimental/logs/subsampling_experimental_2b_20260830_113604.json
+
+scanlag_data/kaplan_shx/t0.txt
+scanlag_data/kaplan_shx/t1346.txt
+scanlag_data/exp2/                         (all 9 .csv)
+scanlag_data/bulk time in shx/             (all 9 .csv)
+scanlag_data/CASP+SHX/casp+shx.xlsx
+scanlag_data/CASP+SHX/scanlag_summary.xlsx
+
+scanpy/umap_coordinates_shx_paper_barcodes_20260818_142615.csv
+scanpy/umap_coordinates_vapc.csv
+
+
+================================================================================
+6. GOTCHAS SUMMARY
+================================================================================
+1. "results/deseq_results/from counts"  uses a SPACE.
+   "results/GO_results/from_counts"     uses an UNDERSCORE.
+   Both are correct as-is. Renaming either breaks figure3/4/s3/s4/s11.
+2. figure1-5 and figure_s4 depend on the process cwd, not on __file__.
+   Keep them exactly two directory levels below the repo root.
+3. figure_s4.py has no sys.path bootstrap -- it needs scripts/figures on
+   PYTHONPATH (or a copy of figure_functions.py beside it).
+4. permutation_pvalues.py reads results/data_metrics/data_metrics.csv lazily but
+   raises if the `permutation_p` column is absent. Copy the current version of
+   that CSV, not an older one.
+5. figure_s12 hard-codes timestamped JSON log filenames -- copy them verbatim.
+6. figure_s5 SKIPS missing .npy files with a warning instead of failing; verify
+   all 17 panels are present in the output.
+7. data_for_paper/ and ev_data/ each contain many more files than the figures
+   need; only the ones listed above are required.
+================================================================================

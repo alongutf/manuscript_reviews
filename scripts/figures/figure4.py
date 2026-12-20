@@ -436,16 +436,15 @@ def panel_D(ax):
         data = data - v_min
         return data / (v_max - v_min)
 
+    #get t0
+    data = pd.read_csv(os.path.join(data_dir, 't00MinREP1EXP_ax1.csv'), header=0)
+    t0 = np.median(data['X'])
+
     for file in os.listdir(data_dir):
         data = pd.read_csv(os.path.join(data_dir, file), header=0)
         # filenames encode the SHX exposure time as e.g. "t0Min...csv"; parse the
         # digits between the leading "t" (index 2) and "Min"
         time_point = int(file[2:file.find('Min')])
-        if time_point == 0:
-            # t0 = median start time of the t=0 sample, used to zero the lag-time
-            # axis for every curve (so x=0 means "at the median t0 start", not
-            # literal seconds-since-experiment-start)
-            t0 = np.median(data['X'])
         ax.plot(data['X']-t0, data['Y'], color=cmap(get_normalized_value(time_point, v_min, v_max)), label=time_point,
                 linewidth=1)
 

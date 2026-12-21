@@ -66,13 +66,17 @@ def parse_args():
     p.add_argument('--norm-sum', type=float, default=1.0)
     p.add_argument('--drop-tmrna', action='store_true')
     p.add_argument('--keep-reporters', action='store_true')
+    p.add_argument('--exclude-2b', action='store_true',
+                   help='drop sample_2b (UMAP batch "exp") cells; panel = intersection of the other 4. '
+                        'The UMAP coordinates and Leiden labels are kept as computed.')
     return p.parse_args()
 
 
 def load(args):
     """Return counts (cells x panel genes), per-cell table, and the gene panel."""
     um = pd.read_csv(UMAP, index_col=0)
-    mats = {b: pd.read_csv(os.path.join(PAPER, f), index_col=0) for b, f in BATCH_FILE.items()}
+    batch_file = {b: f for b, f in BATCH_FILE.items() if not (args.exclude_2b and b == 'exp')}
+    mats = {b: pd.read_csv(os.path.join(PAPER, f), index_col=0) for b, f in batch_file.items()}
     drop = PUBLISHED_DROP + ([] if args.keep_reporters else REPORTERS) \
         + (['tmRNA'] if args.drop_tmrna else [])
     panel = sorted(set.intersection(*[set(m.columns) for m in mats.values()]) - set(drop))
@@ -122,7 +126,8 @@ def depth_matched(idx_a, idx_b, depth, n, rng):
 def main():
     args = parse_args()
     ts = datetime.datetime.now().strftime('%Y%m%d_%H%M%S')
-    stem = 'cluster_gmp_cor_fig1h' + ('_notmrna' if args.drop_tmrna else '')
+    stem = 'cluster_gmp_cor_fig1h' + ('_notmrna' if args.drop_tmrna else '') \
+        + ('_no2b' if args.exclude_2b else '')
     X, cells, panel, drop, match = load(args)
     rng = np.random.default_rng(args.seed)
     cl, cond, bt = cells['cluster'].to_numpy(), cells['condition'].to_numpy(), cells['batch'].to_numpy()
@@ -131,11 +136,12 @@ def main():
         groups[f'cluster {c}: all'] = np.where(cl == c)[0]
         groups[f'cluster {c}: Dis'] = np.where((cl == c) & (cond == 'Dis'))[0]
         groups[f'cluster {c}: Reg'] = np.where((cl == c) & (cond == 'Reg'))[0]
-        groups[f'cluster {c}: Reg excl. 2b'] = np.where((cl == c) & (cond == 'Reg') & (bt != 'reg3'))[0]
+        if not args.exclude_2b:
+            groups[f'cluster {c}: Reg excl. 2b'] = np.where((cl == c) & (cond == 'Reg') & (bt != 'reg3'))[0]
     groups['control: all Dis cells'] = np.where(cond == 'Dis')[0]
     groups['control: all Reg cells'] = np.where(cond == 'Reg')[0]
     groups['control: all cells'] = np.arange(len(cells))
-    for b in ['dis1', 'dis2', 'reg1', 'reg2', 'reg3']:
+    for b in [b for b in ['dis1', 'dis2', 'reg1', 'reg2', 'reg3'] if b in set(bt)]:
         groups[f'sample: {b}'] = np.where(bt == b)[0]
 
     records, summary = [], []
@@ -198,10 +204,14 @@ def main():
         w(f'generated {ts}   script {os.path.abspath(__file__)}')
         w(f'UMAP   : {UMAP}')
         w(f'counts : data_for_paper, barcode match (matched, in UMAP, in matrix): {match}')
-        w(f'panel  : {len(panel)} genes = intersection of 5 panels minus {drop}')
+        w(f'panel  : {len(panel)} genes = intersection of {len(match)} panels minus {drop}')
         w(f'GMP-Cor: af.get_eig_dist(norm_method="sum", norm_sum={args.norm_sum}), rep=10 scrambles')
         w(f'n = {args.n} cells per draw for every group, {args.draws} draws; seed {args.seed}')
-        w('sample_2b (UMAP batch "exp") is Reg-Arrest and is labelled reg3 here.')
+        if args.exclude_2b:
+            w('sample_2b (UMAP batch "exp") EXCLUDED: its cells are dropped; UMAP coordinates and '
+              'Leiden labels of the remaining cells are unchanged (clusters computed with 2b present).')
+        else:
+            w('sample_2b (UMAP batch "exp") is Reg-Arrest and is labelled reg3 here.')
         w('med_counts / med_detected = per-cell panel counts / genes detected (rRNA excluded).')
         w()
         w('Cluster composition (cells):')
@@ -216,6 +226,7 @@ def main():
         w(D.to_string(index=False, float_format=lambda v: f'{v:.3f}'))
     with open(base + '.json', 'w', encoding='utf-8') as fh:
         json.dump(dict(timestamp=ts, script=os.path.abspath(__file__), umap=UMAP, params=vars(args),
+                       excluded_batches=['exp (sample_2b)'] if args.exclude_2b else [],
                        panel_size=len(panel), dropped=drop, barcode_match=match,
                        batch_rename=BATCH_RENAME, summary=summary, depth_checks=depth_rows,
                        composition=comp.to_dict()), fh, indent=2, default=float)

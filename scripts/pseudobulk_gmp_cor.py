@@ -1,6 +1,6 @@
 """
 Pseudobulk GMP-Cor at fixed alpha = p/N (Reviewer #3, comment 3.8; analysis C5 in
-documents/rebuttal2_response_suggestions.md). Quick directional test.
+documents/second_revision/responses/rebuttal2_response_suggestions.md). Quick directional test.
 
 Question
 --------

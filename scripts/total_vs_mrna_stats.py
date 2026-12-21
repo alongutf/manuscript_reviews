@@ -1,6 +1,6 @@
 """Total probe counts vs mRNA content: how large is the gap, and do they track?
 
-Section 8 of documents/gmp_cor_provenance_analysis.md shows that rRNA fraction
+Section 8 of documents/first_revision/analyses/gmp_cor_provenance_analysis.md shows that rRNA fraction
 differs between conditions, so thresholding on TOTAL counts does not mean the
 same thing across samples. This script quantifies that directly for all five
 samples: the rRNA fraction, the total->mRNA ratio, and the correlation between

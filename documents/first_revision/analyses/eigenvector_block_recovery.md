@@ -9,7 +9,7 @@
 
 `scripts/eigenvector_analysis.py` reads gene-level structure off the top-5 eigenvectors
 of the gene–gene correlation matrix, and on the experimental data returns a largely
-negative result (Reviewer #4, comment 1; `documents/supplementary_note_eigenvector.tex`):
+negative result (Reviewer #4, comment 1; `documents/manuscript/supplementary_note_eigenvector.tex`):
 the leading modes are delocalized (N_eff ≈ 470 of ~2000 genes) and recover no
 condition-specific GO program.
 
@@ -98,7 +98,7 @@ should. The earlier over-sparse run gave GMP-Cor 8.9, which would have been scor
 Dis-Arrest despite *identical ground-truth coupling* — so **GMP-Cor is strongly confounded
 by sequencing depth, and simulated and experimental values are comparable only at matched
 sparsity.** (This is the same depth confound already noted for the experimental data in
-`documents/gmp_cor_provenance_analysis.md`.)
+`documents/first_revision/analyses/gmp_cor_provenance_analysis.md`.)
 
 **GMP-Cor and the eigenvector read-out are limited by different things.** Down the same
 ladder GMP-Cor falls 45.0 → 32.6 (−28%) while the largest block's projection falls
@@ -112,7 +112,7 @@ precise. The pipeline demonstrably recovers a 77-gene block through realistic dr
 the failure to recover programs in the real data is not a sensitivity failure of the
 method — and this now holds at the real data's own sparsity, not only at an idealized
 depth — reading #1 above is supported, and caveat #2 of
-`documents/reviewer4_comment1_response.md` can be narrowed accordingly.
+`documents/first_revision/responses/reviewer4_comment1_response.md` can be narrowed accordingly.
 
 Two caveats should be stated with it:
 

@@ -9,7 +9,7 @@ Output : bulk_data/exp0224_molecules_per_cell.csv   (normalized matrix)
 
 The original count matrix is NEVER modified.
 
-See documents/bulk_ercc_normalization.md for a full written explanation of the
+See documents/pipelines/bulk_ercc_normalization.md for a full written explanation of the
 method, the formulas, and the assumptions behind every parameter.
 
 Run from the scripts/ directory (or anywhere; paths are resolved relative to the

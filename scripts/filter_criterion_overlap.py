@@ -1,6 +1,6 @@
 """Filtering on total counts vs on mRNA counts: do they select the same cells?
 
-Section 8 of documents/gmp_cor_provenance_analysis.md notes that `umi_min`
+Section 8 of documents/first_revision/analyses/gmp_cor_provenance_analysis.md notes that `umi_min`
 thresholds TOTAL counts, which are 70-92% rRNA depending on the sample. This
 script asks the practical question: if you swap the selection variable from
 total to mRNA, how much does the selected barcode set change, and what happens

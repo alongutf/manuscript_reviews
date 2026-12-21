@@ -6,7 +6,7 @@ Draft of 2026-12-17. It uses a small set of examples, one figure and one table:
 - Script: `scripts/petri_seq_rebuttal_figure.py`
 - Matrices used (cells × genes, for reproducibility): `petri-seq_data/` (see its README)
 
-The full exploration of the PETRI-seq data is logged in `documents/petri_seq_gmp_cor.md`.
+The full exploration of the PETRI-seq data is logged in `documents/second_revision/analyses/petri_seq_gmp_cor.md`.
 
 ---
 

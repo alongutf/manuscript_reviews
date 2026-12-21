@@ -152,7 +152,7 @@ def write_contrast_table(comp, out_path, n_show=4):
         return out + (f"  (+{len(parts) - n_show} more)" if len(parts) > n_show else "")
 
     lines = [
-        "Per-sample / per-mode pole contrasts (see documents/eigenvector_go_signed.md)",
+        "Per-sample / per-mode pole contrasts (see documents/first_revision/analyses/eigenvector_go_signed.md)",
         "POS = dominant (heavier squared-mass) pole, NEG = opposing pole; the labels are",
         "an orientation convention, not a direction of expression change.",
         "CONTRAST = both poles significantly enriched.",

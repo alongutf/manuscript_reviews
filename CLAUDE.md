@@ -28,7 +28,7 @@ All analyses run as Jupyter notebooks or Python scripts from the `scripts/` dire
 
 - **`simulations.py`**: functions for generating the synthetic scRNA-seq data. Additional functions for calculating metrics on the simulated data. `generate_gram_hub_matrix(..., return_structure=True)` also returns the ground-truth block labels/sizes/strengths used to build the correlation matrix.
 
-- **`eigenvector_validation.py`**: scores the top-N eigenvector loadings against those ground-truth blocks (per-mode best-block mass, effective number of blocks, top-loading-gene purity, per-block subspace projection, replicate stability) and runs the noise ladder `R_oracle -> latent -> true_counts -> observed`. See `documents/eigenvector_block_recovery.md`.
+- **`eigenvector_validation.py`**: scores the top-N eigenvector loadings against those ground-truth blocks (per-mode best-block mass, effective number of blocks, top-loading-gene purity, per-block subspace projection, replicate stability) and runs the noise ladder `R_oracle -> latent -> true_counts -> observed`. See `documents/first_revision/analyses/eigenvector_block_recovery.md`.
 
 ### `scripts/` — Analysis Pipelines
 
@@ -95,6 +95,12 @@ results/simulation_results/logs/     ← full parameter + results logs (.json)
 
 Naming convention: `<experiment_name>_<timestamp>.<ext>`  
 Example: `subpopulation_mixing_50_50_20260601_110038.svg`
+
+### Reviewer responses
+- Revision documents live in `documents/first_revision/` and `documents/second_revision/` (`reviewer_letters/`, `responses/`, `analyses/`).
+- Reviewer responses must be short and concise, in plain scientific language. State the finding, the evidence and the change to the manuscript.
+- Do not decorate responses with language that carries no content (e.g. "we are grateful for this insightful comment", "this greatly strengthens", "robustly demonstrates"). One brief thanks at most.
+- When a reviewer cites references, read them (abstract and, where available, full text; NCBI E-utilities works when PubMed pages are blocked) before drafting, and summarize what each one actually shows.
 
 ### Workflow
 - When running simulations document every parameter used for reproducibility in a log file

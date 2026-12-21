@@ -10,7 +10,7 @@ Panel titles are the short experiment names only — the `padj` cutoff is delibe
 in the titles. It is `padj < 0.05` for all three panels (see "Significance threshold" below).
 
 The statistics are identical to those in `scripts/rpos_regulon_volcano_fisher.py` /
-`documents/rpoS_regulon_deseq_analysis.md` — this figure is a three-panel, publication-styled
+`documents/first_revision/analyses/rpoS_regulon_deseq_analysis.md` — this figure is a three-panel, publication-styled
 extract of that 16-panel diagnostic figure, not a new analysis.
 
 ## How to run
@@ -102,7 +102,7 @@ This deliberately overrides `ALPHA_BY_FOLDER` in `scripts/rpos_regulon_deseq.py`
 `aggregated_sc` folder (panel C, Early VapC) to `padj < 0.01` because that data has roughly double
 the per-gene dispersion of the bulk sets (median `lfcSE` 0.50 vs 0.24). That stricter cutoff still
 governs the 16-panel diagnostic figure from `rpos_regulon_volcano_fisher.py` and the tables in
-`documents/rpoS_regulon_deseq_analysis.md`, which are **not** changed by this figure — so the
+`documents/first_revision/analyses/rpoS_regulon_deseq_analysis.md`, which are **not** changed by this figure — so the
 Early VapC row there (OR 0.60) and panel C here (OR 0.67) are the same test at two thresholds, not
 a discrepancy.
 
@@ -147,7 +147,7 @@ enrichment, `less` for depletion).
 a single gene set — the same convention the GO pipeline uses
 (`src/bulk_functions.py:190`, where goatools BH-corrects across the GO terms of *one* study and
 never across studies). Rationale and the sensitivity check are in
-`documents/rpoS_regulon_deseq_analysis.md`.
+`documents/first_revision/analyses/rpoS_regulon_deseq_analysis.md`.
 
 ---
 
@@ -221,7 +221,7 @@ unrounded values are in the table above and in the console output.
 
 Interpretation caveats — in particular that `disrupted` is a weak, unreplicated signal (Mann-Whitney
 on the same contrast gives p = 0.29) and that the `aggregated_sc` VapC contrasts do not reproduce
-the bulk VapC regulon repression — are in `documents/rpoS_regulon_deseq_analysis.md`.
+the bulk VapC regulon repression — are in `documents/first_revision/analyses/rpoS_regulon_deseq_analysis.md`.
 
 ---
 

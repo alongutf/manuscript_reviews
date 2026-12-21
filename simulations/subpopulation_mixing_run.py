@@ -1,6 +1,6 @@
 """
 Subpopulation mixing scenario — 50/50 runner.
-Implements Simulation Improvement #2 from documents/reviewer1_response_plan.md.
+Implements Simulation Improvement #2 from documents/first_revision/responses/reviewer1_response_plan.md.
 
 Two conditions compared:
   - DYSREGULATED: two sub-populations, each low rho (rho=0.1), different sigma seeds

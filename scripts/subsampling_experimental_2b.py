@@ -3,7 +3,7 @@ Cell-subsampling scaling of GMP-Cor on experimental data (Reviewer #1, comment 2
 
 Question
 --------
-The subsampling robustness analysis in `documents/subsampling_analysis.md` was done
+The subsampling robustness analysis in `documents/first_revision/analyses/subsampling_analysis.md` was done
 entirely on synthetic data, where the ground-truth correlation structure is known.
 Does a real dataset show the SAME scaling with cell number, or a different one?
 

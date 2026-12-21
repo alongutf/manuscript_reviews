@@ -165,7 +165,7 @@ describes.
 
 ## Internal notes (not for the reviewer)
 
-- Source of the numbers in this response: `documents/eigenvector_go_signed.md` and
+- Source of the numbers in this response: `documents/first_revision/analyses/eigenvector_go_signed.md` and
   `results/eigenvector_analysis/go_signed_comparison.csv` /
   `go_signed_contrast_table.txt` (per-mode sign split, 100 genes per pole, 18
   samples × 5 modes). Category counts use `results/data_metrics/data_metrics.csv`,
@@ -177,7 +177,7 @@ describes.
   subset" above; replace with the label used in the manuscript, and decide whether
   to present a result that appears in the subset but not in the full matrix (modes
   3 and 4 of the full `adam_matrix_filtered` return nothing).
-- Limitation 4 summarises `documents/eigenvector_weighted_loading_signed.md`: the
+- Limitation 4 summarises `documents/first_revision/analyses/eigenvector_weighted_loading_signed.md`: the
   weighted-loading score without the absolute value (`signed_i = Σ v_{k,i} λ_k / P`)
   gives 4 of 18 samples with terms versus 3 for the published `|v|` score, and its
   gene ranking is not reproducible across sign conventions (median 53% sign

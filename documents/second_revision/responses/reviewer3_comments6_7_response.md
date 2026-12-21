@@ -1,7 +1,7 @@
 # Reviewer #3, comments 6, 7 and 8: response draft (round 2)
 
-Draft of 2026-12-16. Built from `documents/Revision2_letter.docx` and the suggestions in
-`documents/rebuttal2_response_suggestions.md` (§3.6, §3.7, §3.8). Comments 7 and 8 overlap and are
+Draft of 2026-12-16. Built from `documents/second_revision/reviewer_letters/Revision2_letter.docx` and the suggestions in
+`documents/second_revision/responses/rebuttal2_response_suggestions.md` (§3.6, §3.7, §3.8). Comments 7 and 8 overlap and are
 answered together. Every number has a source listed at the
 end. Items in **[square brackets]** are placeholders or decisions for the authors. Read the "Notes for
 the authors" section before sending.
@@ -380,7 +380,7 @@ independently grown cultures, which would add culture-to-culture variation.
    rows within that table. Cluster 0 is a depth cluster. Reviewer #5 (comment 2.3) asks about the same
    cluster, so keep the two answers consistent.
 4. **The detection-matched result (25.2 vs 2.7)** is the `equate_reg_n1000` run
-   (`documents/gmp_cor_provenance_analysis.md`). Cells there are still selected on total counts
+   (`documents/first_revision/analyses/gmp_cor_provenance_analysis.md`). Cells there are still selected on total counts
    (rRNA included), which leaves a 1.6-fold mRNA depth gap. That is acceptable to quote, but say
    "detection-matched", not "depth-matched".
 5. **Per-sample GMP-Cor values** (2.5, 21.9, 4.7, 27.8) are the published `sum_denoised_ev` in
@@ -415,12 +415,12 @@ independently grown cultures, which would add culture-to-culture variation.
 | Per-cell detected genes and UMIs, medians and means | `results/per_cell_distributions/genes_per_cell_summary.csv`, `umi_per_cell_no_tmRNA_summary.csv`; violins `*_violin.svg` |
 | Non-zero fraction 1.9–12.4%, cells with <20 genes, 5th–95th percentiles | Computed 2026-12-16 from `data_for_paper/*.csv` (genes with count > 0 per cell) |
 | Per-sample GMP-Cor | `results/data_metrics/data_metrics.csv`, column `sum_denoised_ev` |
-| Detection-matched 25.2 vs 2.7 | `documents/gmp_cor_provenance_analysis.md`, run `reg_n1000_20260719_185739` |
+| Detection-matched 25.2 vs 2.7 | `documents/first_revision/analyses/gmp_cor_provenance_analysis.md`, run `reg_n1000_20260719_185739` |
 | Participation ratio 1.3 of 852; draw range 0.03–12.6; 7.3 vs 3.3 by cluster | `results/dis_arrest_clusters/raw/dis_arrest_cluster_test_20260916_112903.txt` |
 | Top mode carried by 340–560 cells in Reg/SHX datasets | Participation-ratio check of 2026-12-15 (project memory note); recompute with `scripts/eigenvalue_permutation_test.py` preprocessing before quoting |
 | Per-cluster GMP-Cor (Fig. 1H) | `results/cluster_gmp_cor/cluster_gmp_cor_fig1h_20261213_134025.txt` |
-| Different-wiring simulation | `results/simulation_results/raw/subpopulation_mixing_50_50_20260714_164733.txt`; `documents/supplementary_note_simulation.tex` |
-| Noise ladder 45.0 → 32.6; projection 0.90 → 0.87; 91% mass; 96.8% zeros | `documents/eigenvector_block_recovery.md` |
+| Different-wiring simulation | `results/simulation_results/raw/subpopulation_mixing_50_50_20260714_164733.txt`; `documents/manuscript/supplementary_note_simulation.tex` |
+| Noise ladder 45.0 → 32.6; projection 0.90 → 0.87; 91% mass; 96.8% zeros | `documents/first_revision/analyses/eigenvector_block_recovery.md` |
 | Pseudobulk GMP-Cor, fixed p/N (condition means, single-cell controls, λ₁ ratio) | `results/pseudobulk_gmp_cor/raw/pseudobulk_gmp_cor_20261216_150151.txt`; figure `…/figures/pseudobulk_gmp_cor_20261216_150151.svg` |
 | Pseudobulk GMP-Cor, full panel (12× → 3×) | `results/pseudobulk_gmp_cor/raw/pseudobulk_gmp_cor_allgenes_20261214_171444.txt` |
 | Exp + VapC-2h mixture 41.2 (16.5, 28.5), dGMP 0.55 | `results/simulation_results/raw/inverted_subpopulation_mixing_20260830_105044.txt` (experimental reference block) |

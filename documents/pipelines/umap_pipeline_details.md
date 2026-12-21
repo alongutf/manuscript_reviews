@@ -4,7 +4,7 @@
 **Scripts:** `scripts/umap_paper_barcodes.py`, `scripts/plot_umap_comparison.py`
 **Outputs:** `scanpy/` (coordinates, figures, marker tables) · `scripts/logs/` (JSON logs)
 
-Companion to [`gmp_cor_provenance_analysis.md`](gmp_cor_provenance_analysis.md),
+Companion to [`gmp_cor_provenance_analysis.md`](../first_revision/analyses/gmp_cor_provenance_analysis.md),
 which covers the barcode discrepancy between `data_for_paper/` and the h5ad.
 
 ---

@@ -42,7 +42,7 @@ quoted in the rebuttal.
 **Per-cluster.** `results/cluster_gmp_cor/` — GMP-Cor per sample x leiden cluster, from both
 `data_for_paper` and `data/scanpy_shx.h5ad`.
 
-**Robustness.** `documents/subsampling_analysis.md` — four cell/gene subsampling experiments at
+**Robustness.** `documents/first_revision/analyses/subsampling_analysis.md` — four cell/gene subsampling experiments at
 rho = 0.9.
 
 ---

@@ -102,7 +102,7 @@ The sections below are a chronological log. Several of their conclusions were la
 
 ### Rebuttal figure (2026-12-17)
 
-- Figure: `results/petri_seq/figures/petri_seq_rebuttal_figure_20261217_153814.{svg,png}`. Script: `scripts/petri_seq_rebuttal_figure.py`. Response draft: `documents/reviewer5_comment2_4a_response.md`.
+- Figure: `results/petri_seq/figures/petri_seq_rebuttal_figure_20261217_153814.{svg,png}`. Script: `scripts/petri_seq_rebuttal_figure.py`. Response draft: `documents/second_revision/responses/reviewer5_comment2_4a_response.md`.
 - **Matrix size: about 1000 × 2000, the manuscript size.** The earlier 800 × 1600 was the old notebook's setting, with no principled basis. PETRI-seq uses the top 1000 cells by total UMIs and the top 2000 coding genes by mean; ties leave 1,952–1,971 genes.
 - **ProBac-seq comparison:** only `adam_matrix_filtered2`, the single McNulty exponential sample, as published (998 × 2,007).
 - **Results:**

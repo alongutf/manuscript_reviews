@@ -5,7 +5,7 @@
 `summary.csv`, `summary.txt`
 **Controls:** `results/eigenvector_analysis/weighted_loading/go/` (absolute-value score,
 top 50, `scripts/eigenvector_weighted_loading_go.py`)
-**Sibling analysis:** `documents/eigenvector_go_signed.md` (the per-mode version, which works)
+**Sibling analysis:** `documents/first_revision/analyses/eigenvector_go_signed.md` (the per-mode version, which works)
 
 ## What was run
 
@@ -81,7 +81,7 @@ under either signed cutoff: its translation genes split across the two poles.
 
 ## Recommendation
 
-Report the per-mode sign split (`documents/eigenvector_go_signed.md`), not this one. The
+Report the per-mode sign split (`documents/first_revision/analyses/eigenvector_go_signed.md`), not this one. The
 weighted-loading score aggregates across modes, and aggregation across modes is only
 meaningful for a sign-invariant quantity — `|v|` as published, or `v²` as in
 `coordination_score`. If a signed gene-level read-out is wanted, the defensible version is

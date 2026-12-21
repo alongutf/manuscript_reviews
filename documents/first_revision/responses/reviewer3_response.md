@@ -1,14 +1,14 @@
 # Response to Reviewer #3 — draft
 
 *Draft, 2026-08-20. Point-by-point suggestions only; not merged into
-`documents/Rebuttal02032026.docx`.*
+`documents/first_revision/reviewer_letters/Rebuttal02032026.docx`.*
 
 **New data / analyses this draft leans on**
 
 | # | New material | Where it lives | Answers |
 |---|---|---|---|
 | N1 | Mother-machine microscopy of SHX-induced arrest (28 trenches, 197 tracks, 155 validated halt events, 62 divisions) | `microscopy/true_events.csv`, Fig. S7 | Major 3, 7 |
-| N2 | RegulonDB sigma-38 (RpoS) sigmulon tested against every DESeq2 contrast (n = 344 genes, RegulonDB 14.5.0) | `documents/rpoS_regulon_deseq_analysis.md`, Fig. S11 | Major 2, 4, 5 |
+| N2 | RegulonDB sigma-38 (RpoS) sigmulon tested against every DESeq2 contrast (n = 344 genes, RegulonDB 14.5.0) | `documents/first_revision/analyses/rpoS_regulon_deseq_analysis.md`, Fig. S11 | Major 2, 4, 5 |
 | N3 | New ampicillin kill curves for VapC-arrested vs. Reg-Arrest cells, 3 biological replicates, MPN | `kill curves/20260719_VIGA24h_TolwoATC_Prep.xlsx`, Fig. 5B | Major 1, 5, 6 |
 | N4 | Lag-time distributions for the symmetric control **Reg-Arrest + SHX** alongside Reg-Arrest and Dis-Arrest | `scanlag_data/CASP+SHX/`, Fig. S9 | Major 4, 7 |
 | N5 | Single-cell morphology and reporter-expression quantification (cell area and constitutive fluorescence, 4 conditions, n = 378–943 cells) | `microscopy/all_positions_*.csv`, Fig. S6 | Major 5, 7 |
@@ -117,7 +117,7 @@ actively running counter to it. We report this as a *concordance* between our me
 the established RpoS framework, with two caveats stated in the text: the Dis-Arrest signal
 is weak and the two statistical framings disagree on it, and the aggregated single-cell
 VapC contrasts do not reproduce the bulk VapC regulon effect (all eight odds ratios between
-0.60 and 1.19; see `documents/rpoS_regulon_deseq_analysis.md` for the full treatment,
+0.60 and 1.19; see `documents/first_revision/analyses/rpoS_regulon_deseq_analysis.md` for the full treatment,
 including why this is not a power problem). We flag the latter as unresolved rather than
 smoothing over it.
 

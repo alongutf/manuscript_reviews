@@ -149,12 +149,12 @@ the gene panel is fixed, p stays at 2058-2070 of 2071, and detection per cell is
 transcriptionally *coordinated* sample as opposed to a dysregulated one. Note that
 `sample_2b` is the **exponential-growth** sample (`exp` in `scanpy_shx.h5ad`) and not
 the Reg-Arrest condition, which is `sample_13b` / `sample_15b` — the label should not be
-read as "Reg-Arrest". See `documents/gmp_cor_provenance_analysis.md` §2.
+read as "Reg-Arrest". See `documents/first_revision/analyses/gmp_cor_provenance_analysis.md` §2.
 
 ## Panel D — gene subsampling at a fixed cell:gene ratio
 
 `results/simulation_results/logs/subsampling_robustness_rho09_20260615_114715.json`
-(Experiment 1 of `documents/subsampling_analysis.md`). Cells and genes are subsampled
+(Experiment 1 of `documents/first_revision/analyses/subsampling_analysis.md`). Cells and genes are subsampled
 together to hold the cell:gene ratio at 1:2 (200c/400g … 1000c/2000g), which holds the
 Marchenko-Pastur noise edge fixed and isolates the dependence on gene count.
 

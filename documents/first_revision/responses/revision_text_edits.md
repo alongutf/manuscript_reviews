@@ -1,6 +1,6 @@
 # Point-by-point suggested text edits to `main.tex`
 
-Prepared against `documents/Rebuttal20082026.docx` and the current `documents/main.tex`
+Prepared against `documents/first_revision/reviewer_letters/Rebuttal20082026.docx` and the current `documents/manuscript/main.tex`
 (line numbers refer to the current file). **No edits have been made to the LaTeX source.**
 
 ## Status summary
@@ -460,7 +460,7 @@ Fig. S8 is never cited). Place it at the end of §2.2, after the GO time-course:
 > not confined to the impairment of one regulatory axis: it extends to cellular stress-response
 > programs more broadly.
 
-*(Note: `documents/rpoS_regulon_deseq_analysis.md` and the RegulonDB provenance should be cited in
+*(Note: `documents/first_revision/analyses/rpoS_regulon_deseq_analysis.md` and the RegulonDB provenance should be cited in
 Methods; add a short "RpoS regulon annotation" Methods paragraph naming the RegulonDB release/date
 and the statistical test used.)*
 
@@ -811,7 +811,7 @@ $\chi$ throughout as the *correlation strength* or *coupling parameter* of the G
 synthetic generator. Edit l. 158 accordingly.
 
 ### G2. The correlation-strength parameter is called three different things
-`main.tex` uses $\chi$; `documents/figure_captions.txt` uses $\rho$ (Fig. 3b, 3e, 3g);
+`main.tex` uses $\chi$; `documents/manuscript/figure_captions.txt` uses $\rho$ (Fig. 3b, 3e, 3g);
 `supplementary_note_simulation.tex` uses $\alpha$ — which in `main.tex` is already taken for the
 aspect ratio $P/N$. Unify on $\chi$ everywhere, and check the simulation note especially, where
 the collision with $\alpha=P/N$ is actively confusing.

@@ -41,7 +41,7 @@ LFC_CUT = 1.0
 # odds ratios and lobe sizes -- are directly comparable across them. This overrides
 # ALPHA_BY_FOLDER in scripts/rpos_regulon_deseq.py, which holds aggregated_sc to 0.01
 # on dispersion grounds; that stricter cutoff still governs the 16-panel diagnostic
-# figure and documents/rpoS_regulon_deseq_analysis.md. Tightening Early VapC back to
+# figure and documents/first_revision/analyses/rpoS_regulon_deseq_analysis.md. Tightening Early VapC back to
 # 0.01 moves its up-lobe odds ratio only 0.60 -> 0.67, so the panel's conclusion does
 # not depend on this choice.
 ALPHA = 0.05

@@ -110,7 +110,7 @@ def _experimental_mixing_values(log):
     In that frame the pure populations reproduce their published values, so the three
     numbers are comparable in a way the earlier top-2000-Fano version was not. The
     mixture still has more genes and more cells than either pure point, both of which
-    raise GMP-Cor on their own: see documents/figure_s12_details.md, panel C.
+    raise GMP-Cor on their own: see documents/figure_details/figure_s12_details.md, panel C.
     """
     metrics = pd.read_csv(DATA_METRICS).set_index('file_name')['sum_denoised_ev']
     per = pd.DataFrame(log['per_ratio']).set_index('ratio_1')

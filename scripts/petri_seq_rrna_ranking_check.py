@@ -1,7 +1,7 @@
 """Ranking cells by total UMIs (rRNA included) vs by mRNA in PETRI-seq 2024 (Reviewer #5, 2.4a).
 
 The manuscript ranked cells by total counts with 16S included. The same comparison for the
-manuscript samples is already in documents/gmp_cor_provenance_analysis.md section 9 (Spearman
+manuscript samples is already in documents/first_revision/analyses/gmp_cor_provenance_analysis.md section 9 (Spearman
 total vs mRNA 0.54-0.62; top-1000 overlap 49-67%; mRNA recovery 0.83-0.91), so it is NOT rerun
 here. This script computes the same metrics for the PETRI-seq populations, ranked over all
 barcodes (no mRNA-based pre-filter), N = 1000 as in section 9.3:
@@ -70,7 +70,7 @@ def main():
     d.to_csv(os.path.join(OUT, "raw", TAG + ".csv"), index=False)
     with open(os.path.join(OUT, "logs", TAG + ".json"), "w") as fh:
         json.dump(dict(tag=TAG, petri=PETRI, n_top=N_TOP,
-                       manuscript_reference="documents/gmp_cor_provenance_analysis.md section 9",
+                       manuscript_reference="documents/first_revision/analyses/gmp_cor_provenance_analysis.md section 9",
                        script=os.path.relpath(__file__, REPO), rows=rows), fh, indent=1)
     pd.set_option("display.width", 250)
     print(d.round(2).to_string(index=False))

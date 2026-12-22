@@ -18,18 +18,24 @@ from figure_functions import PanelFigure
 #   Subpopulation mixing and subsampling behaviour of GMP-Cor
 #   (Reviewer #1, comments 1 and 2.3).
 #
-#   Row 1 -- mixing two transcriptomically distinct sub-populations RAISES
-#   GMP-Cor; it never lowers it, so a low observed value cannot be an artefact
-#   of population heterogeneity.
-#     A. simulated regulated sub-populations    (rho = 0.7)
-#     B. the experimental counterpart: the VapC UMAP of figure5.py panel C,
+#   Row 1 -- effect of mixing two sub-populations, by what distinguishes them.
+#     A. simulation, DIFFERENT mean expression, same gene network (chi = 0.7):
+#        the between-population mode raises GMP-Cor.
+#     B. simulation, DIFFERENT gene network, same mean expression; every other
+#        parameter as in A. Each network is present in half of the cells only, so
+#        the mixture is lower than either pure population.
+#     A and B each carry a schematic network: edges = co-regulated genes (wiring),
+#     filled / empty nodes = genes that are on / off (mean expression).
+#     C. the experimental counterpart: the VapC UMAP of figure5.py panel C,
 #        annotated with the matched-n GMP-Cor of Exponential, VapC-2h and their
 #        50/50 mixture, read from the dataset_mixing_ratio run log.
 #
 #   Row 2 -- how GMP-Cor scales with the size of the matrix.
-#     C. cells subsampled, gene panel complete: experiment and simulation follow
+#     D. cells subsampled, gene panel complete: experiment and simulation follow
 #        the same curve.
-#     D. cells and genes subsampled together at a fixed cell:gene ratio: GMP-Cor
+#     E. cells subsampled over 500-8,000 cells in the BacDrop K. pneumoniae sample
+#        of Ma et al.: GMP-Cor and its variability between random draws.
+#     F. cells and genes subsampled together at a fixed cell:gene ratio: GMP-Cor
 #        is extensive in the gene count while the per-gene index is invariant.
 #        Simulation only -- the experimental matrices have no spare gene
 #        dimension to subsample at a fixed ratio.
@@ -39,12 +45,16 @@ from figure_functions import PanelFigure
 #   threshold is a pure function of matrix shape.
 # ------------------------------------------------------------------
 
-fsize = 10
+fsize = 11
 
 # ── Source runs ──────────────────────────────────────────────────────────────
 
 SIM_LOG_DIR = os.path.join(_REPO, 'results', 'simulation_results', 'logs')
 REG_LOG = os.path.join(SIM_LOG_DIR, 'inverted_subpopulation_mixing_20260830_105044.json')
+# same parameters as REG_LOG, but shared gene means and a rewired network
+WIRING_LOG = os.path.join(SIM_LOG_DIR, 'rewired_mixture_umap_20261222_132625.json')
+BACDROP_LOG = os.path.join(_REPO, 'results', 'subsampling_experimental', 'logs',
+                           'bacdrop_subsampling_20261220_131127.json')
 GENE_LOG = os.path.join(SIM_LOG_DIR, 'subsampling_robustness_rho09_20260615_114715.json')
 CELL_LOG = os.path.join(_REPO, 'results', 'subsampling_experimental', 'logs',
                         'subsampling_experimental_2b_20260830_113604.json')
@@ -63,12 +73,12 @@ VAPC_UMAP = os.path.join(_REPO, 'scanpy', 'umap_coordinates_vapc.csv')
 # ── Palette (matches figure5.py) ─────────────────────────────────────────────
 
 C_EXP = '#4393c3'      # exponential / sub-population A
-C_T2 = '#f4a582'       # VapC 2h
+C_T2 = '#f4a582'       # VapC 2h / sub-population B
 C_T5 = '#d6604d'       # VapC 5h
-C_TON = '#b2182b'      # VapC 24h / sub-population B
+C_TON = '#b2182b'      # VapC 24h
 C_SIM = '#4393c3'
-C_DATA = '#b2182b'
-BOX = dict(boxstyle='round,pad=0.3', facecolor='white', alpha=0.72, linewidth=0.8)
+C_DATA = 'black'        # experimental data in D and E: neutral, not a Reg/Dis colour
+BOX = dict(boxstyle='round,pad=0.3', facecolor='white', alpha=0.9, linewidth=0.8)
 
 
 def _load(path):
@@ -184,13 +194,11 @@ def _bare(ax):
 
 # ── Panel A — simulated sub-population mixture ───────────────────────────────
 
-def _simulated_umap(ax, log, title):
-    ex = log['example']
+def _simulated_umap(ax, ex, vals, title):
     emb = np.asarray(ex['umap'])
     lab = np.asarray(ex['labels'])
-    vals = _mixing_values(log)
 
-    for k, color in ((0, C_EXP), (1, C_TON)):
+    for k, color in ((0, C_EXP), (1, C_T2)):
         ax.scatter(emb[lab == k, 0], emb[lab == k, 1], color=color, alpha=.8,
                    s=.5, zorder=1)
 
@@ -205,19 +213,78 @@ def _simulated_umap(ax, log, title):
     mix_pt = ((x0 + x1) / 2, y1 + 0.20 * yr)
 
     _annotate_mixture(ax, pt_a, pt_b, mix_pt, vals, 'population A', 'population B',
-                      C_EXP, C_TON)
-    ax.set_title(title, fontsize=fsize - 1, pad=2)
+                      C_EXP, C_T2)
+    if title:
+        ax.set_title(title, fontsize=fsize - 1, pad=2)
     return vals
 
 
 def panel_A(ax):
-    return _simulated_umap(ax, _load(REG_LOG),
-                           'Regulated sub-populations ($\\chi$ = 0.7)')
+    log = _load(REG_LOG)
+    return _simulated_umap(ax, log['example'], _mixing_values(log),
+                           None)
 
 
-# ── Panel B — experimental VapC UMAP (reproduced from figure5.py panel C) ────
+# ── Panel B — simulated mixture, different wiring ────────────────────────────
+
+def _wiring_values(log):
+    return {k: log['summary'][k]['mean'] for k in ('pure_a', 'pure_b', 'mixture')}
+
 
 def panel_B(ax):
+    log = _load(WIRING_LOG)
+    return _simulated_umap(ax, log['example'], _wiring_values(log),
+                           None)
+
+
+# ── Schematics beside panels A and B ─────────────────────────────────────────
+
+# Fourteen genes. NET_REWIRED is the same graph as NET with the genes reassigned, and shares
+# no edge with it; positions and assignment were chosen for few edge crossings.
+NODES = np.array([[0.50, -0.87], [-0.21, 0.98], [1.00, 0.06], [-0.61, -0.79], [0.42, 0.17],
+                  [-0.06, -1.00], [-0.35, 0.27], [0.78, 0.62], [0.33, 0.94], [-0.93, -0.36],
+                  [-0.71, 0.71], [-0.98, 0.19], [0.88, -0.48], [-0.05, -0.43]]) * 1.25
+NET = [(6, 9), (6, 11), (6, 10), (1, 6), (9, 11), (0, 13), (5, 13), (3, 13), (0, 5), (4, 8),
+       (4, 7), (7, 8), (6, 13), (4, 13), (2, 12), (2, 4)]
+NET_REWIRED = [(1, 2), (1, 7), (1, 8), (1, 10), (2, 7), (0, 4), (4, 12), (4, 6), (0, 12),
+               (5, 9), (3, 9), (3, 5), (1, 4), (4, 9), (11, 13), (9, 13)]
+ON = {1, 2, 5, 6, 7, 11, 13}                          # genes that are expressed
+ON_SWITCHED = set(range(14)) - ON
+
+
+def _draw_network(ax, y0, name, color, net, on):
+    """Gene network: edges = wiring, filled / empty nodes = gene on / off."""
+    xy = NODES + [0, y0]
+    for i, j in net:
+        ax.plot(*xy[[i, j]].T, color='0.35', lw=1.2, zorder=1)
+    ax.scatter(*xy.T, s=48, facecolor=[color if k in on else 'white' for k in range(len(xy))],
+               edgecolor=color, lw=1.4, zorder=2)
+    ax.text(0, y0 + 1.45, name, ha='center', va='bottom', fontsize=fsize - 3, color='0.2',
+            fontweight='bold')
+
+
+def schematic(ax, differs):
+    _draw_network(ax, 3.45, 'population A', C_EXP, NET, ON)
+    if differs == 'expression':
+        _draw_network(ax, 0.0, 'population B', C_T2, NET, ON_SWITCHED)
+    else:
+        _draw_network(ax, 0.0, 'population B', C_T2, NET_REWIRED, ON)
+    # key
+    ax.scatter([-1.22, 0.42], [-1.72, -1.72], s=32, facecolor=['0.35', 'white'],
+               edgecolor='0.35', lw=1.0)
+    ax.text(-1.02, -1.72, 'gene on', va='center', fontsize=fsize - 4, color='0.35')
+    ax.text(0.62, -1.72, 'gene off', va='center', fontsize=fsize - 4, color='0.35')
+    ax.plot([-1.35, -0.85], [-2.12, -2.12], color='0.35', lw=1.6)
+    ax.text(-0.70, -2.12, 'co-regulated genes', va='center', fontsize=fsize - 4, color='0.35')
+    ax.set_xlim(-1.5, 1.5)
+    ax.set_ylim(-2.3, 5.4)
+    ax.set_aspect('equal')
+    ax.axis('off')
+
+
+# ── Panel C — experimental VapC UMAP (reproduced from figure5.py panel C) ────
+
+def panel_C(ax):
     data = pd.read_csv(VAPC_UMAP, index_col=0, header=0)
     exp_data = data[data['batch'] == 'exp']
     t2_data = data[data['batch'] == 'T2']
@@ -243,12 +310,11 @@ def panel_B(ax):
     vals = _subsampling_mixing_values(_load(MIX_LOG_SUB))
     _annotate_mixture(ax, pt_exp, pt_t2, mix_pt, vals, 'Exponential', 'VapC: 2h',
                       C_EXP, C_T2)
-    ax.set_title('Experimental (VapC)', fontsize=fsize - 1, pad=2)
 
 
-# ── Panel C — cell subsampling, experiment vs simulation ─────────────────────
+# ── Panel D — cell subsampling, experiment vs simulation ─────────────────────
 
-def panel_C(ax):
+def panel_D(ax):
     log = _load(CELL_LOG)
     per_size = pd.DataFrame(log['per_size'])
     ref = log['reference_size']
@@ -272,9 +338,44 @@ def panel_C(ax):
               handlelength=1.4, borderpad=0.1, labelspacing=0.25)
 
 
-# ── Panel D — gene subsampling at fixed cell:gene ratio (extensivity) ────────
+# ── Panel E — extended cell subsampling, BacDrop (Ma et al.) ─────────────────
 
-def panel_D(ax):
+def panel_E(ax, ax_cv):
+    log = _load(BACDROP_LOG)
+    per = pd.DataFrame(log['summary']).sort_values('n_requested')
+    draws = pd.DataFrame(log['draws'])
+    n = per['n_requested']
+
+    ax.scatter(draws['n_requested'], draws['gmp_cor'], s=7, color='0.7', lw=0, zorder=1,
+               label='random draw')
+    ax.errorbar(n, per['gmp_cor_mean'], yerr=per['gmp_cor_sd'], marker='o', color=C_DATA,
+                capsize=2.5, markersize=4, lw=1.2, zorder=2, label='mean \u00b1 SD')
+    ax.set_ylim(0, 185)
+    ax.set_ylabel('GMP-Cor', fontsize=fsize - 2, labelpad=2)
+    ax.set_title('Extended cell subsampling (Ma et al.)', fontsize=fsize - 1, pad=3)
+    ax.legend(fontsize=fsize - 3, frameon=False, loc='lower right', handlelength=1.4,
+              borderpad=0.1, labelspacing=0.25)
+
+    ax_cv.plot(n, 100 * per['cv'], marker='o', color=C_DATA, markersize=4, lw=1.2)
+    ax_cv.set_ylim(0, 15)
+    ax_cv.set_yticks([0, 5, 10, 15])
+    ax_cv.set_ylabel('CV between\ndraws (%)', fontsize=fsize - 2, labelpad=2)
+    ax_cv.set_xlabel('# of Cells, Genes fixed', fontsize=fsize - 2, labelpad=1)
+    for a in (ax, ax_cv):
+        a.set_xscale('log')
+        a.set_xlim(440, 9200)
+        a.set_xticks([500, 1000, 2000, 4000, 8000])
+        a.xaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f'{v:.0f}'))
+        a.xaxis.set_minor_locator(plt.NullLocator())
+        a.tick_params(axis='both', labelsize=fsize - 3)
+        a.spines['top'].set_visible(False)
+        a.spines['right'].set_visible(False)
+    ax.tick_params(axis='x', labelbottom=False)
+
+
+# ── Panel F — gene subsampling at fixed cell:gene ratio (extensivity) ────────
+
+def panel_F(ax):
     log = _load(GENE_LOG)
     per = pd.DataFrame(log['per_size']).sort_values('n_genes')
 
@@ -313,25 +414,38 @@ def panel_D(ax):
 # BUILD FIGURE
 # ------------------------------------------------------------------
 
-pf = PanelFigure(figsize=(9, 7.2), label_offset=(-0.045, 0.035))
+pf = PanelFigure(figsize=(12, 7.2))
+add = pf.fig.add_axes
 
-pf.add_panel([0.075, 0.575, 0.37, 0.345], label='A', draw_func=panel_A)
-pf.add_panel([0.565, 0.575, 0.37, 0.345], label='B', draw_func=panel_B)
-pf.add_panel([0.095, 0.085, 0.345, 0.355], label='C', draw_func=panel_C)
-pf.add_panel([0.595, 0.085, 0.345, 0.355], label='D', draw_func=panel_D)
+# row 1: schematic + UMAP for each simulated mixture, then the experimental one
+schematic(add([0.025, 0.530, 0.125, 0.385]), 'expression')
+panel_A(add([0.157, 0.550, 0.205, 0.375]))
+schematic(add([0.390, 0.530, 0.125, 0.385]), 'wiring')
+panel_B(add([0.522, 0.550, 0.205, 0.375]))
+panel_C(add([0.770, 0.550, 0.220, 0.375]))
+for x, txt in ((0.200, 'Simulation: different mean expression, same wiring'),
+               (0.565, 'Simulation: same mean expression, different wiring'),
+               (0.880, 'Experimental (VapC)')):
+    pf.fig.text(x, 0.932, txt, ha='center', va='bottom', fontsize=fsize - 1)
 
-pf.fig.text(0.5, 0.535, 'Mixing two distinct sub-populations raises GMP-Cor',
-            ha='center', va='center', fontsize=fsize - 1, style='italic', color='0.35')
+# row 2: dependence on matrix size
+panel_D(add([0.065, 0.080, 0.240, 0.355]))
+panel_E(add([0.390, 0.215, 0.235, 0.220]), add([0.390, 0.080, 0.235, 0.110]))
+panel_F(add([0.705, 0.080, 0.235, 0.355]))
+
+for x, y, lab in ((0.012, 0.985, 'A'), (0.377, 0.985, 'B'), (0.745, 0.985, 'C'),
+                  (0.012, 0.485, 'D'), (0.343, 0.485, 'E'), (0.660, 0.485, 'F')):
+    pf.fig.text(x, y, lab, **pf.label_style)
 
 pf.save(os.path.join(_HERE, 'figure_s12.pdf'), dpi=300)
 pf.save(os.path.join(_HERE, 'figure_s12_preview.png'), dpi=200)
 print('Saved figure_s12.pdf and figure_s12_preview.png')
 
-for name, log in (('regulated', REG_LOG),):
-    v = _mixing_values(_load(log))
-    print(f'{name:<13} pure A={v["pure_a"]:7.2f}  pure B={v["pure_b"]:7.2f}  '
-          f'mixture={v["mixture"]:7.2f}  ({v["mixture"] / max(v["pure_a"], v["pure_b"]):.2f}x '
-          f'the larger pure population)')
+for name, v in (('means differ', _mixing_values(_load(REG_LOG))),
+                ('wiring differs', _wiring_values(_load(WIRING_LOG)))):
+    print(f'{name:<15} pure A={v["pure_a"]:7.2f}  pure B={v["pure_b"]:7.2f}  '
+          f'mixture={v["mixture"]:7.2f}  '
+          f'({2 * v["mixture"] / (v["pure_a"] + v["pure_b"]):.2f}x the mean of the pure populations)')
 v = _subsampling_mixing_values(_load(MIX_LOG_SUB))
 print(f'experimental  Exp={v["pure_a"]:7.2f}  VapC-2h={v["pure_b"]:7.2f}   [published per-sample]')
 print(f'              mixture={v["mixture"]:7.2f} +/- {v["sd_mixture"]:.2f}  '

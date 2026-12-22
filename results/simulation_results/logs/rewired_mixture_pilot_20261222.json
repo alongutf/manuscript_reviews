@@ -1,0 +1,342 @@
+{
+ "parameters": {
+  "status": "PILOT - to be continued",
+  "n_genes": 2000,
+  "n_cells_total": 1000,
+  "dropout_rate": 1.0,
+  "pareto_shape": 1.5,
+  "hub_probability": 0.2,
+  "nb_r": 0.5,
+  "cell_amplitude": "lognormal(0.5,1)",
+  "norm_sum": 100,
+  "scrambles_per_gmp_cor": 10,
+  "scramble_seed": 1,
+  "inv_gamma_shape": 1.5,
+  "network_seed": "20+100*rep",
+  "gene_mean_seed": "500+rep",
+  "relabel_rng_seed": "rep",
+  "count_seed": "1000*rep+j"
+ },
+ "matched_modules": {
+  "0.01": {
+   "params": {
+    "P": 2000,
+    "N": 1000,
+    "chi": 0.8,
+    "dropout": 1.0,
+    "pareto": 1.5,
+    "hub_p": 0.2,
+    "nb_r": 0.5,
+    "scale": 0.01,
+    "reps": 6
+   },
+   "runs": [
+    {
+     "rep": 0,
+     "scale": 0.01,
+     "largest": 273,
+     "pure_A": 46.5,
+     "nonzero": 0.013208,
+     "pure_B_strat": 31.85,
+     "strat_k2": 17.21,
+     "strat_k4": 10.06,
+     "strat_k8": 1.09,
+     "pure_B_rand": 32.91,
+     "rand_k2": 12.58,
+     "pure_B_seeds": 36.6,
+     "seeds_k2": 15.16
+    },
+    {
+     "rep": 1,
+     "scale": 0.01,
+     "largest": 44,
+     "pure_A": 10.9,
+     "nonzero": 0.01164,
+     "pure_B_strat": 9.5,
+     "strat_k2": 1.0,
+     "strat_k4": 0.44,
+     "strat_k8": 0.04,
+     "pure_B_rand": 9.59,
+     "rand_k2": 0.63,
+     "pure_B_seeds": 22.66,
+     "seeds_k2": 3.59
+    },
+    {
+     "rep": 2,
+     "scale": 0.01,
+     "largest": 58,
+     "pure_A": 14.5,
+     "nonzero": 0.0121935,
+     "pure_B_strat": 12.07,
+     "strat_k2": 3.21,
+     "strat_k4": 0.0,
+     "strat_k8": 0.0,
+     "pure_B_rand": 9.63,
+     "rand_k2": 5.67,
+     "pure_B_seeds": 46.94,
+     "seeds_k2": 10.86
+    },
+    {
+     "rep": 3,
+     "scale": 0.01,
+     "largest": 67,
+     "pure_A": 46.73,
+     "nonzero": 0.013153,
+     "pure_B_strat": 31.23,
+     "strat_k2": 7.48,
+     "strat_k4": 2.31,
+     "strat_k8": 6.32,
+     "pure_B_rand": 55.99,
+     "rand_k2": 14.06,
+     "pure_B_seeds": 7.57,
+     "seeds_k2": 5.01
+    },
+    {
+     "rep": 4,
+     "scale": 0.01,
+     "largest": 327,
+     "pure_A": 25.85,
+     "nonzero": 0.012204,
+     "pure_B_strat": 21.67,
+     "strat_k2": 8.37,
+     "strat_k4": 2.35,
+     "strat_k8": 0.81,
+     "pure_B_rand": 22.41,
+     "rand_k2": 8.39,
+     "pure_B_seeds": 25.61,
+     "seeds_k2": 7.49
+    },
+    {
+     "rep": 5,
+     "scale": 0.01,
+     "largest": 88,
+     "pure_A": 16.48,
+     "nonzero": 0.011389,
+     "pure_B_strat": 21.55,
+     "strat_k2": 2.94,
+     "strat_k4": 0.15,
+     "strat_k8": 0.66,
+     "pure_B_rand": 16.78,
+     "rand_k2": 2.87,
+     "pure_B_seeds": 29.12,
+     "seeds_k2": 5.13
+    }
+   ]
+  },
+  "0.05": {
+   "params": {
+    "P": 2000,
+    "N": 1000,
+    "chi": 0.8,
+    "dropout": 1.0,
+    "pareto": 1.5,
+    "hub_p": 0.2,
+    "nb_r": 0.5,
+    "scale": 0.05,
+    "reps": 6
+   },
+   "runs": [
+    {
+     "rep": 0,
+     "scale": 0.05,
+     "largest": 273,
+     "pure_A": 106.59,
+     "nonzero": 0.0513345,
+     "pure_B_strat": 104.7,
+     "strat_k2": 70.78,
+     "strat_k4": 43.67,
+     "strat_k8": 25.68,
+     "pure_B_rand": 96.49,
+     "rand_k2": 71.7,
+     "pure_B_seeds": 110.44,
+     "seeds_k2": 69.26
+    },
+    {
+     "rep": 1,
+     "scale": 0.05,
+     "largest": 44,
+     "pure_A": 51.03,
+     "nonzero": 0.0479645,
+     "pure_B_strat": 48.15,
+     "strat_k2": 23.62,
+     "strat_k4": 10.73,
+     "strat_k8": 6.6,
+     "pure_B_rand": 49.67,
+     "rand_k2": 23.62,
+     "pure_B_seeds": 89.45,
+     "seeds_k2": 36.74
+    },
+    {
+     "rep": 2,
+     "scale": 0.05,
+     "largest": 58,
+     "pure_A": 54.94,
+     "nonzero": 0.0493755,
+     "pure_B_strat": 56.9,
+     "strat_k2": 31.34,
+     "strat_k4": 12.89,
+     "strat_k8": 9.62,
+     "pure_B_rand": 54.51,
+     "rand_k2": 30.92,
+     "pure_B_seeds": 114.76,
+     "seeds_k2": 51.53
+    },
+    {
+     "rep": 3,
+     "scale": 0.05,
+     "largest": 67,
+     "pure_A": 93.29,
+     "nonzero": 0.0511795,
+     "pure_B_strat": 98.57,
+     "strat_k2": 53.83,
+     "strat_k4": 31.08,
+     "strat_k8": 17.78,
+     "pure_B_rand": 95.56,
+     "rand_k2": 56.09,
+     "pure_B_seeds": 60.64,
+     "seeds_k2": 45.51
+    },
+    {
+     "rep": 4,
+     "scale": 0.05,
+     "largest": 327,
+     "pure_A": 106.5,
+     "nonzero": 0.049866,
+     "pure_B_strat": 96.77,
+     "strat_k2": 60.98,
+     "strat_k4": 29.08,
+     "strat_k8": 15.98,
+     "pure_B_rand": 103.35,
+     "rand_k2": 60.01,
+     "pure_B_seeds": 89.98,
+     "seeds_k2": 54.1
+    },
+    {
+     "rep": 5,
+     "scale": 0.05,
+     "largest": 88,
+     "pure_A": 103.61,
+     "nonzero": 0.0464275,
+     "pure_B_strat": 113.16,
+     "strat_k2": 58.6,
+     "strat_k4": 29.01,
+     "strat_k8": 14.91,
+     "pure_B_rand": 106.38,
+     "rand_k2": 53.87,
+     "pure_B_seeds": 96.92,
+     "seeds_k2": 57.33
+    }
+   ]
+  }
+ },
+ "chi_check": {
+  "params": {
+   "inv_gamma_scale": 0.05,
+   "chi": [
+    0.3,
+    0.4,
+    0.5
+   ],
+   "reps": 4,
+   "arm": "strat"
+  },
+  "runs": [
+   {
+    "rep": 0,
+    "chi": 0.3,
+    "nz": 0.05087,
+    "pure": 22.54,
+    "k2": 19.55,
+    "k4": 17.95
+   },
+   {
+    "rep": 1,
+    "chi": 0.3,
+    "nz": 0.047885,
+    "pure": 3.57,
+    "k2": 3.26,
+    "k4": 3.7
+   },
+   {
+    "rep": 2,
+    "chi": 0.3,
+    "nz": 0.049191,
+    "pure": 8.2,
+    "k2": 6.6,
+    "k4": 4.84
+   },
+   {
+    "rep": 3,
+    "chi": 0.3,
+    "nz": 0.0510305,
+    "pure": 10.72,
+    "k2": 8.9,
+    "k4": 9.33
+   },
+   {
+    "rep": 0,
+    "chi": 0.4,
+    "nz": 0.0509125,
+    "pure": 28.34,
+    "k2": 21.94,
+    "k4": 18.85
+   },
+   {
+    "rep": 1,
+    "chi": 0.4,
+    "nz": 0.047833,
+    "pure": 4.89,
+    "k2": 3.83,
+    "k4": 3.7
+   },
+   {
+    "rep": 2,
+    "chi": 0.4,
+    "nz": 0.049165,
+    "pure": 8.89,
+    "k2": 6.89,
+    "k4": 5.17
+   },
+   {
+    "rep": 3,
+    "chi": 0.4,
+    "nz": 0.051144,
+    "pure": 13.4,
+    "k2": 9.37,
+    "k4": 9.86
+   },
+   {
+    "rep": 0,
+    "chi": 0.5,
+    "nz": 0.0510075,
+    "pure": 35.43,
+    "k2": 25.82,
+    "k4": 22.52
+   },
+   {
+    "rep": 1,
+    "chi": 0.5,
+    "nz": 0.0478175,
+    "pure": 8.87,
+    "k2": 5.53,
+    "k4": 4.04
+   },
+   {
+    "rep": 2,
+    "chi": 0.5,
+    "nz": 0.0492085,
+    "pure": 13.64,
+    "k2": 8.05,
+    "k4": 5.74
+   },
+   {
+    "rep": 3,
+    "chi": 0.5,
+    "nz": 0.051135,
+    "pure": 20.96,
+    "k2": 12.91,
+    "k4": 10.22
+   }
+  ]
+ }
+}

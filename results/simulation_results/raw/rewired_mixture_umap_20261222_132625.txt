@@ -1,0 +1,13 @@
+WIRING-ONLY 50/50 MIXTURE (same gene means, different network)
+
+mean +/- SD over 5 count draws
+  pure_a               43.489 +/- 3.802
+  pure_b               44.726 +/- 1.649
+  mixture              23.733 +/- 2.172
+  fraction_non_zero     0.042 +/- 0.000
+  genes_per_cell       83.533 +/- 0.809
+
+checks: {'spearman_gene_means': 0.8902092508001035, 'corr_of_networks': 0.01034385609450501, 'genes_keeping_position': 0.061}
+same-population fraction of 15 UMAP neighbours: 0.692 (panel A: 0.997; 0.5 = mixed)
+
+parameters: {"n_cells": 1000, "n_genes": 2000, "ratios": [0.0, 0.5, 1.0], "rho_high": 0.7, "rho_low": 0.1, "seed_a": 20, "seed_b": 21, "mu_seed": 7, "count_seed_a": 0, "count_seed_b": 1, "dropout_rate": 1.0, "shape": 1.5, "hub_probability": 0.2, "inv_gamma_scale": 0.04, "norm_sum": 50, "umap_params": {"n_neighbors": 15, "min_dist": 0.1, "n_pcs": 50, "random_state": 0}, "n_repeats": 5, "relabel_bin": 20, "relabel_seed": 0, "mvn": "cholesky", "scramble_seed": "10000 + repeat", "parameters_from": "inverted_subpopulation_mixing_20260830_105044.json"}

@@ -1,0 +1,15 @@
+DIFFERENT-WIRING MIXTURE: UMAP
+source run: subpopulation_mixing_50_50_20260714_164733.json
+
+GMP-Cor (median, range over 10 scrambles) | source run
+  pure_a                20.13 (17.42-22.41) | 19.64
+  pure_b                18.42 (17.97-20.38) | 16.24
+  mixture               15.61 (14.94-17.04) | 11.32
+  pure_a_1000_cells     23.76 (22.83-25.32) | not run
+  pure_b_1000_cells     21.06 (17.87-23.64) | not run
+
+same-population fraction of 15 UMAP neighbours: 0.948 (0.5 = fully mixed)
+Spearman of observed gene means, A vs B: -0.020
+fraction non-zero: 0.0124
+umap parameters: {'n_neighbors': 15, 'min_dist': 0.1, 'n_pcs': 50, 'random_state': 0}
+parameters: {"n_cells": 1000, "n_cells_a": 500, "n_cells_b": 500, "n_genes": 2000, "mixing_ratio": 0.5, "rho_low": 0.1, "rho_high": 0.8, "seed_a": 20, "seed_b": 21, "count_seed_a": 0, "count_seed_b": 1, "dropout_rate": 1.0, "shape": 1.5, "hub_probability": 0.2, "gmp_cor_definition": "sum(max(lambda_i - max_scrambled_lambda, 0))", "note": "seed_a / seed_b determine hub-network topology (sigma matrix); count_seed_a / count_seed_b determine count-sampling noise. Two distinct networks per rho level \u2014 different seeds \u2192 different hub structures.", "timestamp": "2026-07-14T16:47:33.415979", "rho": 0.8, "norm_sum": 100, "n_scramble_seeds": 10}

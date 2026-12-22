@@ -5,18 +5,60 @@
 **Addresses:** Reviewer #1, comments 1 and 2.3
 **Created:** 2026-08-30
 
-A 2 x 2 grid on a 9 x 7.2 inch canvas. Row 1 (A, B) shows that mixing two
-transcriptomically distinct sub-populations *raises* GMP-Cor and never lowers it;
-row 2 (C, D) shows how the index scales with the dimensions of the matrix.
+**Updated:** 2026-12-22 (second revision; submitted as Extended Data Fig. S6). Panels B and E
+are new. Old panel B is now C, old C is now D and old D is now F.
+**Second revision:** Reviewer #3, comments 7 and 8 (panel B); Reviewer #5, comment 2.3 (panel E)
 
-| Panel | Rect `[left, bottom, width, height]` | Content |
-|---|---|---|
-| A | `[0.075, 0.575, 0.37, 0.345]` | Simulated regulated sub-populations (χ = 0.7) |
-| B | `[0.565, 0.575, 0.37, 0.345]` | Experimental VapC UMAP with mixing annotation |
-| C | `[0.095, 0.085, 0.345, 0.355]` | Cell subsampling, experiment vs simulation |
-| D | `[0.595, 0.085, 0.345, 0.355]` | Gene subsampling at fixed cell:gene ratio |
+Six panels on a 12 x 7.2 inch canvas. Row 1 shows how mixing two sub-populations affects
+GMP-Cor: it rises when they differ in mean expression (A, simulation; C, experiment) and falls
+when they differ only in wiring (B, simulation). Row 2 shows how the index scales with the
+dimensions of the matrix.
 
-The italic strapline sits at figure coordinates `(0.5, 0.535)`, between the rows.
+| Panel | Content |
+|---|---|
+| A | Simulation: different mean expression, same wiring (χ = 0.7), with schematic |
+| B | Simulation: same mean expression, different wiring (χ = 0.7), with schematic |
+| C | Experimental VapC UMAP with mixing annotation |
+| D | Cell subsampling (500-1,000 cells), experiment vs simulation |
+| E | Extended cell subsampling (500-8,000 cells), BacDrop, Ma et al. |
+| F | Gene subsampling at fixed cell:gene ratio |
+
+Schematics (A, B): a 14-gene network per population. Edges = co-regulated genes (wiring);
+filled / empty nodes = genes on / off (mean expression). In A the edges are the same and the
+filled nodes change; in B the filled nodes are the same and the edges change (same graph, genes
+reassigned, no shared edge). They are
+illustrations: in the simulation the gene means are graded, not on/off.
+
+Colours: population A blue and B orange, as Exponential and VapC-2h in panel C. Experimental data
+in D and E are black, so they are not read as Reg-Arrest or Dis-Arrest.
+
+## Suggested legend (extends the submitted Extended Data Fig. S6 legend)
+
+> **Extended Data Figure S6: Effect of sub-populations and of matrix size on GMP-Cor.**
+> **(A-C)** UMAP embedding of mixtures of two sub-populations, with GMP-Cor calculated on each
+> population and on the 50:50 mixture with a fixed cell/gene dimension. **(A-B)** Simulated
+> populations with high correlations (χ = 0.7 - regulated; 1,000 cells, 2,000 genes; GMP-Cor is the
+> mean of 5 simulations). Schematics: edges connect co-regulated genes; filled and empty circles
+> represent genes with high and low mean expression. **(A)** Populations with the same gene network
+> and different mean expression (inverted expression ranking). The mixture has a higher GMP-Cor than
+> either population. **(B)** Populations with the same mean expression and a different gene network:
+> module sizes and strengths are identical, but the genes are assigned to different modules. The
+> mixture has a lower GMP-Cor than either population, and the populations largely overlap in the
+> UMAP. **(C)** Experimental sub-populations analyzed from the UMAP presented in Fig. 5C (blue:
+> Exponential; orange: VapC 2h; grey: other time points, not included in the calculation). Note that
+> GMP-Cor does not exactly reproduce the calculated per sample GMP-Cor presented in Fig. 5G because
+> it is calculated here on the highly variable genes of the union dataset, which do not necessarily
+> capture the strongest correlation signal for each dataset separately. **(D)** GMP-Cor as a function
+> of number of cells, randomly sub-sampled from the full dataset, for both simulated (blue) and a
+> representative regulated dataset (black), relative to its value at 1,000 cells (mean ± SD, 5 draws).
+> **(E)** Extended sub-sampling of untreated *K. pneumoniae* (Ma et al.), 500 to 8,000 cells drawn
+> from 9,037 cells with a fixed panel of 2,000 genes. Top: GMP-Cor of 10 random draws per cell number
+> (grey) and mean ± SD (black). Bottom: coefficient of variation (CV) between draws. The CV falls below
+> 10% at 1,000 cells, while GMP-Cor continues to increase with cell number because the noise
+> threshold decreases. GMP-Cor should therefore be compared between matrices of matched dimensions.
+> **(F)** GMP-Cor as a function of gene number on simulated data (χ = 0.9; cell:gene ratio 1:2;
+> mean ± SD, 5 draws) shows a linear relationship, suggesting that GMP-Cor is an extensive quantity.
+> Right axis: GMP-Cor normalized by gene number is flat over the presented range.
 
 The earlier simulated *dysregulated* mixture (χ = 0.1, run
 `inverted_subpopulation_mixing_dysregulated_20260830_111402.json`; pure 4.08 / 3.26,
@@ -38,7 +80,35 @@ regulated samples (~30-50).
 | sub-pop. B | 44.05 |
 | 50/50 mixture | **68.75** — 1.56x the larger pure population |
 
-## Panel B — experimental counterpart
+## Panel B — simulated sub-populations with different wiring
+
+`simulations/rewired_mixture_umap_run.py`, run `rewired_mixture_umap_20261222_132625`. All
+parameters are read from the panel A log (1,000 cells, 2,000 genes, χ = 0.7, same gene-mean
+profile and network for population A). Population B keeps the gene means and has the same
+modules (sizes, strengths, hubs), but the genes are reassigned to different modules, within
+expression-rank bins of 20 genes. The correlation between the two networks is 0.01.
+
+| | GMP-Cor (mean ± SD, 5 count draws) |
+|---|---|
+| population A | 43.5 ± 3.8 |
+| population B | 44.7 ± 1.6 |
+| 50/50 mixture | **23.7 ± 2.2** (0.54x the mean of the pure populations) |
+
+- An uncoordinated population (χ = 0.1) with the panel A parameters gives 3.99 ± 0.47.
+- On average 69% of a cell's 15 nearest UMAP neighbours come from its own population
+  (panel A: 99.7%; 50% = fully mixed).
+- One network and one rewiring. The pilot over six networks gave a similar ratio at 5%
+  non-zero counts (0.56) but a larger loss at 1.2% (0.22); here 4.2% are non-zero. See
+  `documents/second_revision/analyses/rewired_mixture_simulation.md`.
+
+**Why not the earlier run.** `subpopulation_mixing_50_50_20260714_164733` (19.6 / 16.2 / 11.3) is
+not a wiring-only comparison: its two populations also have independent gene means (Spearman
+-0.02). Its UMAP therefore shows two clusters (95% same-population neighbours). Its pure
+populations have 500 cells and its mixture 1,000. The cells regenerated from the logged seeds
+on macOS give 20.1 / 18.4 / 15.6, so the original values were not reproduced
+(`subpopulation_mixing_umap_20261222_132448`).
+
+## Panel C — experimental counterpart
 
 The VapC UMAP reproduced from `scripts/figures/figure5.py` panel C
 (`scanpy/umap_coordinates_vapc.csv`). Only the two batches that were actually mixed —
@@ -82,7 +152,7 @@ not cell-sampling variability.
 The mixture exceeds both pure populations by 1.64x, but two of the reasons are
 arithmetic rather than biological and should be stated with the number:
 
-1. **More genes.** GMP-Cor is extensive in p (panel D). The mixture has 2649 genes
+1. **More genes.** GMP-Cor is extensive in p (panel F). The mixture has 2649 genes
    against Exponential's 1997; scaling Exponential by 2649/1997 alone predicts ~40, i.e.
    most of the gap. Corrected for p, the elevation is roughly 1.2x.
 2. **More cells.** n = 1894 against 994 and 900. A larger n lowers the Marchenko-Pastur
@@ -118,7 +188,7 @@ numbers themselves. The paper's gene-removal list is **exact-case**
 The same code therefore filtered the two samples differently, and the published
 Exponential value (32.72) includes a plasmid transcript that dominates its library.
 Removing the reporters case-insensitively (`--reporter-handling clean`) gives
-Exponential 24.96 and a mixture of 34.26. Panel B uses `published` so that it remains
+Exponential 24.96 and a mixture of 34.26. Panel C uses `published` so that it remains
 comparable to `data_metrics.csv`, but the cleaner numbers are the defensible ones and
 this affects the per-sample table, not just this figure.
 
@@ -126,7 +196,7 @@ The UMAP itself is the published embedding of all four batches and was **not**
 recomputed on the 1000-cell subsets used for the GMP-Cor values; it is shown to
 identify the populations, not as the input to the calculation.
 
-## Panel C — cell subsampling, complete gene panel
+## Panel D — cell subsampling, complete gene panel
 
 `results/subsampling_experimental/logs/subsampling_experimental_2b_20260830_113604.json`
 (key `per_size`). Cells drawn uniformly at random without replacement, 5 seeded draws
@@ -151,7 +221,15 @@ transcriptionally *coordinated* sample as opposed to a dysregulated one. Note th
 the Reg-Arrest condition, which is `sample_13b` / `sample_15b` — the label should not be
 read as "Reg-Arrest". See `documents/first_revision/analyses/gmp_cor_provenance_analysis.md` §2.
 
-## Panel D — gene subsampling at a fixed cell:gene ratio
+## Panel E — extended cell subsampling (Ma et al.)
+
+`scripts/bacdrop_subsampling.py`, run `bacdrop_subsampling_20261220_131127`: untreated
+*K. pneumoniae* MGH66 (GSM5456486), 9,037 cells with at least 30 UMIs, the 2,000 genes with the
+highest mean expression, 10 random draws per size. Top: GMP-Cor per draw and mean ± SD. Bottom:
+coefficient of variation between draws (13% at 500 cells, 9.7% at 1,000, 2.8% at 3,000, 0.7% at
+8,000). Draws at large n share most of their cells, so their CV understates the sampling error.
+
+## Panel F — gene subsampling at a fixed cell:gene ratio
 
 `results/simulation_results/logs/subsampling_robustness_rho09_20260615_114715.json`
 (Experiment 1 of `documents/first_revision/analyses/subsampling_analysis.md`). Cells and genes are subsampled
@@ -178,17 +256,17 @@ Reads only the source files listed above, all of which are committed run outputs
 simulation is re-run and no matrix is re-analysed, so the figure is reproducible in
 seconds. Every number in the figure now traces to a run log; nothing is hard-coded. If a
 source run is regenerated, update the timestamped filenames at the top of the script
-(`REG_LOG`, `GENE_LOG`, `CELL_LOG`, `MIX_LOG`).
+(`REG_LOG`, `WIRING_LOG`, `BACDROP_LOG`, `GENE_LOG`, `CELL_LOG`, `MIX_LOG`).
 
 To regenerate the experimental mixing values themselves:
 
 ```bash
-python simulations/dataset_mixing_ratio_run.py          # defaults match panel B
+python simulations/dataset_mixing_ratio_run.py          # defaults match panel C
 ```
 
 ## Known cosmetic limits
 
-- In panel B the VapC-2h annotation sits at the right edge of the point cloud and its
+- In panel C the VapC-2h annotation sits at the right edge of the point cloud and its
   connector crosses the cloud; the four batches overlap heavily in this embedding, so
   there is no fully clear placement.
 - Row 1 panels carry ~34% vertical headroom to make space for the mixture box, so the

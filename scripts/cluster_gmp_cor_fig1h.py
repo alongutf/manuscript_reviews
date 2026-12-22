@@ -70,6 +70,9 @@ def parse_args():
     p.add_argument('--exclude-2b', action='store_true',
                    help='drop sample_2b (UMAP batch "exp") cells; panel = intersection of the other 4. '
                         'The UMAP coordinates and Leiden labels are kept as computed.')
+    p.add_argument('--clusters-only', action='store_true',
+                   help='evaluate only the whole clusters: no split by condition, no controls, '
+                        'no depth-matched comparisons')
     p.add_argument('--jobs', type=int, default=1,
                    help='worker processes (one BLAS thread each). Cell draws and seeds are fixed before '
                         'the work is distributed, so results do not depend on this.')
@@ -159,26 +162,31 @@ def main():
     args = parse_args()
     ts = datetime.datetime.now().strftime('%Y%m%d_%H%M%S')
     stem = 'cluster_gmp_cor_fig1h' + ('_notmrna' if args.drop_tmrna else '') \
-        + ('_no2b' if args.exclude_2b else '')
+        + ('_no2b' if args.exclude_2b else '') + ('_clusters' if args.clusters_only else '')
     X, cells, panel, drop, match = load(args)
     rng = np.random.default_rng(args.seed)
     cl, cond, bt = cells['cluster'].to_numpy(), cells['condition'].to_numpy(), cells['batch'].to_numpy()
     groups = {}
     for c in sorted(np.unique(cl)):
         groups[f'cluster {c}: all'] = np.where(cl == c)[0]
+        if args.clusters_only:
+            continue
         groups[f'cluster {c}: Dis'] = np.where((cl == c) & (cond == 'Dis'))[0]
         groups[f'cluster {c}: Reg'] = np.where((cl == c) & (cond == 'Reg'))[0]
         if not args.exclude_2b:
             groups[f'cluster {c}: Reg excl. 2b'] = np.where((cl == c) & (cond == 'Reg') & (bt != 'reg3'))[0]
-    groups['control: all Dis cells'] = np.where(cond == 'Dis')[0]
-    groups['control: all Reg cells'] = np.where(cond == 'Reg')[0]
-    groups['control: all cells'] = np.arange(len(cells))
-    for b in [b for b in ['dis1', 'dis2', 'reg1', 'reg2', 'reg3'] if b in set(bt)]:
-        groups[f'sample: {b}'] = np.where(bt == b)[0]
+    if not args.clusters_only:
+        groups['control: all Dis cells'] = np.where(cond == 'Dis')[0]
+        groups['control: all Reg cells'] = np.where(cond == 'Reg')[0]
+        groups['control: all cells'] = np.arange(len(cells))
+        for b in [b for b in ['dis1', 'dis2', 'reg1', 'reg2', 'reg3'] if b in set(bt)]:
+            groups[f'sample: {b}'] = np.where(bt == b)[0]
 
     # fix every cell draw first (same rng order as a serial run), then evaluate them all
     pairs = [('cluster 0: Dis', 'cluster 2: Dis'), ('cluster 0: Reg', 'cluster 1: Reg'),
              ('cluster 0: Dis', 'cluster 0: Reg')]
+    if args.clusters_only:
+        pairs = []
     depth = cells['panel_counts'].to_numpy()
     tasks, keys = [], []
     for name, idx in groups.items():
@@ -214,7 +222,8 @@ def main():
                         'gmp_median': float(np.median(gv)), 'gmp_min': gv.min(), 'gmp_max': gv.max(),
                         'lam1_mean': float(np.mean([v['lam1'] for v in vals])),
                         'lam_scr_mean': float(np.mean([v['lam_scr'] for v in vals])),
-                        'frac_draws_zero': float(np.mean(gv == 0))})
+                        'frac_draws_zero': float(np.mean(gv == 0)),
+                        'p_used_median': float(np.median([v['p_used'] for v in vals]))})
         print(f'{name:28s} pool {len(idx):5d}  GMP-Cor {gv.mean():7.2f} +/- {gv.std(ddof=1):5.2f}'
               f'  median {np.median(gv):6.2f}  range {gv.min():.2f}-{gv.max():.2f}', flush=True)
 
@@ -264,11 +273,12 @@ def main():
         w()
         w('GMP-Cor by group:')
         w(S.to_string(index=False, float_format=lambda v: f'{v:.2f}'))
-        w()
-        w(f'Depth checks: AUC = P(depth in b > depth in a); depth-matched draws of up to '
-          f'{args.n_depth} cells per group, equal counts per shared log-depth decile, {args.draws} draws.')
-        w('Matched-n here is smaller than the main table, so compare a with b within a row only.')
-        w(D.to_string(index=False, float_format=lambda v: f'{v:.3f}'))
+        if depth_rows:
+            w()
+            w(f'Depth checks: AUC = P(depth in b > depth in a); depth-matched draws of up to '
+              f'{args.n_depth} cells per group, equal counts per shared log-depth decile, {args.draws} draws.')
+            w('Matched-n here is smaller than the main table, so compare a with b within a row only.')
+            w(D.to_string(index=False, float_format=lambda v: f'{v:.3f}'))
     with open(base + '.json', 'w', encoding='utf-8') as fh:
         json.dump(dict(timestamp=ts, script=os.path.abspath(__file__), umap=UMAP, params=vars(args),
                        excluded_batches=['exp (sample_2b)'] if args.exclude_2b else [],

@@ -1,0 +1,137 @@
+{
+  "timestamp": "20261222_164403",
+  "script": "/Users/along/Documents/Projects/manuscript_reviews/scripts/cluster_gmp_cor_fig1h.py",
+  "umap": "/Users/along/Documents/Projects/manuscript_reviews/scanpy/umap_coordinates_shx_paper_barcodes_20260818_142615.csv",
+  "params": {
+    "n": 800,
+    "draws": 10,
+    "n_depth": 400,
+    "seed": 0,
+    "norm_sum": 1.0,
+    "drop_tmrna": false,
+    "keep_reporters": false,
+    "exclude_2b": true,
+    "clusters_only": true,
+    "jobs": 12
+  },
+  "excluded_batches": [
+    "exp (sample_2b)"
+  ],
+  "panel_size": 1380,
+  "dropped": [
+    "16s_mature",
+    "16s_unprocessed",
+    "LELOBEKK",
+    "YFP",
+    "tetR"
+  ],
+  "barcode_match": {
+    "dis1": [
+      1000,
+      1000,
+      1000
+    ],
+    "dis2": [
+      1000,
+      1000,
+      1000
+    ],
+    "reg1": [
+      1000,
+      1000,
+      1000
+    ],
+    "reg2": [
+      1000,
+      1000,
+      1000
+    ]
+  },
+  "batch_rename": {
+    "exp": "reg3"
+  },
+  "summary": [
+    {
+      "group": "cluster 0: all",
+      "pool": 2315,
+      "pct_dis": 50.36717062634989,
+      "med_counts": 26.0,
+      "med_detected": 17.0,
+      "status": "ok",
+      "gmp_mean": 1.5993717493389734,
+      "gmp_sd": 0.5469883644514261,
+      "gmp_median": 1.4308114947297828,
+      "gmp_min": 0.9850361323250318,
+      "gmp_max": 2.6199232645571753,
+      "lam1_mean": 7.172584562676805,
+      "lam_scr_mean": 5.976426915043307,
+      "frac_draws_zero": 0.0,
+      "p_used_median": 1363.0
+    },
+    {
+      "group": "cluster 1: all",
+      "pool": 815,
+      "pct_dis": 3.6809815950920246,
+      "med_counts": 131.0,
+      "med_detected": 73.0,
+      "status": "ok",
+      "gmp_mean": 56.07142068607975,
+      "gmp_sd": 1.8236409397740736,
+      "gmp_median": 56.49999164891939,
+      "gmp_min": 52.89476226165846,
+      "gmp_max": 58.25817564921775,
+      "lam1_mean": 17.135107675165237,
+      "lam_scr_mean": 5.451346182134686,
+      "frac_draws_zero": 0.0,
+      "p_used_median": 1380.0
+    },
+    {
+      "group": "cluster 2: all",
+      "pool": 870,
+      "pct_dis": 92.41379310344827,
+      "med_counts": 60.0,
+      "med_detected": 47.0,
+      "status": "ok",
+      "gmp_mean": 0.002174962251566814,
+      "gmp_sd": 0.006877834539839255,
+      "gmp_median": 0.0,
+      "gmp_min": 0.0,
+      "gmp_max": 0.021749622515668143,
+      "lam1_mean": 5.569679748291792,
+      "lam_scr_mean": 5.673704757867372,
+      "frac_draws_zero": 0.9,
+      "p_used_median": 1371.0
+    }
+  ],
+  "depth_checks": [],
+  "composition": {
+    "0": {
+      "dis1": 470,
+      "dis2": 696,
+      "reg1": 575,
+      "reg2": 574,
+      "All": 2315
+    },
+    "1": {
+      "dis1": 27,
+      "dis2": 3,
+      "reg1": 386,
+      "reg2": 399,
+      "All": 815
+    },
+    "2": {
+      "dis1": 503,
+      "dis2": 301,
+      "reg1": 39,
+      "reg2": 27,
+      "All": 870
+    },
+    "All": {
+      "dis1": 1000,
+      "dis2": 1000,
+      "reg1": 1000,
+      "reg2": 1000,
+      "All": 4000
+    }
+  }
+}

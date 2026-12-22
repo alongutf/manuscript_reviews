@@ -1,0 +1,24 @@
+GMP-Cor per Leiden cluster, current Figure 1H UMAP
+generated 20261222_164403   script /Users/along/Documents/Projects/manuscript_reviews/scripts/cluster_gmp_cor_fig1h.py
+UMAP   : /Users/along/Documents/Projects/manuscript_reviews/scanpy/umap_coordinates_shx_paper_barcodes_20260818_142615.csv
+counts : data_for_paper, barcode match (matched, in UMAP, in matrix): {'dis1': (1000, 1000, 1000), 'dis2': (1000, 1000, 1000), 'reg1': (1000, 1000, 1000), 'reg2': (1000, 1000, 1000)}
+panel  : 1380 genes = intersection of 4 panels minus ['16s_mature', '16s_unprocessed', 'LELOBEKK', 'YFP', 'tetR']
+GMP-Cor: af.get_eig_dist(norm_method="sum", norm_sum=1.0), rep=10 scrambles
+n = 800 cells per draw for every group, 10 draws; seed 0
+sample_2b (UMAP batch "exp") EXCLUDED: its cells are dropped; UMAP coordinates and Leiden labels of the remaining cells are unchanged (clusters computed with 2b present).
+med_counts / med_detected = per-cell panel counts / genes detected (rRNA excluded).
+
+Cluster composition (cells):
+cluster     0    1    2   All
+batch                        
+dis1      470   27  503  1000
+dis2      696    3  301  1000
+reg1      575  386   39  1000
+reg2      574  399   27  1000
+All      2315  815  870  4000
+
+GMP-Cor by group:
+         group  pool  pct_dis  med_counts  med_detected status  gmp_mean  gmp_sd  gmp_median  gmp_min  gmp_max  lam1_mean  lam_scr_mean  frac_draws_zero  p_used_median
+cluster 0: all  2315    50.37       26.00         17.00     ok      1.60    0.55        1.43     0.99     2.62       7.17          5.98             0.00        1363.00
+cluster 1: all   815     3.68      131.00         73.00     ok     56.07    1.82       56.50    52.89    58.26      17.14          5.45             0.00        1380.00
+cluster 2: all   870    92.41       60.00         47.00     ok      0.00    0.01        0.00     0.00     0.02       5.57          5.67             0.90        1371.00

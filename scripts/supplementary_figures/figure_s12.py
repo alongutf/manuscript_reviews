@@ -40,6 +40,10 @@ from figure_functions import PanelFigure
 #        Simulation only -- the experimental matrices have no spare gene
 #        dimension to subsample at a fixed ratio.
 #
+#     G. pseudobulk: cells pooled at random in groups of m, p/N fixed at 2. Median
+#        and IQR over the draws of all samples (20 per sample) for Reg-Arrest and its single-cell
+#        control (N single cells, same genes). sample_2b is excluded.
+#
 #   Every GMP-Cor in row 1 is computed at a matched cell number (n = 1000), and
 #   in the simulated panels on a matched gene panel, because the scrambled
 #   threshold is a pure function of matrix shape.
@@ -55,6 +59,9 @@ REG_LOG = os.path.join(SIM_LOG_DIR, 'inverted_subpopulation_mixing_20260830_1050
 WIRING_LOG = os.path.join(SIM_LOG_DIR, 'rewired_mixture_umap_20261222_132625.json')
 BACDROP_LOG = os.path.join(_REPO, 'results', 'subsampling_experimental', 'logs',
                            'bacdrop_subsampling_20261220_131127.json')
+PSEUDOBULK_CSV = os.path.join(_REPO, 'results', 'pseudobulk_gmp_cor', 'raw',
+                              'pseudobulk_gmp_cor_20261216_150151.csv')
+PSEUDOBULK_EXCLUDE = ['reg3 (2b)']      # sample_2b, uncertain label
 GENE_LOG = os.path.join(SIM_LOG_DIR, 'subsampling_robustness_rho09_20260615_114715.json')
 CELL_LOG = os.path.join(_REPO, 'results', 'subsampling_experimental', 'logs',
                         'subsampling_experimental_2b_20260830_113604.json')
@@ -77,7 +84,7 @@ C_T2 = '#f4a582'       # VapC 2h / sub-population B
 C_T5 = '#d6604d'       # VapC 5h
 C_TON = '#b2182b'      # VapC 24h
 C_SIM = '#4393c3'
-C_DATA = 'black'        # experimental data in D and E: neutral, not a Reg/Dis colour
+C_DATA = 'black'        # experimental data in D, E and G: neutral, not a Reg/Dis colour
 BOX = dict(boxstyle='round,pad=0.3', facecolor='white', alpha=0.9, linewidth=0.8)
 
 
@@ -328,6 +335,7 @@ def panel_D(ax):
                     color=color, capsize=2.5, markersize=4, lw=1.2, label=label)
 
     ax.axhline(1.0, color='0.6', ls=':', lw=0.8)
+    ax.set_ylim(0.60, 1.06)
     ax.set_xlabel('# of Cells, Genes fixed', fontsize=fsize - 2, labelpad=1)
     ax.set_ylabel(f'GMP-Cor / GMP-Cor at n = {ref}', fontsize=fsize - 2, labelpad=2)
     ax.set_title('Cell subsampling', fontsize=fsize - 1, pad=3)
@@ -352,7 +360,7 @@ def panel_E(ax, ax_cv):
                 capsize=2.5, markersize=4, lw=1.2, zorder=2, label='mean \u00b1 SD')
     ax.set_ylim(0, 185)
     ax.set_ylabel('GMP-Cor', fontsize=fsize - 2, labelpad=2)
-    ax.set_title('Extended cell subsampling (Ma et al.)', fontsize=fsize - 1, pad=3)
+    ax.set_title('Cell subsampling (Ma et al.)', fontsize=fsize - 1, pad=3)
     ax.legend(fontsize=fsize - 3, frameon=False, loc='lower right', handlelength=1.4,
               borderpad=0.1, labelspacing=0.25)
 
@@ -392,7 +400,7 @@ def panel_F(ax):
     ax.set_ylabel('GMP-Cor', fontsize=fsize - 2, labelpad=2, color=C_SIM)
     ax.tick_params(axis='y', labelsize=fsize - 3, colors=C_SIM)
     ax.tick_params(axis='x', labelsize=fsize - 3)
-    ax.set_title('GMP-Cor scales with gene number', fontsize=fsize - 1, pad=3)
+    ax.set_title('Gene number', fontsize=fsize - 1, pad=3)
     ax.spines['top'].set_visible(False)
 
     ax2 = ax.twinx()
@@ -408,6 +416,40 @@ def panel_F(ax):
     labels = (ax.get_legend_handles_labels()[1] + ax2.get_legend_handles_labels()[1])
     ax.legend(handles, labels, fontsize=fsize - 3, frameon=False, loc='upper left',
               handlelength=1.4, borderpad=0.1, labelspacing=0.25)
+
+
+# ── Panel G — pseudobulk ─────────────────────────────────────────────────────
+
+def pseudobulk_quartiles(exclude=PSEUDOBULK_EXCLUDE):
+    """Quartiles (0.25, 0.5, 0.75) of GMP-Cor per condition and arm, over the draws of all samples (20 per sample).
+    Same statistic as scripts/pseudobulk_summary_no2b.py."""
+    d = pd.read_csv(PSEUDOBULK_CSV)
+    d = d[~d['dataset'].isin(exclude)]
+    return d.groupby(['condition', 'arm', 'm'])['gmp_cor'].quantile([.25, .5, .75]).unstack()
+
+
+def panel_G(ax):
+    v = pseudobulk_quartiles()
+    for cond, arm, label, kw in (
+            ('Reg-Arrest', 'pseudobulk', 'Reg-Arrest', dict(color=C_DATA, marker='o')),
+            ('Reg-Arrest', 'single-cell, matched', 'Reg-Arrest,\nsingle-cell control',
+             dict(color=C_DATA, marker='s', ls='--', markerfacecolor='white'))):
+        q = v.loc[(cond, arm)]
+        ax.errorbar(q.index, q[0.5], yerr=[q[0.5] - q[0.25], q[0.75] - q[0.5]],
+                    label=label, markersize=4.5, lw=1.2, elinewidth=0.9, capsize=2, **kw)
+    ax.set_xscale('log')
+    ax.set_xticks([1, 2, 5, 10, 20])
+    ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda x, _: f'{x:.0f}'))
+    ax.xaxis.set_minor_locator(plt.NullLocator())
+    ax.set_ylim(0, 36)
+    ax.set_xlabel('# of Cells per pool', fontsize=fsize - 2, labelpad=1)
+    ax.set_ylabel('GMP-Cor', fontsize=fsize - 2, labelpad=2)
+    ax.set_title('Pooling cells (pseudobulk)', fontsize=fsize - 1, pad=3)
+    ax.tick_params(axis='both', labelsize=fsize - 3)
+    ax.spines['top'].set_visible(False)
+    ax.spines['right'].set_visible(False)
+    ax.legend(fontsize=fsize - 3, frameon=False, loc='upper right', handlelength=1.8,
+              borderpad=0.1, labelspacing=0.3, bbox_to_anchor=(1.04, 1.02))
 
 
 # ------------------------------------------------------------------
@@ -428,13 +470,15 @@ for x, txt in ((0.200, 'Simulation: different mean expression, same wiring'),
                (0.880, 'Experimental (VapC)')):
     pf.fig.text(x, 0.932, txt, ha='center', va='bottom', fontsize=fsize - 1)
 
-# row 2: dependence on matrix size
-panel_D(add([0.065, 0.080, 0.240, 0.355]))
-panel_E(add([0.390, 0.215, 0.235, 0.220]), add([0.390, 0.080, 0.235, 0.110]))
-panel_F(add([0.705, 0.080, 0.235, 0.355]))
+# row 2: dependence on matrix size, and pooling
+panel_D(add([0.055, 0.080, 0.175, 0.355]))
+panel_E(add([0.300, 0.215, 0.175, 0.220]), add([0.300, 0.080, 0.175, 0.110]))
+panel_F(add([0.540, 0.080, 0.170, 0.355]))
+panel_G(add([0.815, 0.080, 0.175, 0.355]))
 
 for x, y, lab in ((0.012, 0.985, 'A'), (0.377, 0.985, 'B'), (0.745, 0.985, 'C'),
-                  (0.012, 0.485, 'D'), (0.343, 0.485, 'E'), (0.660, 0.485, 'F')):
+                  (0.012, 0.485, 'D'), (0.250, 0.485, 'E'), (0.500, 0.485, 'F'),
+                  (0.775, 0.485, 'G')):
     pf.fig.text(x, y, lab, **pf.label_style)
 
 pf.save(os.path.join(_HERE, 'figure_s12.pdf'), dpi=300)
@@ -453,3 +497,5 @@ print(f'              mixture={v["mixture"]:7.2f} +/- {v["sd_mixture"]:.2f}  '
       f'{v["n_repeats"]} repeats, dGMP={v["d_gmp"]:.2f})')
 #print(f'              same-frame endpoints from that run: Exp={v["mix_pure_a"]:.2f}, '
 #      f'VapC-2h={v["mix_pure_b"]:.2f}  (both reproduce their published values)')
+print('pseudobulk, quartiles over draws:')
+print(pseudobulk_quartiles().round(1).to_string())

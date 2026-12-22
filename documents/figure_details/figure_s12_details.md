@@ -5,11 +5,11 @@
 **Addresses:** Reviewer #1, comments 1 and 2.3
 **Created:** 2026-08-30
 
-**Updated:** 2026-12-22 (second revision; submitted as Extended Data Fig. S6). Panels B and E
+**Updated:** 2026-12-22 (second revision; submitted as Extended Data Fig. S6). Panels B, E and G
 are new. Old panel B is now C, old C is now D and old D is now F.
-**Second revision:** Reviewer #3, comments 7 and 8 (panel B); Reviewer #5, comment 2.3 (panel E)
+**Second revision:** Reviewer #3, comments 7 and 8 (panel B) and 8 (panel G); Reviewer #5, comment 2.3 (panel E)
 
-Six panels on a 12 x 7.2 inch canvas. Row 1 shows how mixing two sub-populations affects
+Seven panels on a 12 x 7.2 inch canvas. Row 1 shows how mixing two sub-populations affects
 GMP-Cor: it rises when they differ in mean expression (A, simulation; C, experiment) and falls
 when they differ only in wiring (B, simulation). Row 2 shows how the index scales with the
 dimensions of the matrix.
@@ -22,6 +22,7 @@ dimensions of the matrix.
 | D | Cell subsampling (500-1,000 cells), experiment vs simulation |
 | E | Extended cell subsampling (500-8,000 cells), BacDrop, Ma et al. |
 | F | Gene subsampling at fixed cell:gene ratio |
+| G | Pseudobulk: Reg-Arrest and its single-cell control |
 
 Schematics (A, B): a 14-gene network per population. Edges = co-regulated genes (wiring);
 filled / empty nodes = genes on / off (mean expression). In A the edges are the same and the
@@ -30,11 +31,11 @@ reassigned, no shared edge). They are
 illustrations: in the simulation the gene means are graded, not on/off.
 
 Colours: population A blue and B orange, as Exponential and VapC-2h in panel C. Experimental data
-in D and E are black, so they are not read as Reg-Arrest or Dis-Arrest.
+in D, E and G are black, so they are not read as Reg-Arrest or Dis-Arrest.
 
 ## Suggested legend (extends the submitted Extended Data Fig. S6 legend)
 
-> **Extended Data Figure S6: Effect of sub-populations and of matrix size on GMP-Cor.**
+> **Extended Data Figure S6: Effect of sub-populations, matrix size and cell pooling on GMP-Cor.**
 > **(A-C)** UMAP embedding of mixtures of two sub-populations, with GMP-Cor calculated on each
 > population and on the 50:50 mixture with a fixed cell/gene dimension. **(A-B)** Simulated
 > populations with high correlations (χ = 0.7 - regulated; 1,000 cells, 2,000 genes; GMP-Cor is the
@@ -58,7 +59,14 @@ in D and E are black, so they are not read as Reg-Arrest or Dis-Arrest.
 > threshold decreases. GMP-Cor should therefore be compared between matrices of matched dimensions.
 > **(F)** GMP-Cor as a function of gene number on simulated data (χ = 0.9; cell:gene ratio 1:2;
 > mean ± SD, 5 draws) shows a linear relationship, suggesting that GMP-Cor is an extensive quantity.
-> Right axis: GMP-Cor normalized by gene number is flat over the presented range.
+> Right axis: GMP-Cor normalized by gene number is flat over the presented range. **(G)** GMP-Cor of
+> pseudobulk samples as a function of the number of cells per pool, for Reg-Arrest (n = 2 samples).
+> Cells were grouped at random and their counts summed (solid line). Pooling reduces the number of
+> observations from about 1,000 to about 50; the gene:observation ratio was kept at 2 by using the
+> most variable genes. Dashed line: single-cell control, the same number of randomly chosen single
+> cells on the same genes. GMP-Cor decreases similarly in both, indicating that most of the loss is
+> due to the lower number of observations. Points: median; error bars: interquartile range over 20
+> random draws per sample.
 
 The earlier simulated *dysregulated* mixture (χ = 0.1, run
 `inverted_subpopulation_mixing_dysregulated_20260830_111402.json`; pure 4.08 / 3.26,
@@ -243,6 +251,30 @@ Marchenko-Pastur noise edge fixed and isolates the dependence on gene count.
 This is the reason every comparison in this figure is made at a matched gene dimension,
 and it is simulation-only: the experimental matrices have no spare gene dimension to
 subsample at a fixed ratio while keeping enough cells.
+
+## Panel G — pseudobulk
+
+`results/pseudobulk_gmp_cor/raw/pseudobulk_gmp_cor_20261216_150151.csv` (20 draws per sample,
+p/N = 2). Median and interquartile range (IQR) over the draws of all samples of a condition, as in
+`scripts/pseudobulk_summary_no2b.py`. Reg-Arrest = 13b, 15b (40 draws); `sample_2b` is excluded
+(`PSEUDOBULK_EXCLUDE`). Dis-Arrest (13a, 15a, VapC 24 h; 60 draws) is not plotted; its values are
+given here for the response table.
+
+| Cells per pool | Reg-Arrest | Reg-Arrest, single-cell control | Dis-Arrest |
+|---|---|---|---|
+| 1 | 27.0 (22.8–31.0) | 26.0 (23.2–28.9) | 2.6 (0.0–4.8) |
+| 2 | 26.4 (20.7–31.2) | 22.4 (18.7–23.6) | 4.9 (0.1–5.2) |
+| 5 | 12.2 (8.1–19.2) | 16.9 (12.2–21.6) | 4.9 (0.6–7.5) |
+| 10 | 7.1 (3.1–10.6) | 11.2 (6.0–13.5) | 4.6 (0.7–10.1) |
+| 20 | 3.3 (0.5–7.5) | 6.6 (4.1–8.3) | 4.0 (1.2–9.2) |
+
+The IQR combines variation between draws with the difference between samples.
+
+- These are the values of `response_draft_review.md`, section 1.7.
+- The table in `Response_to_reviewers.docx` (2026-12-21) shows means over samples and includes
+  `sample_2b`, so it does not match this panel.
+- The samples differ. Pooled medians at 5 cells per pool are 8.0 (13b) and 19.3 (15b), so the
+  combined median (12.2) lies between the two samples.
 
 ---
 

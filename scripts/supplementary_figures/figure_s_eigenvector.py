@@ -1,6 +1,6 @@
 """Draft supplementary figure: what the leading eigenvectors contain.
 
-A  Sign-resolved GO enrichment of modes 1-5 of every sample, GO terms grouped into
+A  Sign-resolved GO enrichment of modes 1-5 of the samples with >= 1 enriched term, GO terms grouped into
    program families; strip on top = eigenvalue relative to the scrambled threshold.
 B  Mode 1 vs mode 4 loadings of the exponential sample of McNulty et al.
 C  Number of genes with eigenvalue-weighted loading score s_i > 1e-3.
@@ -14,7 +14,8 @@ Writes:
   results/eigenvector_analysis/eigenvector_go_table.csv      every significant GO term
   results/eigenvector_analysis/eigenvector_figure_stats.txt  numbers used in the legend
 
-sample_2b_filtered is excluded (decision of 2026-12-22). adam_matrix_filtered (superset of
+sample_2b_filtered is a regulated sample (Reg-Arrest 1; older files label it 'exp') and is
+included. adam_matrix_filtered (superset of
 adam_matrix_filtered2) and the two Ma et al. samples are not part of the analysis in
 Supplementary Note 3.
 """
@@ -49,7 +50,7 @@ VMAX = 20                                  # -log10 FDR at which the colour satu
 # file, label (as in Extended Data Fig. S3), group
 SAMPLES = [
     ('adam_matrix_filtered2', 'Exp.\n(McNulty)', 'r'), ('Expira_biorep_t0A_filtered', 'Exp. 1', 'r'),
-    ('sample_13b_filtered', 'Reg-Arr.\n2A', 'r'), ('sample_15b_filtered', 'Reg-Arr.\n2B', 'r'),
+    ('sample_2b_filtered', 'Reg-Arr.\n1', 'r'), ('sample_13b_filtered', 'Reg-Arr.\n2A', 'r'), ('sample_15b_filtered', 'Reg-Arr.\n2B', 'r'),
     ('VapC_biorep_t2A_filtered', 'VapC\n2h', 'r'), ('VapC_biorep_t5A_filtered', 'VapC\n5h A', 'r'),
     ('VapC_biorep_t5B_filtered', 'VapC\n5h B', 'r'),
     ('VapC_biorep_tONA_filtered', 'VapC\n24h', 'd'), ('SHX_biorep2A', 'Dis-Arr.\n1A', 'd'),
@@ -99,14 +100,15 @@ for s, lab, grp in SAMPLES:
             p = os.path.join(EIG, f'go_signed_{side}', f'{s}_mode{k}.csv')
             if os.path.exists(p):
                 poles[side] = pd.read_csv(p)
-        # eigenvector sign is arbitrary: the pole with the most significant term is "leading"
+        # eigenvector sign is arbitrary: each mode is oriented so that its most significant term
+        # has positive loading (NOT the pos/neg convention of the go_signed_* folders)
         order = sorted(poles, key=lambda x: poles[x].FDR.min())
         for i, side in enumerate(order):
             for _, r in poles[side].iterrows():
                 rows.append(dict(sample=lab.replace('\n', ' '), file=s, group={'r': 'regulated', 'd': 'disrupted'}[grp],
                                  mode=k, eigenvalue=comp.loc[(s, k), 'eigenvalue'],
                                  lambda_scr=comp.loc[(s, k), 'threshold_scr'],
-                                 pole=['A', 'B'][i], program=T2F[r.Term], GO_ID=r.GO_ID, term=r.Term, FDR=r.FDR,
+                                 loading=['positive', 'negative'][i], program=T2F[r.Term], GO_ID=r.GO_ID, term=r.Term, FDR=r.FDR,
                                  genes_in_set=r.Ratio_in_study, genes_in_panel=r.Ratio_in_pop))
 T = pd.DataFrame(rows)
 T.to_csv(os.path.join(EIG, 'eigenvector_go_table.csv'), index=False)
@@ -116,9 +118,11 @@ fig = plt.figure(figsize=(7.2, 5.6))
 axE = fig.add_axes([.185, .855, .80, .085])
 axA = fig.add_axes([.185, .50, .80, .30])
 GAP = 1.0
-x0 = [i * (5 + GAP) + (GAP if SAMPLES[i][2] == 'd' else 0) for i in range(len(SAMPLES))]
+# panel A shows only samples with at least one enriched term; panel C uses all SAMPLES
+SHOWN = [q for q in SAMPLES if q[0] in set(T.file)]
+x0 = [i * (5 + GAP) + (GAP if SHOWN[i][2] == 'd' else 0) for i in range(len(SHOWN))]
 norm = Normalize(0, VMAX)
-for i, (s, lab, grp) in enumerate(SAMPLES):
+for i, (s, lab, grp) in enumerate(SHOWN):
     c = REG if grp == 'r' else DIS
     for k in range(1, 6):
         x = x0[i] + k - 1
@@ -127,10 +131,12 @@ for i, (s, lab, grp) in enumerate(SAMPLES):
         for j, f in enumerate(FAMS):
             axA.add_patch(Rectangle((x, j), 1, 1, fc='#f4f4f4', ec='white', lw=.5))
             q = T[(T.file == s) & (T['mode'] == k) & (T.program == f)]
-            for pole, cm in (('A', LEAD), ('B', OPP)):
-                qq = q[q.pole == pole]
-                if len(qq):
-                    axA.add_patch(Rectangle((x, j), 1, 1, fc=cm(norm(-np.log10(qq.FDR.min()))), ec='white', lw=.5))
+            if len(q):
+                # one colour per cell: sign and FDR of the most significant term. Only McNulty mode 3,
+                # amino acid biosynthesis, is enriched at both signs (both are in the GO table)
+                top = q.loc[q.FDR.idxmin()]
+                cm = LEAD if top.loading == 'positive' else OPP
+                axA.add_patch(Rectangle((x, j), 1, 1, fc=cm(norm(-np.log10(top.FDR))), ec='white', lw=.5))
     axA.text(x0[i] + 2.5, -.25, lab, ha='center', va='bottom', fontsize=FS - 1.2, linespacing=.95)
     axA.text(x0[i] + .5, len(FAMS) + .15, '1', ha='center', va='top', fontsize=FS - 2)
     axA.text(x0[i] + 4.5, len(FAMS) + .15, '5', ha='center', va='top', fontsize=FS - 2)
@@ -145,11 +151,11 @@ axE.set(xlim=xl, xticks=[], yticks=[1, 3, 5])
 axE.set_ylabel(r'$\lambda_k/\lambda^{scr}_{max}$')
 for sp in ('top', 'right', 'bottom'):
     axE.spines[sp].set_visible(False)
-nr = sum(g == 'r' for *_, g in SAMPLES)
+nr = sum(g == 'r' for *_, g in SHOWN)
 axE.text((x0[0] + x0[nr - 1] + 5) / 2, 1.08, 'Regulated', color='k', ha='center', transform=axE.get_xaxis_transform(), weight='bold')
 axE.text((x0[nr] + x0[-1] + 5) / 2, 1.08, 'Disrupted', color='k', ha='center', transform=axE.get_xaxis_transform(), weight='bold')
 
-for n, (cm, t) in enumerate(((LEAD, 'one pole'), (OPP, 'opposite pole, same mode'))):
+for n, (cm, t) in enumerate(((LEAD, 'positive loading'), (OPP, 'negative loading'))):
     cax = fig.add_axes([.42 + .25 * n, .425, .12, .012])
     cb = fig.colorbar(plt.cm.ScalarMappable(norm, cm), cax=cax, orientation='horizontal', ticks=[0, 10, 20])
     cb.ax.set_xticklabels(['0', '10', '≥20'])
@@ -217,7 +223,7 @@ for f in FAMS:
              f'regulated {q[q.group == "regulated"].file.nunique()}, disrupted {q[q.group == "disrupted"].file.nunique()}: '
              + ', '.join(sorted(q['sample'].unique())))
 L.append('no enriched term: ' + ', '.join(l.replace('\n', ' ') for s, l, _ in SAMPLES if s not in set(T.file)))
-L.append('modes enriched at both poles: ' + '; '.join(f'{a} mode {b}' for (a, b), q in T.groupby(['sample', 'mode']) if q.pole.nunique() == 2))
+L.append('modes enriched at both loading signs: ' + '; '.join(f'{a} mode {b}' for (a, b), q in T.groupby(['sample', 'mode']) if q.loading.nunique() == 2))
 bgm = ~(ribo | mot | rp)
 for nm, m in (('RpoS regulon', rp), ('ribosomal', ribo), ('motility', mot)):
     for vn, v in (('mode1', v1), ('mode4', v4)):

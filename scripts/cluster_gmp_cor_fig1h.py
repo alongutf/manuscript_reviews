@@ -33,6 +33,7 @@ import contextlib
 import datetime
 import io
 import json
+import multiprocessing as mp
 import os
 import sys
 
@@ -69,6 +70,9 @@ def parse_args():
     p.add_argument('--exclude-2b', action='store_true',
                    help='drop sample_2b (UMAP batch "exp") cells; panel = intersection of the other 4. '
                         'The UMAP coordinates and Leiden labels are kept as computed.')
+    p.add_argument('--jobs', type=int, default=1,
+                   help='worker processes (one BLAS thread each). Cell draws and seeds are fixed before '
+                        'the work is distributed, so results do not depend on this.')
     return p.parse_args()
 
 
@@ -109,6 +113,34 @@ def gmp(m, norm_sum, seed):
                 lam_scr=t, n_above=int(np.sum(pcs > t)), p_used=int(len(pcs)))
 
 
+_X = None
+
+
+def _init_worker(X):
+    global _X
+    _X = X
+
+
+def _task(t):
+    idx, norm_sum, seed = t
+    return gmp(_X[idx], norm_sum, seed)
+
+
+def run_tasks(X, tasks, jobs):
+    if jobs <= 1:
+        _init_worker(X)
+        return [_task(t) for t in tasks]
+    for v in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS', 'VECLIB_MAXIMUM_THREADS'):
+        os.environ[v] = '1'              # read by numpy when the spawned workers import it
+    out = []
+    with mp.get_context('spawn').Pool(jobs, _init_worker, (X,)) as pool:
+        for i, g in enumerate(pool.imap(_task, tasks), 1):
+            out.append(g)
+            if i % 25 == 0 or i == len(tasks):
+                print(f'  {i}/{len(tasks)} GMP-Cor evaluations', flush=True)
+    return out
+
+
 def depth_matched(idx_a, idx_b, depth, n, rng):
     """Draw n cells from each of two groups, equally from shared log-depth deciles."""
     d = np.log10(depth + 1)
@@ -144,6 +176,24 @@ def main():
     for b in [b for b in ['dis1', 'dis2', 'reg1', 'reg2', 'reg3'] if b in set(bt)]:
         groups[f'sample: {b}'] = np.where(bt == b)[0]
 
+    # fix every cell draw first (same rng order as a serial run), then evaluate them all
+    pairs = [('cluster 0: Dis', 'cluster 2: Dis'), ('cluster 0: Reg', 'cluster 1: Reg'),
+             ('cluster 0: Dis', 'cluster 0: Reg')]
+    depth = cells['panel_counts'].to_numpy()
+    tasks, keys = [], []
+    for name, idx in groups.items():
+        if len(idx) >= args.n:
+            for r in range(args.draws):
+                keys.append((name, r))
+                tasks.append((rng.choice(idx, args.n, replace=False), args.norm_sum, args.seed * 1000 + r))
+    for a, b in pairs:
+        for r in range(args.draws):
+            sa, sb = depth_matched(groups[a], groups[b], depth, args.n_depth, rng)
+            keys += [(a, b, r, 'a'), (a, b, r, 'b')]
+            tasks += [(sa, args.norm_sum, 50000 + r), (sb, args.norm_sum, 60000 + r)]
+    n_cells = {k: len(t[0]) for k, t in zip(keys, tasks)}
+    res = dict(zip(keys, run_tasks(X, tasks, args.jobs)))
+
     records, summary = [], []
     for name, idx in groups.items():
         info = dict(group=name, pool=len(idx),
@@ -156,8 +206,7 @@ def main():
             continue
         vals = []
         for r in range(args.draws):
-            s = rng.choice(idx, args.n, replace=False)
-            g = gmp(X[s], args.norm_sum, seed=args.seed * 1000 + r)
+            g = res[(name, r)]
             vals.append(g)
             records.append({'group': name, 'draw': r, **g})
         gv = np.array([v['gmp_cor'] for v in vals])
@@ -170,9 +219,6 @@ def main():
               f'  median {np.median(gv):6.2f}  range {gv.min():.2f}-{gv.max():.2f}', flush=True)
 
     # depth checks
-    depth = cells['panel_counts'].to_numpy()
-    pairs = [('cluster 0: Dis', 'cluster 2: Dis'), ('cluster 0: Reg', 'cluster 1: Reg'),
-             ('cluster 0: Dis', 'cluster 0: Reg')]
     depth_rows = []
     for a, b in pairs:
         ia, ib = groups[a], groups[b]
@@ -180,10 +226,9 @@ def main():
         auc = u / (len(ia) * len(ib))
         ga, gb, nn = [], [], []
         for r in range(args.draws):
-            sa, sb = depth_matched(ia, ib, depth, args.n_depth, rng)
-            nn.append(len(sa))
-            ga.append(gmp(X[sa], args.norm_sum, seed=50000 + r)['gmp_cor'])
-            gb.append(gmp(X[sb], args.norm_sum, seed=60000 + r)['gmp_cor'])
+            nn.append(n_cells[(a, b, r, 'a')])
+            ga.append(res[(a, b, r, 'a')]['gmp_cor'])
+            gb.append(res[(a, b, r, 'b')]['gmp_cor'])
         depth_rows.append(dict(a=a, b=b, auc_depth_b_over_a=float(auc),
                                med_counts_a=float(np.median(depth[ia])), med_counts_b=float(np.median(depth[ib])),
                                n_matched=int(np.median(nn)),

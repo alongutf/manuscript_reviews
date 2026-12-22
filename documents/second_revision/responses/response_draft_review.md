@@ -26,16 +26,20 @@ Sections:
 - **Reviewer 5, 2.3:** the draft says the mislabelled "exponential" sample was excluded from the UMAP.
 - **Cluster analysis:** `sample_2b` is not *plotted* in Fig. 1G–H: `figure1.py` drops batch "exp" at plotting time. Its 1,041 cells were, however, part of the data used to compute the embedding and the Leiden clusters. `scanpy/umap_coordinates_shx_paper_barcodes_20260818_142615.csv` assigns them to clusters 0, 1 and 2 (482, 545 and 14 cells). The per-cluster GMP-Cor that the same answer quotes (`results/cluster_gmp_cor/cluster_gmp_cor_fig1h_20261213_134025.txt`, "cluster 1: all" = 36.3) includes these cells, which are not shown in the figure. Saying "excluded from the UMAP" is therefore accurate for the plot only. Either recompute the UMAP and clusters without 2b, or say that it was hidden from the plot.
 - **Pseudobulk:** the Reg-Arrest column of the table in comment 8 is the mean of reg1, reg2 *and* reg3 (= `sample_2b`).
-- **Decide once:** either exclude `sample_2b` everywhere, or include it everywhere as Reg-Arrest and say so. The numbers change with the choice:
+- **Decided: `sample_2b` is excluded everywhere.** Both analyses were redone without it on 2026-12-22. Values are medians, with the interquartile range over draws in brackets for pseudobulk and the range for clusters.
 
-| Quantity | With 2b (in draft) | Without 2b |
+| Quantity | In draft (with 2b) | Without 2b |
 |---|---|---|
-| Cluster 1 GMP-Cor | 36.3 ("all") / 32.6 (Reg) | 41.4 |
-| Cluster 0, Reg cells (median) | 3.8 | 2.3 |
-| Pseudobulk Reg-Arrest, pooled, m = 1 / 2 / 5 / 10 / 20 | 29.2 / 22.3 / 11.0 / 5.4 / 3.2 | 26.8 / 26.4 / 14.0 / 7.0 / 4.3 |
-| Pseudobulk Reg-Arrest, single-cell control | 28.8 / 16.6 / 13.3 / 8.8 / 4.9 | 26.3 / 20.6 / 17.2 / 11.1 / 6.5 |
+| Cluster 1, all cells | 36.3 | 56.6 (55.4–59.5) |
+| Cluster 2, all cells | 0 | 0.0 (0.0–0.07) |
+| Cluster 0, all cells | 1.7 | 1.2 (0.7–4.3) |
+| Cluster 0, Reg vs Dis cells | 3.8 vs 0.8 | 2.7 (1.3–4.5) vs 0.8 (0.0–3.1) |
+| Shared gene panel | 1,094 genes | 1,380 genes |
+| Pseudobulk Reg-Arrest, pooled | see 1.7 | see 1.7 |
 
-- **Check that the main figures don't use it.** Before stating "all of our conclusions hold", confirm that no exponential-vs-arrest comparison in Fig. 3 uses `sample_2b` as an exponential control.
+- **Why cluster 1 rises.** Mostly the larger gene panel (GMP-Cor scales with gene number), because the panel is now shared by 4 samples instead of 5. With the old 1,094 genes and no 2b, cluster 1 is 43.8 (41.8–46.1). Don't compare 56.6 with the earlier 36.3.
+- **`sample_2b` is also in Fig. 3.** `figure3.py` takes every "r" row of `data_metrics.csv`, including `sample_2b` (38.1), for the Regulated group. Without it the Regulated median goes from 28.9 (n = 8) to 27.8 (n = 7), or 24.8 with the corrected Expira value (3.7). The Dis-Arrest median stays 3.0 (n = 7). The lowest regulated value (13.1) is still above the highest Dis-Arrest value (9.6), so the conclusion holds. The figure has not been changed.
+- **Other uses.** `figure_s2.py` and `figure_s12.py` use `sample_2b` as the example regulated dataset. Decide whether to replace it there.
 
 ### 1.3 Wild-type + SHX (comments 2 and 4.4)
 - **Comment 2** says SHX "produces a regulated arrest in a wild-type background", and that SHX added gradually or to stationary cells gives Reg-Arrest. It cites "lines 126–136; Fig. S16".
@@ -58,8 +62,22 @@ Sections:
 - **Two values rest on few cells.** The note also says cultures 1 and 3 have top modes carried by 5–6 cells. Add one clause on this, or quote the ≥20-cell values (4.2–6.2 vs 10.9).
 
 ### 1.7 The pseudobulk table (comment 8)
-- **Draws.** The text says "four draws per m" and "averaged over 3 samples per condition". The run behind these numbers (`results/pseudobulk_gmp_cor/raw/pseudobulk_gmp_cor_20261216_150151.*`) used 20 draws, and Reg-Arrest includes 2b (see 1.2).
-- **One statement doesn't match the table.** "Correlations across group averages are reduced only slightly more than the single-cell control" fails at m = 2, where pooled (22.3) is *above* the control (16.6). It also fails for the exponential sample, which is not shown:
+- **Draws and samples.** The text says "four draws per m" and "averaged over 3 samples per condition". The run used 20 draws. Without `sample_2b`, Reg-Arrest has 2 samples (13b, 15b) and Dis-Arrest has 3 (13a, 15a and VapC 24 h).
+- **Replacement table without `sample_2b`.** Median (interquartile range) over 20 draws per sample. Nothing was rerun; the stored per-sample values were summarized with `scripts/pseudobulk_summary_no2b.py`.
+
+| m | N | Reg pooled | Reg single-cell control | Dis pooled | Dis single-cell control |
+|---|---|---|---|---|---|
+| 1 | ~1,000 | 27.0 (22.8–31.0) | 26.0 (23.2–28.9) | 2.6 (0.0–4.8) | 2.4 (0.0–4.8) |
+| 2 | ~500 | 26.4 (20.7–31.2) | 22.4 (18.7–23.6) | 4.9 (0.1–5.2) | 5.9 (3.0–16.8) |
+| 5 | ~200 | 12.2 (8.1–19.2) | 16.9 (12.2–21.6) | 4.9 (0.6–7.5) | 8.0 (1.9–14.0) |
+| 10 | ~100 | 7.1 (3.1–10.6) | 11.2 (6.0–13.5) | 4.6 (0.7–10.1) | 2.4 (1.5–5.3) |
+| 20 | ~50 | 3.3 (0.5–7.5) | 6.6 (4.1–8.3) | 4.0 (1.2–9.2) | 2.0 (1.0–3.3) |
+
+  The two Reg-Arrest samples differ, and much of the spread is between them. Pooled medians for m = 1 / 2 / 5 / 10 / 20:
+  - 13b: 22.7 / 20.7 / 8.0 / 3.0 / 0.5
+  - 15b: 31.0 / 31.3 / 19.3 / 10.9 / 7.6
+- **Changes to the text.** "About 12 times that of Dis-Arrest" → "about 10 times" (27.0 vs 2.6). Pooled Reg-Arrest is still comparable to Dis-Arrest from m = 10. Most of the loss is still explained by fewer observations: the control falls from 26.0 to 6.6 and the pooled value from 27.0 to 3.3.
+- **One statement doesn't match the table.** "Correlations across group averages are reduced only slightly more than the single-cell control" fails at m = 2, where pooled (26.4) is *above* the control (22.4), and at m = 20 pooled is half the control (3.3 vs 6.6). It also fails for the exponential sample, which is not shown:
 
 | m | Exp pooled | Exp single-cell control |
 |---|---|---|
@@ -144,8 +162,20 @@ Sections:
 ### Reviewer 5
 
 **2.3, clusters:**
-- **`sample_2b`.** See 1.2.
-- **Evidence for the depth explanation.** The explanation (cluster 0 is low depth) is supported by median counts: 27 in cluster 0 vs 125.5 in cluster 1 and 53 in cluster 2. Add these numbers.
+- **`sample_2b`.** Excluded; see 1.2. The UMAP and Leiden clusters were computed with these cells present, so say "cells of this sample were removed from the cluster analysis", not "excluded from the UMAP".
+- **New composition table:**
+
+| Cluster | Cells | Reg-Arrest | Dis-Arrest | Median mRNA counts per cell (1,380-gene panel) | GMP-Cor, median (range), 750 cells, 15 draws |
+|---|---|---|---|---|---|
+| 0 | 2,315 | 1,149 (49.6%) | 1,166 (50.4%) | 26 | 1.2 (0.7–4.3) |
+| 1 | 815 | 785 (96.3%) | 30 (3.7%) | 131 | 56.6 (55.4–59.5) |
+| 2 | 870 | 66 (7.6%) | 804 (92.4%) | 60 | 0.0 (0.0–0.07) |
+
+- **Spread.** Clusters 1 and 2 have only 815 and 870 cells, so draws of 750 share most of their cells. Their ranges understate the sampling uncertainty.
+- **"Higher in Reg than in Dis within cluster 0" is not robust.** The medians are 2.7 vs 0.8, but with equal counts per cell (394 cells each) the order reverses: 5.8 ± 3.1 (Reg) vs 10.8 ± 2.3 (Dis). Remove this sentence.
+- **"Likely due to the lower counts" is only partly supported.** With counts matched (352 cells each), Reg-Arrest cells of cluster 0 give 19.4 ± 2.7 and those of cluster 1 give 38.9 ± 4.8. Matching used the overlapping depth range and fewer cells, so compare only within a pair. Counts explain part of the gap, not all of it.
+- **Suggested text:** "We computed GMP-Cor per cluster with one shared gene panel (1,380 genes) and an equal number of cells (750 cells, 15 random draws; median): 56.6 for cluster 1 (96% Reg-Arrest), 0.0 for cluster 2 (92% Dis-Arrest) and 1.2 for cluster 0, which contains both conditions in equal proportions. Cluster 0 contains the cells with the fewest counts (median 26 mRNA counts per cell, compared with 131 and 60 in clusters 1 and 2). The low counts contribute to its low GMP-Cor, so we do not interpret this value as an effect of mixing the two conditions."
+- **Evidence for the depth explanation.** The explanation (cluster 0 is low depth) is partly supported by median counts: 26 in cluster 0 vs 131 in cluster 1 and 60 in cluster 2 (see above). Add these numbers.
 - **Disclosure.** The disclosure about the mislabelled sample is important and correct to make. Add where it is now stated in the Methods.
 
 **2.3, subsampling:** the numbers match `bacdrop_subsampling_20261220_131127.txt`. Minor: at 500 cells, only about 1,760 of the 2,000 genes are kept (genes with zero counts drop out). "Fixed panel of 2,000 genes" is therefore approximate at small n.
@@ -158,12 +188,13 @@ Sections:
 
 | # | Analysis | Why | Effort |
 |---|---|---|---|
-| 3.1 | **TO DO (decided: exclude `sample_2b`).** Recompute the cluster composition table and per-cluster GMP-Cor without the `sample_2b` cells. Keep the existing UMAP coordinates and Leiden clusters. Command: `python scripts/cluster_gmp_cor_fig1h.py --exclude-2b` (the flag was added 2026-12-21; the gene panel becomes the intersection of the 4 remaining samples, so it will differ from 1,094 genes). A first run at the defaults (750 cells, 15 draws) was stopped unfinished after about 10 min; no outputs were written. Use `--draws 3` to match the previous run, or run it overnight. Then update the Reviewer 5, 2.3 answer: cluster values, cells per cluster, gene count. Also rerun the pseudobulk table without 2b and check the Fig. 3 inputs. | Two answers currently contradict each other (1.2). | ½ day |
+| 3.1 | **DONE 2026-12-22 (without `sample_2b`).** Cluster composition and per-cluster GMP-Cor: `scripts/cluster_gmp_cor_fig1h.py --exclude-2b --draws 15 --jobs 12` → `results/cluster_gmp_cor/cluster_gmp_cor_fig1h_no2b_20261222_095128.*`. Pseudobulk summary: `results/pseudobulk_gmp_cor/raw/pseudobulk_gmp_cor_20261216_150151_no2b_summary.*`. **Still to do:** update the answers in the .docx (numbers in 1.7 and Reviewer 5, 2.3), remove `sample_2b` from Fig. 3, and decide on Figs. S2 and S12. | Two answers contradicted each other (1.2). | 1–2 h |
 | 3.2 | Extend the rewired-mixture simulation. (a) k = 2, 4, 8 differently wired subpopulations. (b) Unequal fractions down to rare (1–20%). (c) Partial rewiring (e.g. 10–50% of edges changed) for "slightly different" subpopulations. Compare the GMP-Cor reached with experimental Dis-Arrest. | Explicitly requested in comment 8. Also gives the detection limit for rare subpopulations (comment 6) at no extra cost. | 1–2 days |
 | 3.3 | Pseudobulk: report all three conditions with both arms. Check whether the Dis-Arrest rise and the noisy controls are carried by few-cell modes (`top_mode_cell_pr`). | The current text is not supported by the full results (1.7). | ½ day |
 | 3.4 | Fig. S14: cumulative arrest curves (division and elongation), with the 17 untimed cells shown as a band. Correct the legend (SD, 234, "abruptly"). | Comment 5. | ½ day |
 | 3.5 | Confirm the PETRI-seq culture 3 identity and whether the replicates are independent. | 1.6. | 1 h |
 | 3.6 | Optional: RegulonDB / EcoCyc pair enrichment of correlations, Reg vs Dis. | Would answer additional concern a with data rather than text. | 2–3 days |
+| 3.7 | **TO DO (decided: remove *ampr*, *laci*, *gfp* from `Expira_biorep_t0A` only; the reporter columns in the other matrices are correct).**<br><br>The published drop list matches names exactly, including case. In this matrix the three plasmid genes are lower case, so they were kept, and they make up 46% of all counts.<br><br>Recomputed GMP-Cor: 24.8 ± 1.9 (median; mean 24.6), against 32.7 published. Source: `scripts/expira_reporter_drop.py` → `results/expira_gene_filter/raw/expira_reporter_drop_20261221_200748.txt`.<br><br>Update with the corrected matrix:<br>• Fig. 2E (spectrum, `ev_data/Expira_biorep_t0A_filtered.npy`)<br>• Fig. 5G (exponential bar)<br>• `results/data_metrics/data_metrics.csv`<br>• every other use of this sample (pseudobulk table, dataset overview table for Reviewer 5, 2.3c)<br><br>In Fig. 5G the exponential value now falls below VapC 2 h (27.8) and one 5 h sample (30.0). Check the Results text that compares exponential with early VapC.<br><br>Then fix Methods lines 647–648 ("plasmid integrated genes" → plasmid-borne; list the genes removed) and finalize the Reviewer 5 minor answer in `minor_comments_R3_R5_response.md`. | Reviewer 5 minor comment (plasmid probes); the published value is wrong. | ½ day |
 
 ---
 

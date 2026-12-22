@@ -1,0 +1,44 @@
+GMP-Cor per Leiden cluster, current Figure 1H UMAP
+generated 20261222_095128   script /Users/along/Documents/Projects/manuscript_reviews/scripts/cluster_gmp_cor_fig1h.py
+UMAP   : /Users/along/Documents/Projects/manuscript_reviews/scanpy/umap_coordinates_shx_paper_barcodes_20260818_142615.csv
+counts : data_for_paper, barcode match (matched, in UMAP, in matrix): {'dis1': (1000, 1000, 1000), 'dis2': (1000, 1000, 1000), 'reg1': (1000, 1000, 1000), 'reg2': (1000, 1000, 1000)}
+panel  : 1380 genes = intersection of 4 panels minus ['16s_mature', '16s_unprocessed', 'LELOBEKK', 'YFP', 'tetR']
+GMP-Cor: af.get_eig_dist(norm_method="sum", norm_sum=1.0), rep=10 scrambles
+n = 750 cells per draw for every group, 15 draws; seed 0
+sample_2b (UMAP batch "exp") EXCLUDED: its cells are dropped; UMAP coordinates and Leiden labels of the remaining cells are unchanged (clusters computed with 2b present).
+med_counts / med_detected = per-cell panel counts / genes detected (rRNA excluded).
+
+Cluster composition (cells):
+cluster     0    1    2   All
+batch                        
+dis1      470   27  503  1000
+dis2      696    3  301  1000
+reg1      575  386   39  1000
+reg2      574  399   27  1000
+All      2315  815  870  4000
+
+GMP-Cor by group:
+                 group  pool  pct_dis  med_counts  med_detected                 status  gmp_mean  gmp_sd  gmp_median  gmp_min  gmp_max  lam1_mean  lam_scr_mean  frac_draws_zero
+        cluster 0: all  2315    50.37       26.00         17.00                     ok      1.52    0.94        1.16     0.71     4.32       7.38          6.18             0.00
+        cluster 0: Dis  1166   100.00       22.00         17.00                     ok      1.21    1.21        0.83     0.00     3.13       6.94          6.06             0.13
+        cluster 0: Reg  1149     0.00       47.00         17.00                     ok      2.75    0.88        2.72     1.34     4.46       7.86          6.16             0.00
+        cluster 1: all   815     3.68      131.00         73.00                     ok     56.92    1.24       56.57    55.42    59.51      17.48          5.65             0.00
+        cluster 1: Dis    30   100.00      131.00         64.50 skipped (pool < n=750)       NaN     NaN         NaN      NaN      NaN        NaN           NaN              NaN
+        cluster 1: Reg   785     0.00      131.00         74.00                     ok     53.00    2.11       53.58    46.75    56.03      17.39          5.70             0.00
+        cluster 2: all   870    92.41       60.00         47.00                     ok      0.01    0.02        0.00     0.00     0.07       5.77          5.88             0.87
+        cluster 2: Dis   804   100.00       62.00         48.00                     ok      0.03    0.04        0.03     0.00     0.10       5.83          5.84             0.47
+        cluster 2: Reg    66     0.00       39.50         35.50 skipped (pool < n=750)       NaN     NaN         NaN      NaN      NaN        NaN           NaN              NaN
+control: all Dis cells  2000   100.00       31.00         24.00                     ok      2.77    3.41        1.49     0.02    12.69       8.45          6.11             0.00
+control: all Reg cells  2000     0.00       73.00         31.00                     ok     16.36    1.99       16.32    13.25    19.48      12.51          6.01             0.00
+    control: all cells  4000    50.00       46.00         26.00                     ok      9.47    1.69        9.22     7.04    13.65      12.78          6.04             0.00
+          sample: dis1  1000   100.00       39.00         30.00                     ok      5.60    1.80        5.49     2.48     8.88       8.82          6.23             0.00
+          sample: dis2  1000   100.00       27.00         21.00                     ok      0.45    0.71        0.19     0.00     2.82       6.32          6.10             0.33
+          sample: reg1  1000     0.00       65.50         26.00                     ok     14.50    1.96       14.21    11.30    19.14      11.60          6.18             0.00
+          sample: reg2  1000     0.00       79.00         38.00                     ok     20.08    2.28       20.40    17.13    23.15      14.41          5.96             0.00
+
+Depth checks: AUC = P(depth in b > depth in a); depth-matched draws of up to 400 cells per group, equal counts per shared log-depth decile, 15 draws.
+Matched-n here is smaller than the main table, so compare a with b within a row only.
+             a              b  auc_depth_b_over_a  med_counts_a  med_counts_b  n_matched  gmp_a_mean  gmp_a_sd  gmp_b_mean  gmp_b_sd
+cluster 0: Dis cluster 2: Dis               0.951        22.000        62.000        216      12.578     3.049      18.169    18.127
+cluster 0: Reg cluster 1: Reg               0.897        47.000       131.000        352      19.446     2.672      38.934     4.815
+cluster 0: Dis cluster 0: Reg               0.705        22.000        47.000        394      10.775     2.271       5.797     3.114

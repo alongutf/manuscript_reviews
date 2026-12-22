@@ -1,0 +1,8 @@
+Expira_biorep_t0A - GMP-Cor with ampr, laci, gfp removed
+run: 20261221_200748   script: scripts/expira_reporter_drop.py
+matrix: data_for_paper/Expira_biorep_t0A_filtered.csv  (994 cells x 1997 genes)
+share of all counts: {'ampr': 0.0617, 'laci': 0.3844, 'gfp': 0.0113}
+params: {"drop": ["ampr", "laci", "gfp"], "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "norm": true, "log": false, "norm_method": "sum", "norm_sum": 1}
+
+A_published_panel        genes= 1997 median_UMIs= 113.0 zero-UMI cells=  0  GMP-Cor median=31.71 (mean 31.48 +/- 1.41, range 29.70-33.76)  n_above=9  lambda_max=17.16  lambda_scr=6.94
+B_minus_ampr_laci_gfp    genes= 1994 median_UMIs=  62.0 zero-UMI cells=  0  GMP-Cor median=24.78 (mean 24.60 +/- 1.86, range 20.79-27.46)  n_above=8  lambda_max=17.15  lambda_scr=6.90

@@ -1,0 +1,77 @@
+shared MATQ-seq genes: 523
+
+median n_genes
+scale                      linear                           log_resid                         
+panel                  filter5pct shared top800 top800_det filter5pct shared top800 top800_det
+dataset                                                                                       
+EEP                        1545.0  523.0  800.0      800.0     1545.0  523.0  800.0      800.0
+MEP                        1604.0  523.0  800.0      800.0     1604.0  523.0  800.0      800.0
+LEP                        1008.5  523.0  800.0      800.0     1008.5  523.0  800.0      800.0
+ESP                         840.0  523.0  800.0      800.0      840.0  523.0  800.0      800.0
+Exponential 1 (ProBac)      199.5    NaN  800.0        NaN      199.5    NaN  800.0        NaN
+Exponential 2 (ProBac)      976.0    NaN  800.0      800.0      976.0    NaN  800.0      800.0
+Reg-Arrest 1 (ProBac)       782.0    NaN  800.0      800.0      782.0    NaN  800.0      800.0
+Reg-Arrest 2 (ProBac)       441.0    NaN  800.0        NaN      441.0    NaN  800.0        NaN
+Reg-Arrest 3 (ProBac)       703.5    NaN  800.0      800.0      703.5    NaN  800.0      800.0
+Dis-Arrest 1 (ProBac)       316.0    NaN  800.0        NaN      316.0    NaN  800.0        NaN
+Dis-Arrest 2 (ProBac)       172.5    NaN  800.0        NaN      172.5    NaN  800.0        NaN
+Exponential 1 (PETRI)       885.0    NaN  800.0      800.0      885.0    NaN  800.0      800.0
+Exponential 2 (PETRI)       852.5    NaN  800.0      800.0      852.5    NaN  800.0      800.0
+Exponential 3 (PETRI)       615.0    NaN  800.0        NaN      615.0    NaN  800.0        NaN
+
+median gmp_cor
+scale                      linear                           log_resid                         
+panel                  filter5pct shared top800 top800_det filter5pct shared top800 top800_det
+dataset                                                                                       
+EEP                           5.2    2.1    4.5        5.2       18.6    7.7    7.8        8.2
+MEP                          23.5    6.7   10.0        9.7       28.7   11.0   15.2       15.4
+LEP                           6.1    3.8    9.0        5.2       22.5    7.8   12.5       14.4
+ESP                           0.4    0.0    1.4        0.1       16.4    6.8   12.2       14.4
+Exponential 1 (ProBac)        0.0    NaN    0.0        NaN        0.0    NaN    0.8        NaN
+Exponential 2 (ProBac)        5.3    NaN    5.9        5.6        3.0    NaN    3.3        3.0
+Reg-Arrest 1 (ProBac)        29.7    NaN   28.9       31.0       20.5    NaN   12.8       19.7
+Reg-Arrest 2 (ProBac)        17.9    NaN   25.0        NaN       21.1    NaN   24.8        NaN
+Reg-Arrest 3 (ProBac)        42.8    NaN   35.3       55.0       49.3    NaN   30.1       61.6
+Dis-Arrest 1 (ProBac)         1.8    NaN    4.2        NaN        0.5    NaN    4.0        NaN
+Dis-Arrest 2 (ProBac)         0.0    NaN    0.5        NaN        0.0    NaN    0.9        NaN
+Exponential 1 (PETRI)         6.5    NaN    8.0        7.7        2.2    NaN    3.0        2.8
+Exponential 2 (PETRI)         5.2    NaN    7.7        5.7        1.7    NaN    2.7        2.1
+Exponential 3 (PETRI)         2.5    NaN    7.4        NaN        0.7    NaN    1.8        NaN
+
+median gmp_cor_wide
+scale                      linear                           log_resid                         
+panel                  filter5pct shared top800 top800_det filter5pct shared top800 top800_det
+dataset                                                                                       
+EEP                           3.2    2.1    4.5        5.0       18.6    7.7    7.8        8.2
+MEP                           8.1    6.0   10.0        9.7       22.6   11.0   15.2       15.4
+LEP                           0.2    2.9    1.0        0.5       22.5    7.8   12.5       14.4
+ESP                           0.0    0.0    0.0        0.0       16.4    6.8   12.2       14.4
+Exponential 1 (ProBac)        0.0    NaN    0.0        NaN        0.0    NaN    0.0        NaN
+Exponential 2 (ProBac)        5.1    NaN    5.3        4.9        2.2    NaN    2.3        2.2
+Reg-Arrest 1 (ProBac)        24.6    NaN   16.7       24.4       19.8    NaN   11.5       19.7
+Reg-Arrest 2 (ProBac)        15.6    NaN   13.1        NaN       16.5    NaN   17.0        NaN
+Reg-Arrest 3 (ProBac)        29.3    NaN   20.7       35.6       37.9    NaN   25.1       49.0
+Dis-Arrest 1 (ProBac)         1.4    NaN    0.1        NaN        0.2    NaN    0.2        NaN
+Dis-Arrest 2 (ProBac)         0.0    NaN    0.0        NaN        0.0    NaN    0.0        NaN
+Exponential 1 (PETRI)         2.9    NaN    3.6        3.4        2.1    NaN    2.5        2.7
+Exponential 2 (PETRI)         3.7    NaN    4.5        5.1        1.5    NaN    2.7        2.1
+Exponential 3 (PETRI)         1.4    NaN    2.4        NaN        0.7    NaN    1.6        NaN
+
+median top_mode_cells
+scale                      linear                           log_resid                         
+panel                  filter5pct shared top800 top800_det filter5pct shared top800 top800_det
+dataset                                                                                       
+EEP                           5.3   12.3    7.4        7.4       25.4   35.9   36.4       36.4
+MEP                           1.3   39.3   36.6       36.0       38.3   47.5   45.1       43.7
+LEP                           3.4    5.1    1.1        4.3       16.2   19.2   30.9       27.4
+ESP                           3.1    4.1    1.2        4.9       23.5    8.8   23.7       22.1
+Exponential 1 (ProBac)       13.1    NaN    1.4        NaN       21.1    NaN    1.6        NaN
+Exponential 2 (ProBac)       10.4    NaN   18.9       19.9       10.9    NaN   12.9       12.0
+Reg-Arrest 1 (ProBac)        37.7    NaN   41.7       46.5       10.1    NaN   17.4       13.8
+Reg-Arrest 2 (ProBac)        17.9    NaN   17.3        NaN        7.8    NaN    7.2        NaN
+Reg-Arrest 3 (ProBac)        21.2    NaN   21.0       20.2        9.5    NaN   13.4        9.9
+Dis-Arrest 1 (ProBac)        32.0    NaN    1.9        NaN       10.8    NaN    1.5        NaN
+Dis-Arrest 2 (ProBac)        15.5    NaN    2.1        NaN       18.0    NaN    1.9        NaN
+Exponential 1 (PETRI)         3.2    NaN    2.3        2.6       14.8    NaN    7.1       11.2
+Exponential 2 (PETRI)         5.3    NaN    3.4        4.6       15.4    NaN   14.2       15.9
+Exponential 3 (PETRI)         7.2    NaN    2.4        NaN       21.6    NaN    6.6        NaN

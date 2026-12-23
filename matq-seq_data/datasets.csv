@@ -1,0 +1,5 @@
+file,platform,condition,cells,genes,median_panel_reads_per_cell,nonzero_pct,gmp_cor_new,figure_gmp_cor,match
+EEP_early_exponential.csv,MATQ-seq,"Salmonella SL1344, early exponential (OD 0.1)",95,800,232831.0,46.27,13.891,13.834,True
+MEP_mid_exponential.csv,MATQ-seq,"Salmonella SL1344, mid exponential (OD 0.3)",92,800,166374.5,46.38,19.698,19.718,True
+LEP_late_exponential.csv,MATQ-seq,"Salmonella SL1344, late exponential (OD 1.0)",92,800,62594.5,41.51,19.114,19.028,True
+ESP_early_stationary.csv,MATQ-seq,"Salmonella SL1344, early stationary (OD 2.0)",91,800,58623.0,32.5,16.06,15.906,True

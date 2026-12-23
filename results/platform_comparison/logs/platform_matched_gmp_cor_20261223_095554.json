@@ -1,0 +1,18 @@
+{
+ "timestamp": "20261223_095554",
+ "script": "scripts/platform_matched_gmp_cor.py",
+ "matq_run": "matq_seq_figure_800genes_20261223_095011",
+ "parameters": {
+  "n_cells": 91,
+  "n_genes": 800,
+  "detection_genes": 2000,
+  "draws": 20,
+  "n_scrambles": 200,
+  "n_null": 40,
+  "null_draws": 5,
+  "seed": 20261228,
+  "detect_reads_matq": 5,
+  "detect_umi_petri": 1,
+  "trades_per_cell": 5
+ }
+}

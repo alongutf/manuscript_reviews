@@ -6,9 +6,9 @@ z-score columns). Per-mode contributions are in scores/<file>.csv.
 NOTE: |v| is not rotation-invariant within a degenerate subspace, so this score
 inherits the stability caveats of individual eigenvectors.
 
-=== Expira_biorep_t0A_filtered.csv  [Reg-Arrest]  GMP-Cor=32.72  P=1997  lambda_1=17.16  lambda_max^scr=7.06 (9 of 10 modes above) ===
-  score: max=0.00251  mean=0.00025  median=0.00011  top-5% of genes carry 38.5% of the total
-  top 25: alla(0.0025), kdpb(0.0025), trph(0.0025), kdpd(0.0025), gnsa(0.0025), dcub(0.0025), atob(0.0025), tus(0.0025), ydiz(0.0025), evgs(0.0025), ilva(0.0025), glcg(0.0025), ugd(0.0025), sgrr(0.0022), pdxj(0.0022), tqsa(0.0022), prov(0.0022), ytfg(0.0022), acrf(0.0022), dinj(0.0021), yjep(0.0021), insd-2(0.0021), yoba(0.0021), glca(0.0021), kdpa(0.0021)
+=== Expira_biorep_t0A_filtered.csv  [Reg-Arrest]  GMP-Cor=24.77  P=1994  lambda_1=17.15  lambda_max^scr=7.13 (7 of 10 modes above) ===
+  score: max=0.00210  mean=0.00021  median=0.00010  top-5% of genes carry 38.6% of the total
+  top 25: alsk(0.0021), nird(0.0021), mutm(0.0021), yfci(0.0021), ssuc(0.0021), ydin(0.0021), yadi(0.0021), yoba(0.0021), insd-2(0.0021), ybij(0.0021), ydcp(0.0021), mdtc(0.0021), yjep(0.0021), kdpa(0.0021), acps(0.0021), dinj(0.0021), glca(0.0021), ddpf(0.0018), emry(0.0018), kefb(0.0018), rpib(0.0018), yeda(0.0018), ygfi(0.0018), mraz(0.0018), argk(0.0018)
 
 === SHX_biorep2A.csv  [Dis-Arrest]  GMP-Cor=9.60  P=1997  lambda_1=9.50  lambda_max^scr=6.42 (10 of 10 modes above) ===
   score: max=0.00282  mean=0.00050  median=0.00033  top-5% of genes carry 18.7% of the total

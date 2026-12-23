@@ -7,32 +7,34 @@ Mode sign is oriented so the heavier squared-mass pole is the 'positive' one.
 
 modes tested: 90
   with >=1 term on the positive pole  : 8
-  with >=1 term on the negative pole  : 18
-  with >=1 term on either pole        : 23
-  |loading| top-100 control           : 11
+  with >=1 term on the negative pole  : 20
+  with >=1 term on either pole        : 25
+  |loading| top-100 control           : 10
   |loading| top-200 control           : 14
-  modes gaining a term not in top-200 : 22
+  modes gaining a term not in top-200 : 24
 
-=== Expira_biorep_t0A_filtered.csv  [regulated]  GMP-Cor=31.85  lambda_max^scr=6.800  (n_genes=1997) ===
-  mode 1: eig=17.159 (ABOVE thr)  n_pos=395 n_neg=1602  mass_pos=1.00
-      pos100 (n=100): (no significant terms)
-      neg100 (n=100): (no significant terms)
-      |loading| control: top100=0 terms, top200=0 terms
-  mode 2: eig=15.484 (ABOVE thr)  n_pos=448 n_neg=1549  mass_pos=0.99
-      pos100 (n=100): (no significant terms)
-      neg100 (n=100): 5 terms -> cytoplasmic translation; translation; galactitol metabolic process; ribosomal small subunit assembly
-      |loading| control: top100=2 terms, top200=3 terms
-      NEW vs |loading| top200: ribosomal large subunit assembly; ribosomal small subunit assembly
-  mode 3: eig=11.740 (ABOVE thr)  n_pos=619 n_neg=1378  mass_pos=0.99
+=== Expira_biorep_t0A_filtered.csv  [regulated]  GMP-Cor=24.77  lambda_max^scr=7.133  (n_genes=1994) ===
+  mode 1: eig=17.150 (ABOVE thr)  n_pos=387 n_neg=1607  mass_pos=1.00
       pos100 (n=100): (no significant terms)
       neg100 (n=100): 2 terms -> cytoplasmic translation; translation
       |loading| control: top100=0 terms, top200=0 terms
       NEW vs |loading| top200: cytoplasmic translation; translation
-  mode 4: eig=11.130 (ABOVE thr)  n_pos=456 n_neg=1541  mass_pos=1.00
+  mode 2: eig=12.195 (ABOVE thr)  n_pos=408 n_neg=1586  mass_pos=0.99
       pos100 (n=100): (no significant terms)
-      neg100 (n=100): (no significant terms)
+      neg100 (n=100): 4 terms -> cytoplasmic translation; translation; galactitol metabolic process; ribosomal small subunit assembly
+      |loading| control: top100=0 terms, top200=2 terms
+      NEW vs |loading| top200: galactitol metabolic process; ribosomal small subunit assembly
+  mode 3: eig=11.136 (ABOVE thr)  n_pos=461 n_neg=1533  mass_pos=1.00
+      pos100 (n=100): (no significant terms)
+      neg100 (n=100): 2 terms -> translation; cytoplasmic translation
       |loading| control: top100=0 terms, top200=0 terms
-  mode 5: eig=7.986 (ABOVE thr)  n_pos=596 n_neg=1401  mass_pos=0.98
+      NEW vs |loading| top200: cytoplasmic translation; translation
+  mode 4: eig=8.913 (ABOVE thr)  n_pos=597 n_neg=1397  mass_pos=0.98
+      pos100 (n=100): (no significant terms)
+      neg100 (n=100): 2 terms -> cytoplasmic translation; translation
+      |loading| control: top100=0 terms, top200=0 terms
+      NEW vs |loading| top200: cytoplasmic translation; translation
+  mode 5: eig=8.156 (ABOVE thr)  n_pos=575 n_neg=1419  mass_pos=0.98
       pos100 (n=100): (no significant terms)
       neg100 (n=100): (no significant terms)
       |loading| control: top100=0 terms, top200=0 terms

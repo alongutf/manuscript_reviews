@@ -11,7 +11,7 @@ the underlying exceedance probability given n_exceed_1 out of B.
 Preprocessing asserted identical to ev_data/*.npy for every sample.
 
                     sample                               title cat    n    p    B  lambda_1  null_mean   null_sd       z_1  n_exceed_1  p_empirical_1   p_ci_lo_1  p_ci_hi_1  null_max_1  topK_mass  p_topK_mass      maxT     p_maxT  k_hat  runtime_sec
-Expira_biorep_t0A_filtered                       Exponential 1   r  994 1997 2000   17.1587    6.89072  0.530927   19.3397           0     0.00049975 1.26588e-05 0.00184274      9.8093     161.37   0.00049975   27.2061 0.00049975     33        486.9
+Expira_biorep_t0A_filtered                       Exponential 1   r  994 1994 2000     17.15    6.89665  0.531186   19.3028           0     0.00049975 1.26588e-05 0.00184274     9.65641     150.68   0.00049975   19.3028 0.00049975     20        172.5
               SHX_biorep2A                       Dis-Arrest 1A   d  967 1997 2000   9.50263    6.42953  0.357736   8.59043           0     0.00049975 1.26588e-05 0.00184274     8.49389    138.782   0.00049975   21.8043 0.00049975    211          297
               SHX_biorep2B                       Dis-Arrest 1B   d  948 1997 2000   7.60642     6.3729  0.289075   4.26712          11       0.005997  0.00310402 0.00981966     8.22803    121.456   0.00049975   8.22505 0.00049975    335        294.1
               SHX_biorep4A                        Dis-Arrest 2   d 1000 1997 2000   8.33247    5.95044  0.179325   13.2833           0     0.00049975 1.26588e-05 0.00184274     7.45134    115.657   0.00049975   13.2833 0.00049975    247        311.8

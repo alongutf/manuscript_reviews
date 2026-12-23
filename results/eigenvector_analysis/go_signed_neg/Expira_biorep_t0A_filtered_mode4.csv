@@ -1,0 +1,3 @@
+GO_ID,Term,Category,p_value,FDR,Ratio_in_study,Ratio_in_pop
+GO:0002181,cytoplasmic translation,BP,4.744565552839803e-09,6.0540656454235884e-06,"(15, 89)","(47, 1666)"
+GO:0006412,translation,BP,1.8917148760883237e-07,0.00012069140909443506,"(17, 89)","(77, 1666)"

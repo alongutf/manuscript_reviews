@@ -1,5 +1,5 @@
-samples: 15; modes: 75; enriched modes: 21
-Translation, ribosome: 12 samples, 18 modes; regulated 7, disrupted 5: Dis-Arr. 1A, Dis-Arr. 1B, Dis-Arr. 2, Dis-Arr. 3, Dis-Arr. 4A, Exp. (McNulty), Exp. 1, Reg-Arr. 2A, Reg-Arr. 2B, VapC 2h, VapC 5h A, VapC 5h B
+samples: 15; modes: 75; enriched modes: 23
+Translation, ribosome: 12 samples, 20 modes; regulated 7, disrupted 5: Dis-Arr. 1A, Dis-Arr. 1B, Dis-Arr. 2, Dis-Arr. 3, Dis-Arr. 4A, Exp. (McNulty), Exp. 1, Reg-Arr. 2A, Reg-Arr. 2B, VapC 2h, VapC 5h A, VapC 5h B
 Transcription: 9 samples, 11 modes; regulated 6, disrupted 3: Dis-Arr. 1A, Dis-Arr. 2, Dis-Arr. 3, Exp. (McNulty), Reg-Arr. 2A, Reg-Arr. 2B, VapC 2h, VapC 5h A, VapC 5h B
 Stress response: 3 samples, 3 modes; regulated 2, disrupted 1: Dis-Arr. 3, Reg-Arr. 2A, Reg-Arr. 2B
 Motility, chemotaxis: 2 samples, 3 modes; regulated 2, disrupted 0: Exp. (McNulty), VapC 2h
@@ -16,10 +16,10 @@ McNulty mode1 ribosomal: n=52, median 0.0740, negative 2% (other genes -0.0065, 
 McNulty mode4 ribosomal: n=52, median -0.0186, negative 88% (other genes -0.0013, 52%); MWU p=5.2e-12
 McNulty mode1 motility: n=48, median 0.0026, negative 35% (other genes -0.0065, 69%); MWU p=1.1e-07
 McNulty mode4 motility: n=48, median 0.0568, negative 2% (other genes -0.0013, 52%); MWU p=4.6e-27
-genes s_i>1e-3: regulated [105, 110, 240, 236, 226, 370, 227, 534] median 231.5; disrupted [29, 231, 105, 32, 96, 173, 89] median 96.0; U=49.5, p=0.0150
+genes s_i>1e-3: regulated [105, 97, 240, 236, 226, 370, 227, 534] median 231.5; disrupted [29, 231, 105, 32, 96, 173, 89] median 96.0; U=48.5, p=0.0205
   threshold 0.0005: medians 1104.5 vs 809.0, p=0.0939
-  threshold 0.00075: medians 563.0 vs 290.0, p=0.0205
-  threshold 0.001: medians 231.5 vs 96.0, p=0.0150
+  threshold 0.00075: medians 563.0 vs 290.0, p=0.0289
+  threshold 0.001: medians 231.5 vs 96.0, p=0.0205
   threshold 0.00125: medians 110.5 vs 41.0, p=0.0823
   threshold 0.0015: medians 66.5 vs 13.0, p=0.0820
-  threshold 0.002: medians 23.0 vs 1.0, p=0.0314
+  threshold 0.002: medians 19.5 vs 1.0, p=0.0417

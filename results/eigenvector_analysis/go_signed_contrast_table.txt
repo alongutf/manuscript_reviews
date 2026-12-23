@@ -4,19 +4,19 @@ an orientation convention, not a direction of expression change.
 CONTRAST = both poles significantly enriched.
 
 === Expira_biorep_t0A_filtered  [regulated] ===
-  mode 1  eig=17.16 (ABOVE thr)  mass_pos=1.00
-     POS(0): (none)
-     NEG(0): (none)
-  mode 2  eig=15.48 (ABOVE thr)  mass_pos=0.99
-     POS(0): (none)
-     NEG(5): cytoplasmic translation; translation; galactitol metabolic process; ribosomal small subunit assembly  (+1 more)
-  mode 3  eig=11.74 (ABOVE thr)  mass_pos=0.99
+  mode 1  eig=17.15 (ABOVE thr)  mass_pos=1.00
      POS(0): (none)
      NEG(2): cytoplasmic translation; translation
-  mode 4  eig=11.13 (ABOVE thr)  mass_pos=1.00
+  mode 2  eig=12.19 (ABOVE thr)  mass_pos=0.99
      POS(0): (none)
-     NEG(0): (none)
-  mode 5  eig=7.99 (ABOVE thr)  mass_pos=0.98
+     NEG(4): cytoplasmic translation; translation; galactitol metabolic process; ribosomal small subunit assembly
+  mode 3  eig=11.14 (ABOVE thr)  mass_pos=1.00
+     POS(0): (none)
+     NEG(2): translation; cytoplasmic translation
+  mode 4  eig=8.91 (ABOVE thr)  mass_pos=0.98
+     POS(0): (none)
+     NEG(2): cytoplasmic translation; translation
+  mode 5  eig=8.16 (ABOVE thr)  mass_pos=0.98
      POS(0): (none)
      NEG(0): (none)
 

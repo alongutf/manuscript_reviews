@@ -3,20 +3,20 @@ N_TOP=5  GO_CUTOFFS=[100, 200]
 GO is run on the top-N loading genes (by |loading|) of each mode, vs the gene-panel
 background. Compare with the top-50 results in results/eigenvector_analysis/go/.
 
-=== Expira_biorep_t0A_filtered.csv  [regulated]  GMP-Cor=31.85  lambda_max^scr=7.054  (n_genes=1997) ===
-  mode 1: eig=17.159 (ABOVE thr)
+=== Expira_biorep_t0A_filtered.csv  [regulated]  GMP-Cor=24.77  lambda_max^scr=7.133  (n_genes=1994) ===
+  mode 1: eig=17.150 (ABOVE thr)
       top100: (no significant terms)
       top200: (no significant terms)
-  mode 2: eig=15.484 (ABOVE thr)
-      top100: 2 terms -> cytoplasmic translation; translation
-      top200: 3 terms -> cytoplasmic translation; translation; galactitol metabolic process
-  mode 3: eig=11.740 (ABOVE thr)
+  mode 2: eig=12.195 (ABOVE thr)
+      top100: (no significant terms)
+      top200: 2 terms -> cytoplasmic translation; translation
+  mode 3: eig=11.136 (ABOVE thr)
       top100: (no significant terms)
       top200: (no significant terms)
-  mode 4: eig=11.130 (ABOVE thr)
+  mode 4: eig=8.913 (ABOVE thr)
       top100: (no significant terms)
       top200: (no significant terms)
-  mode 5: eig=7.986 (ABOVE thr)
+  mode 5: eig=8.156 (ABOVE thr)
       top100: (no significant terms)
       top200: (no significant terms)
 

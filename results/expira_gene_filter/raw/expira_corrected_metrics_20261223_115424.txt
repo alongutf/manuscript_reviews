@@ -1,0 +1,62 @@
+{
+ "experiment": "expira_corrected_metrics_20261223_115424",
+ "script": "scripts/expira_update_metrics.py",
+ "matrix": "data_for_paper/Expira_biorep_t0A_filtered.csv",
+ "cells": 994,
+ "genes": 1994,
+ "parameters": {
+  "removed_genes": [
+   "ampr",
+   "laci",
+   "gfp"
+  ],
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "get_eig_dist": {
+   "norm": true,
+   "log": false,
+   "norm_method": "sum",
+   "norm_sum": 1
+  },
+  "selected_seed": 2,
+  "selection": "run closest to the median GMP-Cor (first if tied)",
+  "B": 2000,
+  "permutation_seed": 20261823
+ },
+ "environment": {
+  "python": "3.8.20",
+  "numpy": "1.24.4"
+ },
+ "gmp_cor_over_seeds": {
+  "median": 24.777005887436474,
+  "mean": 24.596564627212956,
+  "sd": 1.8634505538357375,
+  "min": 20.794511374351178,
+  "max": 27.46437214695241
+ },
+ "gmp_cor_at_mean_null_threshold": 24.81890838024789,
+ "row": {
+  "max_ev": 17.150026723493667,
+  "max_ev_scrambled": 6.9028339600866575,
+  "eig_diff": 10.24719276340701,
+  "sum_denoised_ev": 24.76943753439061,
+  "fraction_non-zero": 0.022318464447668964,
+  "ks_statistic": 0.006018054162487462,
+  "ks_pvalue": 0.9999999999999826,
+  "permutation_p": 0.0004997501249375312,
+  "sigma_lambda_max_scr": 0.5311862325881297,
+  "mean_lambda_max_scr": 6.8966501043544834,
+  "n_above_threshold": 8,
+  "gmp_cor_ci": 1.5024215485440047
+ }
+}

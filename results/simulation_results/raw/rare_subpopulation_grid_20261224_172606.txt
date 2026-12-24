@@ -1,0 +1,32 @@
+SUBPOPULATION GRIDS: CHANGE OF GMP-COR
+
+10 count replicates x networks [20, 21, 27], chi = 0.7, 1000 cells, 2000 genes
+
+pure majority, network 20: GMP-Cor 33.0 +/- 3.5 (range 29.2-41.5), non-zero 3.2%
+pure majority, network 21: GMP-Cor 34.9 +/- 3.5 (range 31.3-42.1), non-zero 3.3%
+pure majority, network 27: GMP-Cor 28.0 +/- 1.8 (range 24.5-30.0), non-zero 3.2%
+
+DIFFERENT WIRING: mean change in % of the control [lowest, highest network]; mean GMP-Cor;
+  a = networks (of 3) whose 95% CI of the paired change excludes 0; b = networks where the change exceeds 2 SD of the control replicates
+  genes \ cells                   1%                                    5%                                   10%                                   25%                  
+    10%             -0.3 [-0.5,-0.2]; 31.8; a2 b0         -2.1 [-3.0,-1.4]; 31.2; a3 b0         -3.2 [-3.6,-2.8]; 30.7; a3 b0         -7.7 [-8.8,-6.7]; 29.4; a3 b0     
+    25%             -0.8 [-0.8,-0.7]; 31.7; a2 b0         -4.1 [-4.8,-3.3]; 30.6; a3 b0         -7.3 [-8.6,-6.3]; 29.4; a3 b0        -17.6 [-19.6,-16.4]; 26.3; a3 b2   
+    50%             -1.3 [-1.9,-1.0]; 31.5; a2 b0         -6.4 [-6.7,-6.1]; 29.8; a3 b0        -12.8 [-13.5,-12.3]; 27.7; a3 b0      -29.4 [-29.6,-29.2]; 22.5; a3 b3   
+   100%             -2.1 [-2.6,-1.7]; 31.2; a3 b0        -10.1 [-12.4,-8.6]; 28.7; a3 b0       -18.6 [-19.3,-17.7]; 25.8; a3 b2      -40.4 [-41.0,-39.2]; 19.0; a3 b3   
+  pure subpopulation (3 replicates), GMP-Cor by network: 10%: 33.0, 38.2, 28.5; 25%: 32.5, 38.0, 28.5; 50%: 32.7, 37.7, 28.5; 100%: 33.0, 37.5, 29.5
+
+DIFFERENT EXPRESSION: mean change in % of the control [lowest, highest network]; mean GMP-Cor;
+  a = networks (of 3) whose 95% CI of the paired change excludes 0; b = networks where the change exceeds 2 SD of the control replicates
+  genes \ cells                   1%                                    5%                                   10%                                   25%                  
+    10%             +0.1 [-0.6,+1.0]; 31.9; a1 b0         -0.7 [-1.5,+0.2]; 31.6; a1 b0         +0.3 [-1.0,+1.4]; 31.8; a0 b0         -0.5 [-2.2,+0.5]; 31.7; a1 b0     
+    25%             +5.1 [+3.4,+7.2]; 33.5; a3 b0         +7.4 [+4.1,+9.2]; 34.2; a3 b0         +7.4 [+5.4,+9.9]; 34.0; a3 b0         +4.0 [+1.9,+5.5]; 33.1; a2 b0     
+    50%            +32.9 [+27.2,+36.6]; 42.3; a3 b3      +36.1 [+29.1,+40.0]; 43.3; a3 b3      +31.2 [+25.5,+34.9]; 41.5; a3 b3      +21.3 [+18.3,+23.4]; 38.6; a3 b3   
+   100%          +126.8 [+112.1,+137.8]; 72.1; a3 b3   +157.6 [+134.1,+172.9]; 81.7; a3 b3   +124.3 [+104.0,+140.4]; 70.8; a3 b3     +69.8 [+57.9,+78.4]; 53.9; a3 b3   
+  pure subpopulation (3 replicates), GMP-Cor by network: 10%: 32.9, 37.4, 27.6; 25%: 32.5, 37.1, 27.9; 50%: 33.7, 35.8, 28.9; 100%: 35.1, 36.2, 29.1
+
+checks:
+  {"network": 20, "gmp_cor_fast": 33.27162381443195, "gmp_cor_pipeline": 33.27162381443199, "largest_modules": [273, 44, 44, 34, 33], "full_inversion_is_figS6": true, "network_correlation_rewired_10": 0.8609482073743351, "spearman_means_inverted_10": 0.8003380115845028, "median_fold_change_inverted_10": 3.414856440531145, "network_correlation_rewired_25": 0.6129719203033241, "spearman_means_inverted_25": 0.5000501555125388, "median_fold_change_inverted_25": 3.4300855610906256, "network_correlation_rewired_50": 0.2884489014352151, "spearman_means_inverted_50": 0.000319525579881395, "median_fold_change_inverted_50": 3.4357254748032835, "network_correlation_rewired_100": -0.001901967260166071, "spearman_means_inverted_100": -1.0, "median_fold_change_inverted_100": 3.4441297121475807}
+  {"network": 21, "gmp_cor_fast": 34.32498007093009, "gmp_cor_pipeline": 34.32498007093015, "largest_modules": [106, 50, 40, 35, 34], "full_inversion_is_figS6": true, "network_correlation_rewired_10": 0.7831095680677098, "spearman_means_inverted_10": 0.8003380115845028, "median_fold_change_inverted_10": 3.414856440531145, "network_correlation_rewired_25": 0.5652164792204537, "spearman_means_inverted_25": 0.5000501555125388, "median_fold_change_inverted_25": 3.4300855610906256, "network_correlation_rewired_50": 0.25538907158288754, "spearman_means_inverted_50": 0.000319525579881395, "median_fold_change_inverted_50": 3.4357254748032835, "network_correlation_rewired_100": -0.0012773632618174795, "spearman_means_inverted_100": -1.0, "median_fold_change_inverted_100": 3.4441297121475807}
+  {"network": 27, "gmp_cor_fast": 29.76353556417493, "gmp_cor_pipeline": 29.763535564174912, "largest_modules": [175, 115, 113, 81, 35], "full_inversion_is_figS6": true, "network_correlation_rewired_10": 0.8021577556993951, "spearman_means_inverted_10": 0.8003380115845028, "median_fold_change_inverted_10": 3.414856440531145, "network_correlation_rewired_25": 0.5427311656478947, "spearman_means_inverted_25": 0.5000501555125388, "median_fold_change_inverted_25": 3.4300855610906256, "network_correlation_rewired_50": 0.2435452419176713, "spearman_means_inverted_50": 0.000319525579881395, "median_fold_change_inverted_50": 3.4357254748032835, "network_correlation_rewired_100": -0.0019057040796213824, "spearman_means_inverted_100": -1.0, "median_fold_change_inverted_100": 3.4441297121475807}
+
+parameters: {"n_cells": 1000, "n_genes": 2000, "pareto_shape": 1.5, "hub_probability": 0.2, "gene_mean_seed": 7, "inv_gamma_shape": 1.5, "inv_gamma_scale": 0.03, "dropout_rate": 1.0, "nb_r": 0.5, "cell_amplitude": "lognormal(0.5, 1)", "gene_choice_seed": 0, "rank_bin": 20, "norm_sum": 100, "mvn": "Cholesky", "gmp_cor_definition": "sum(max(lambda_i - max_scrambled_lambda, 0))", "chi": 0.7, "network_seeds": [20, 21, 27], "cell_fractions": [0.01, 0.05, 0.1, 0.25], "gene_percent": [10, 25, 50, 100], "network_rule": "first 3 seeds from 20 with mean pure GMP-Cor within 21.9-38.1", "network_screen_gmp_cor": {"20": [33.3, 30.7, 33.0], "21": [33.5, 30.5, 32.6], "22": [54.7, 59.5, 56.7], "23": [68.7, 59.3, 62.8], "24": [37.5, 44.6, 38.2], "25": [41.6, 41.2, 35.2], "26": [19.5, 14.6, 21.8], "27": [32.8, 26.7, 28.8], "28": [19.0, 19.0, 19.5], "29": [34.9, 31.4, 35.0], "30": [35.0, 39.2, 36.3], "31": [23.3, 26.1, 27.4]}, "n_scrambles": 10, "scramble_seed": "10000+rep", "count_seeds": "100000*network_index + 1000*rep (majority), +1 (minority, same for all conditions)", "eigenvalues": "empirical: eigvalsh of the Gram matrix; scrambled maximum: Lanczos (tol 1e-10)", "pure_minority_replicates": 3, "n_replicates": 10, "processes": 12}

@@ -1,0 +1,173 @@
+RARE AND SLIGHTLY DIFFERENT SUBPOPULATIONS (exploratory)
+
+3 count replicates per condition; one network (seed 20) and one set of gene means throughout.
+delta = paired difference from the 'none' arm (same number of cells replaced by majority-type cells): mean [min, max]. * = same sign in all replicates.
+
+network: {"n_modules": 769, "largest_modules": [273, 44, 44, 34, 33, 29], "rewire 10%": {"genes_in_a_different_module": 0.098, "within_module_pairs_kept": 0.8711089826913867, "network_correlation": 0.8609482073743351}, "rewire 25%": {"genes_in_a_different_module": 0.245, "within_module_pairs_kept": 0.6251852865385054, "network_correlation": 0.6129719203033241}, "rewire 50%": {"genes_in_a_different_module": 0.489, "within_module_pairs_kept": 0.30633280882990127, "network_correlation": 0.2884489014352151}, "rewire 100%": {"genes_in_a_different_module": 0.9785, "within_module_pairs_kept": 0.019817107933684523, "network_correlation": -0.001901967260166071}}
+eigenvalue routine check: {"gmp_cor_fast": 33.271623814432125, "gmp_cor_original_svd": 33.27162381443199}
+
+majority coordinated | minority: none
+    0.0%  GMP-Cor  32.31 +/-  1.43
+    0.2%  GMP-Cor  32.22 +/-  1.34   best-PC AUC 0.83 (shuffled 95%: 0.96)
+    1.0%  GMP-Cor  32.44 +/-  0.75   best-PC AUC 0.68 (shuffled 95%: 0.75)
+    5.0%  GMP-Cor  32.13 +/-  1.68   best-PC AUC 0.55 (shuffled 95%: 0.62)
+   10.0%  GMP-Cor  31.53 +/-  0.97   best-PC AUC 0.56 (shuffled 95%: 0.59)
+   25.0%  GMP-Cor  32.90 +/-  3.62   best-PC AUC 0.55 (shuffled 95%: 0.56)
+   50.0%  GMP-Cor  33.70 +/-  2.86   best-PC AUC 0.54 (shuffled 95%: 0.55)
+  100.0%  GMP-Cor  32.18 +/-  2.76
+
+majority coordinated | minority: rewire 10%
+    0.2%  GMP-Cor  32.22 +/-  1.36   delta  -0.00 [ -0.02,  +0.01]    best-PC AUC 0.80 (shuffled 95%: 0.96)
+    1.0%  GMP-Cor  32.36 +/-  0.78   delta  -0.08 [ -0.15,  -0.00]*   best-PC AUC 0.68 (shuffled 95%: 0.75)
+    5.0%  GMP-Cor  31.70 +/-  1.82   delta  -0.43 [ -0.63,  -0.23]*   best-PC AUC 0.57 (shuffled 95%: 0.62)
+   10.0%  GMP-Cor  30.08 +/-  1.14   delta  -1.46 [ -1.58,  -1.22]*   best-PC AUC 0.56 (shuffled 95%: 0.59)
+   25.0%  GMP-Cor  30.97 +/-  3.24   delta  -1.93 [ -2.48,  -1.53]*   best-PC AUC 0.54 (shuffled 95%: 0.56)
+   50.0%  GMP-Cor  31.20 +/-  2.85   delta  -2.50 [ -2.82,  -2.07]*   best-PC AUC 0.54 (shuffled 95%: 0.55)
+  100.0%  GMP-Cor  33.00 +/-  2.40   delta  +0.83 [ +0.03,  +2.08]*
+
+majority coordinated | minority: rewire 25%
+    0.2%  GMP-Cor  32.22 +/-  1.38   delta  -0.00 [ -0.04,  +0.02]    best-PC AUC 0.85 (shuffled 95%: 0.96)
+    1.0%  GMP-Cor  32.26 +/-  0.76   delta  -0.18 [ -0.19,  -0.16]*   best-PC AUC 0.68 (shuffled 95%: 0.75)
+    5.0%  GMP-Cor  31.65 +/-  1.22   delta  -0.48 [ -1.13,  +0.79]    best-PC AUC 0.61 (shuffled 95%: 0.62)
+   10.0%  GMP-Cor  29.32 +/-  0.62   delta  -2.21 [ -2.69,  -1.49]*   best-PC AUC 0.58 (shuffled 95%: 0.59)
+   25.0%  GMP-Cor  27.66 +/-  3.21   delta  -5.25 [ -5.97,  -4.67]*   best-PC AUC 0.56 (shuffled 95%: 0.56)
+   50.0%  GMP-Cor  27.54 +/-  3.12   delta  -6.16 [ -6.93,  -4.91]*   best-PC AUC 0.53 (shuffled 95%: 0.55)
+  100.0%  GMP-Cor  32.53 +/-  2.36   delta  +0.35 [ -0.55,  +1.82] 
+
+majority coordinated | minority: rewire 50%
+    0.2%  GMP-Cor  32.25 +/-  1.45   delta  +0.03 [ -0.09,  +0.13]    best-PC AUC 0.80 (shuffled 95%: 0.96)
+    1.0%  GMP-Cor  32.22 +/-  0.75   delta  -0.22 [ -0.33,  -0.01]*   best-PC AUC 0.70 (shuffled 95%: 0.75)
+    5.0%  GMP-Cor  31.17 +/-  2.01   delta  -0.97 [ -2.24,  +0.02]    best-PC AUC 0.67 (shuffled 95%: 0.62)
+   10.0%  GMP-Cor  29.04 +/-  2.27   delta  -2.49 [ -3.66,  -0.82]*   best-PC AUC 0.66 (shuffled 95%: 0.59)
+   25.0%  GMP-Cor  24.11 +/-  2.13   delta  -8.79 [-10.15,  -6.91]*   best-PC AUC 0.63 (shuffled 95%: 0.56)
+   50.0%  GMP-Cor  21.62 +/-  2.64   delta -12.09 [-12.73, -11.54]*   best-PC AUC 0.59 (shuffled 95%: 0.55)
+  100.0%  GMP-Cor  32.67 +/-  2.57   delta  +0.50 [ -0.09,  +1.67] 
+
+majority coordinated | minority: rewire 100%
+    0.2%  GMP-Cor  32.21 +/-  1.53   delta  -0.02 [ -0.23,  +0.12]    best-PC AUC 0.80 (shuffled 95%: 0.96)
+    1.0%  GMP-Cor  32.04 +/-  0.60   delta  -0.40 [ -0.61,  -0.26]*   best-PC AUC 0.70 (shuffled 95%: 0.75)
+    5.0%  GMP-Cor  29.46 +/-  0.08   delta  -2.68 [ -4.47,  -1.34]*   best-PC AUC 0.73 (shuffled 95%: 0.62)
+   10.0%  GMP-Cor  26.66 +/-  1.03   delta  -4.88 [ -5.59,  -4.41]*   best-PC AUC 0.73 (shuffled 95%: 0.59)
+   25.0%  GMP-Cor  20.07 +/-  1.74   delta -12.83 [-14.11, -10.68]*   best-PC AUC 0.73 (shuffled 95%: 0.56)
+   50.0%  GMP-Cor  16.40 +/-  2.50   delta -17.30 [-17.89, -16.68]*   best-PC AUC 0.70 (shuffled 95%: 0.55)
+  100.0%  GMP-Cor  33.01 +/-  2.21   delta  +0.83 [ +0.22,  +1.27]*
+
+majority coordinated | minority: expr 10% x2
+    0.2%  GMP-Cor  32.25 +/-  1.37   delta  +0.02 [ -0.01,  +0.05]    best-PC AUC 0.82 (shuffled 95%: 0.96)
+    1.0%  GMP-Cor  32.34 +/-  1.00   delta  -0.10 [ -0.44,  +0.07]    best-PC AUC 0.66 (shuffled 95%: 0.74)
+    5.0%  GMP-Cor  33.03 +/-  2.44   delta  +0.89 [ -0.06,  +1.57]    best-PC AUC 0.56 (shuffled 95%: 0.62)
+   10.0%  GMP-Cor  32.61 +/-  2.37   delta  +1.08 [ +0.12,  +2.77]*   best-PC AUC 0.57 (shuffled 95%: 0.59)
+   25.0%  GMP-Cor  33.28 +/-  3.11   delta  +0.37 [ -0.11,  +1.00]    best-PC AUC 0.56 (shuffled 95%: 0.56)
+   50.0%  GMP-Cor  33.99 +/-  2.60   delta  +0.28 [ -0.05,  +0.52]    best-PC AUC 0.54 (shuffled 95%: 0.55)
+  100.0%  GMP-Cor  33.17 +/-  2.21   delta  +1.00 [ +0.37,  +2.14]*
+
+majority coordinated | minority: expr 10% x8
+    0.2%  GMP-Cor  32.23 +/-  1.45   delta  +0.01 [ -0.12,  +0.10]    best-PC AUC 0.83 (shuffled 95%: 0.96)
+    1.0%  GMP-Cor  32.15 +/-  1.15   delta  -0.29 [ -0.73,  +0.09]    best-PC AUC 0.71 (shuffled 95%: 0.74)
+    5.0%  GMP-Cor  31.93 +/-  1.46   delta  -0.20 [ -1.13,  +1.07]    best-PC AUC 0.87 (shuffled 95%: 0.62)
+   10.0%  GMP-Cor  32.23 +/-  1.28   delta  +0.70 [ +0.35,  +0.97]*   best-PC AUC 0.91 (shuffled 95%: 0.59)
+   25.0%  GMP-Cor  34.04 +/-  2.00   delta  +1.13 [ -0.55,  +3.00]    best-PC AUC 0.94 (shuffled 95%: 0.56)
+   50.0%  GMP-Cor  36.71 +/-  1.79   delta  +3.01 [ +2.13,  +4.20]*   best-PC AUC 0.88 (shuffled 95%: 0.55)
+  100.0%  GMP-Cor  32.60 +/-  2.99   delta  +0.42 [ -0.59,  +1.62] 
+
+majority coordinated | minority: expr 50% x2
+    0.2%  GMP-Cor  32.28 +/-  1.35   delta  +0.06 [ +0.03,  +0.09]*   best-PC AUC 0.86 (shuffled 95%: 0.96)
+    1.0%  GMP-Cor  32.19 +/-  0.97   delta  -0.25 [ -0.45,  -0.03]*   best-PC AUC 0.65 (shuffled 95%: 0.74)
+    5.0%  GMP-Cor  32.95 +/-  1.90   delta  +0.82 [ -0.34,  +1.80]    best-PC AUC 0.59 (shuffled 95%: 0.61)
+   10.0%  GMP-Cor  32.32 +/-  0.58   delta  +0.78 [ +0.37,  +1.48]*   best-PC AUC 0.59 (shuffled 95%: 0.59)
+   25.0%  GMP-Cor  32.54 +/-  3.57   delta  -0.36 [ -0.63,  -0.13]*   best-PC AUC 0.66 (shuffled 95%: 0.56)
+   50.0%  GMP-Cor  33.12 +/-  3.00   delta  -0.59 [ -0.77,  -0.46]*   best-PC AUC 0.71 (shuffled 95%: 0.55)
+  100.0%  GMP-Cor  31.17 +/-  3.56   delta  -1.00 [ -2.59,  +0.19] 
+
+majority coordinated | minority: expr 50% x8
+    0.2%  GMP-Cor  32.25 +/-  1.39   delta  +0.02 [ -0.03,  +0.09]    best-PC AUC 0.84 (shuffled 95%: 0.96)
+    1.0%  GMP-Cor  32.09 +/-  0.69   delta  -0.35 [ -0.52,  -0.12]*   best-PC AUC 0.76 (shuffled 95%: 0.74)
+    5.0%  GMP-Cor  32.41 +/-  0.95   delta  +0.28 [ -0.58,  +1.46]    best-PC AUC 0.99 (shuffled 95%: 0.62)
+   10.0%  GMP-Cor  33.65 +/-  0.73   delta  +2.12 [ +1.24,  +3.59]*   best-PC AUC 1.00 (shuffled 95%: 0.58)
+   25.0%  GMP-Cor  37.50 +/-  1.99   delta  +4.59 [ +2.10,  +6.75]*   best-PC AUC 1.00 (shuffled 95%: 0.56)
+   50.0%  GMP-Cor  49.82 +/-  3.00   delta +16.12 [+15.56, +17.02]*   best-PC AUC 0.99 (shuffled 95%: 0.55)
+  100.0%  GMP-Cor  24.52 +/-  1.70   delta  -7.66 [ -9.04,  -5.81]*
+
+majority coordinated | minority: rewire 25% + expr 10% x2
+    0.2%  GMP-Cor  32.20 +/-  1.36   delta  -0.02 [ -0.04,  -0.01]*   best-PC AUC 0.84 (shuffled 95%: 0.96)
+    1.0%  GMP-Cor  32.21 +/-  0.74   delta  -0.23 [ -0.28,  -0.19]*   best-PC AUC 0.70 (shuffled 95%: 0.75)
+    5.0%  GMP-Cor  31.44 +/-  1.16   delta  -0.69 [ -1.47,  +0.77]    best-PC AUC 0.62 (shuffled 95%: 0.62)
+   10.0%  GMP-Cor  29.42 +/-  0.79   delta  -2.11 [ -2.54,  -1.64]*   best-PC AUC 0.59 (shuffled 95%: 0.59)
+   25.0%  GMP-Cor  27.59 +/-  2.92   delta  -5.32 [ -6.46,  -4.32]*   best-PC AUC 0.57 (shuffled 95%: 0.56)
+   50.0%  GMP-Cor  27.23 +/-  2.90   delta  -6.47 [ -6.83,  -5.95]*   best-PC AUC 0.54 (shuffled 95%: 0.55)
+  100.0%  GMP-Cor  32.71 +/-  2.05   delta  +0.53 [ -0.47,  +1.48] 
+
+majority coordinated | minority: rewire 100% + expr 50% x8
+    0.2%  GMP-Cor  32.15 +/-  1.44   delta  -0.07 [ -0.19,  +0.07]    best-PC AUC 0.81 (shuffled 95%: 0.96)
+    1.0%  GMP-Cor  32.12 +/-  1.07   delta  -0.32 [ -0.88,  +0.56]    best-PC AUC 0.72 (shuffled 95%: 0.74)
+    5.0%  GMP-Cor  30.95 +/-  1.90   delta  -1.19 [ -2.45,  -0.03]*   best-PC AUC 0.99 (shuffled 95%: 0.62)
+   10.0%  GMP-Cor  30.36 +/-  1.50   delta  -1.17 [ -2.93,  +0.82]    best-PC AUC 1.00 (shuffled 95%: 0.59)
+   25.0%  GMP-Cor  32.38 +/-  2.39   delta  -0.53 [ -1.73,  +1.03]    best-PC AUC 1.00 (shuffled 95%: 0.56)
+   50.0%  GMP-Cor  40.64 +/-  3.17   delta  +6.93 [ +2.87,  +9.97]*   best-PC AUC 1.00 (shuffled 95%: 0.55)
+  100.0%  GMP-Cor  25.24 +/-  0.90   delta  -6.93 [ -9.54,  -5.28]*
+
+majority coordinated | minority: wiring lost
+    0.2%  GMP-Cor  32.21 +/-  1.37   delta  -0.01 [ -0.04,  +0.03]    best-PC AUC 0.77 (shuffled 95%: 0.96)
+    1.0%  GMP-Cor  32.02 +/-  0.84   delta  -0.42 [ -0.67,  -0.06]*   best-PC AUC 0.70 (shuffled 95%: 0.74)
+    5.0%  GMP-Cor  30.71 +/-  0.67   delta  -1.43 [ -2.58,  -0.67]*   best-PC AUC 0.73 (shuffled 95%: 0.62)
+   10.0%  GMP-Cor  26.98 +/-  0.80   delta  -4.55 [ -5.44,  -3.45]*   best-PC AUC 0.72 (shuffled 95%: 0.59)
+   25.0%  GMP-Cor  19.30 +/-  1.33   delta -13.60 [-15.36, -10.99]*   best-PC AUC 0.72 (shuffled 95%: 0.56)
+   50.0%  GMP-Cor  10.22 +/-  1.82   delta -23.48 [-24.29, -22.27]*   best-PC AUC 0.71 (shuffled 95%: 0.55)
+  100.0%  GMP-Cor   2.15 +/-  0.52   delta -30.03 [-33.75, -27.60]*
+
+majority weak | minority: none
+    0.0%  GMP-Cor   2.77 +/-  0.31
+    0.2%  GMP-Cor   2.71 +/-  0.09   best-PC AUC 0.83 (shuffled 95%: 0.97)
+    1.0%  GMP-Cor   2.98 +/-  0.78   best-PC AUC 0.70 (shuffled 95%: 0.76)
+    5.0%  GMP-Cor   2.79 +/-  0.83   best-PC AUC 0.58 (shuffled 95%: 0.62)
+   10.0%  GMP-Cor   2.78 +/-  0.62   best-PC AUC 0.56 (shuffled 95%: 0.59)
+   25.0%  GMP-Cor   2.29 +/-  0.47   best-PC AUC 0.54 (shuffled 95%: 0.56)
+   50.0%  GMP-Cor   2.47 +/-  0.30   best-PC AUC 0.53 (shuffled 95%: 0.55)
+  100.0%  GMP-Cor   2.15 +/-  0.52
+
+majority weak | minority: wiring gained
+    0.2%  GMP-Cor   2.69 +/-  0.07   delta  -0.02 [ -0.06,  +0.01]    best-PC AUC 0.83 (shuffled 95%: 0.97)
+    1.0%  GMP-Cor   3.00 +/-  0.79   delta  +0.03 [ -0.07,  +0.08]    best-PC AUC 0.71 (shuffled 95%: 0.76)
+    5.0%  GMP-Cor   2.88 +/-  0.75   delta  +0.10 [ -0.21,  +0.44]    best-PC AUC 0.59 (shuffled 95%: 0.62)
+   10.0%  GMP-Cor   3.16 +/-  0.17   delta  +0.38 [ -0.20,  +0.69]    best-PC AUC 0.59 (shuffled 95%: 0.58)
+   25.0%  GMP-Cor   4.39 +/-  0.78   delta  +2.10 [ +1.19,  +2.64]*   best-PC AUC 0.63 (shuffled 95%: 0.56)
+   50.0%  GMP-Cor   9.99 +/-  1.02   delta  +7.53 [ +6.67,  +8.12]*   best-PC AUC 0.70 (shuffled 95%: 0.55)
+  100.0%  GMP-Cor  32.18 +/-  2.76   delta +30.03 [+27.60, +33.75]*
+
+majority weak | minority: expr 10% x8
+    0.2%  GMP-Cor   2.78 +/-  0.15   delta  +0.07 [ -0.01,  +0.20]    best-PC AUC 0.90 (shuffled 95%: 0.96)
+    1.0%  GMP-Cor   3.00 +/-  0.87   delta  +0.03 [ -0.14,  +0.16]    best-PC AUC 0.79 (shuffled 95%: 0.76)
+    5.0%  GMP-Cor   2.82 +/-  0.56   delta  +0.03 [ -0.29,  +0.21]    best-PC AUC 0.95 (shuffled 95%: 0.62)
+   10.0%  GMP-Cor   3.39 +/-  0.47   delta  +0.61 [ +0.42,  +0.73]*   best-PC AUC 0.97 (shuffled 95%: 0.59)
+   25.0%  GMP-Cor   4.54 +/-  0.67   delta  +2.25 [ +2.03,  +2.39]*   best-PC AUC 0.96 (shuffled 95%: 0.56)
+   50.0%  GMP-Cor   5.84 +/-  0.63   delta  +3.37 [ +2.40,  +4.25]*   best-PC AUC 0.90 (shuffled 95%: 0.55)
+  100.0%  GMP-Cor   2.89 +/-  0.28   delta  +0.75 [ +0.10,  +1.21]*
+
+majority weak | minority: expr 50% x2
+    0.2%  GMP-Cor   2.72 +/-  0.10   delta  +0.00 [ -0.01,  +0.03]    best-PC AUC 0.84 (shuffled 95%: 0.97)
+    1.0%  GMP-Cor   2.97 +/-  0.79   delta  -0.01 [ -0.08,  +0.03]    best-PC AUC 0.67 (shuffled 95%: 0.76)
+    5.0%  GMP-Cor   2.83 +/-  0.58   delta  +0.04 [ -0.24,  +0.56]    best-PC AUC 0.63 (shuffled 95%: 0.61)
+   10.0%  GMP-Cor   2.67 +/-  0.33   delta  -0.11 [ -0.45,  +0.28]    best-PC AUC 0.65 (shuffled 95%: 0.59)
+   25.0%  GMP-Cor   2.09 +/-  0.41   delta  -0.19 [ -0.73,  +0.80]    best-PC AUC 0.78 (shuffled 95%: 0.56)
+   50.0%  GMP-Cor   3.14 +/-  0.30   delta  +0.67 [ +0.44,  +0.97]*   best-PC AUC 0.82 (shuffled 95%: 0.55)
+  100.0%  GMP-Cor   2.88 +/-  0.22   delta  +0.73 [ +0.05,  +1.37]*
+
+majority weak | minority: expr 50% x8
+    0.2%  GMP-Cor   2.89 +/-  0.25   delta  +0.18 [ +0.00,  +0.33]*   best-PC AUC 0.87 (shuffled 95%: 0.96)
+    1.0%  GMP-Cor   3.17 +/-  0.88   delta  +0.19 [ +0.08,  +0.29]*   best-PC AUC 0.84 (shuffled 95%: 0.75)
+    5.0%  GMP-Cor   3.72 +/-  0.24   delta  +0.94 [ +0.31,  +1.48]*   best-PC AUC 1.00 (shuffled 95%: 0.62)
+   10.0%  GMP-Cor   5.79 +/-  0.34   delta  +3.01 [ +2.41,  +3.76]*   best-PC AUC 1.00 (shuffled 95%: 0.59)
+   25.0%  GMP-Cor  10.77 +/-  0.84   delta  +8.48 [ +7.26,  +9.18]*   best-PC AUC 1.00 (shuffled 95%: 0.56)
+   50.0%  GMP-Cor  21.72 +/-  2.57   delta +19.25 [+16.59, +21.26]*   best-PC AUC 1.00 (shuffled 95%: 0.55)
+  100.0%  GMP-Cor   1.61 +/-  0.69   delta  -0.54 [ -1.74,  +0.60] 
+
+majority weak | minority: wiring gained + expr 50% x8
+    0.2%  GMP-Cor   2.82 +/-  0.27   delta  +0.11 [ -0.02,  +0.33]    best-PC AUC 0.86 (shuffled 95%: 0.96)
+    1.0%  GMP-Cor   3.18 +/-  0.85   delta  +0.20 [ +0.04,  +0.34]*   best-PC AUC 0.80 (shuffled 95%: 0.76)
+    5.0%  GMP-Cor   3.94 +/-  0.62   delta  +1.15 [ +0.88,  +1.61]*   best-PC AUC 1.00 (shuffled 95%: 0.62)
+   10.0%  GMP-Cor   6.32 +/-  0.49   delta  +3.54 [ +3.03,  +4.38]*   best-PC AUC 1.00 (shuffled 95%: 0.58)
+   25.0%  GMP-Cor  12.19 +/-  0.44   delta  +9.90 [ +9.15, +10.88]*   best-PC AUC 1.00 (shuffled 95%: 0.56)
+   50.0%  GMP-Cor  26.93 +/-  1.86   delta +24.47 [+22.86, +26.85]*   best-PC AUC 1.00 (shuffled 95%: 0.55)
+  100.0%  GMP-Cor  24.52 +/-  1.70   delta +22.37 [+20.61, +24.71]*
+
+parameters: {"n_cells": 1000, "n_genes": 2000, "network_seed": 20, "pareto_shape": 1.5, "hub_probability": 0.2, "chi_coordinated": 0.7, "chi_weak": 0.1, "gene_mean_seed": 7, "inv_gamma_shape": 1.5, "inv_gamma_scale": 0.03, "dropout_rate": 1.0, "nb_r": 0.5, "cell_amplitude": "lognormal(0.5, 1)", "gene_choice_seed": 0, "rank_bin": 20, "count_seeds": "majority 1000*rep, minority 1000*rep+1 (the same for every arm)", "scramble_seed": "10000+rep", "n_scrambles": 10, "norm_sum": 100, "n_top_pcs": 10, "n_label_permutations": 200, "fractions": [0.002, 0.01, 0.05, 0.1, 0.25, 0.5], "mvn": "Cholesky", "eigenvalues": "eigvalsh of the cell-cell Gram matrix (same values as the SVD)", "gmp_cor_definition": "sum(max(lambda_i - max_scrambled_lambda, 0))", "n_replicates": 3, "processes": 12}

@@ -1,0 +1,16 @@
+INVERTED EXPRESSION: WHICH CELLS CARRY GMP-COR
+subpopulation modes = modes above the threshold with > 50% of their cell weight in the subpopulation
+mean of 6 replicates x networks [20, 21, 27]
+
+                 gmp_cor  from_subpopulation_modes  from_other_modes  n_subpopulation_modes  cells_per_subpopulation_mode
+genes_pct cells                                                                                                          
+50        0.01      42.8                       7.9              34.9                    2.6                           9.5
+          0.05      43.7                      10.8              32.9                    4.0                          22.7
+          0.10      42.2                       9.8              32.4                    3.2                          55.0
+          0.25      39.1                       9.9              29.2                    3.9                         137.2
+100       0.01      72.2                      41.9              30.3                    8.3                           6.8
+          0.05      82.1                      61.9              20.2                   25.6                          27.8
+          0.10      71.4                      51.6              19.8                   29.8                          44.9
+          0.25      54.6                      33.5              21.0                   20.2                          77.8
+
+parameters: {"n_cells": 1000, "n_genes": 2000, "pareto_shape": 1.5, "hub_probability": 0.2, "gene_mean_seed": 7, "inv_gamma_shape": 1.5, "inv_gamma_scale": 0.03, "dropout_rate": 1.0, "nb_r": 0.5, "cell_amplitude": "lognormal(0.5, 1)", "gene_choice_seed": 0, "rank_bin": 20, "norm_sum": 100, "mvn": "Cholesky", "gmp_cor_definition": "sum(max(lambda_i - max_scrambled_lambda, 0))", "chi": 0.7, "network_seeds": [20, 21, 27], "cell_fractions": [0.01, 0.05, 0.1, 0.25], "gene_percent": [10, 25, 50, 100], "network_rule": "first 3 seeds from 20 with mean pure GMP-Cor within 21.9-38.1", "network_screen_gmp_cor": {"20": [33.3, 30.7, 33.0], "21": [33.5, 30.5, 32.6], "22": [54.7, 59.5, 56.7], "23": [68.7, 59.3, 62.8], "24": [37.5, 44.6, 38.2], "25": [41.6, 41.2, 35.2], "26": [19.5, 14.6, 21.8], "27": [32.8, 26.7, 28.8], "28": [19.0, 19.0, 19.5], "29": [34.9, 31.4, 35.0], "30": [35.0, 39.2, 36.3], "31": [23.3, 26.1, 27.4]}, "n_scrambles": 10, "scramble_seed": "10000+rep", "count_seeds": "100000*network_index + 1000*rep (majority), +1 (minority, same for all conditions)", "eigenvalues": "empirical: eigvalsh of the Gram matrix; scrambled maximum: Lanczos (tol 1e-10)", "pure_minority_replicates": 3}
